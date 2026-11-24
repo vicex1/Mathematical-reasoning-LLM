@@ -1,0 +1,12 @@
+Mathematics is the study of patterns, quantity, structure, and change.
+Addition combines quantities. For example, 2 + 3 = 5.
+Subtraction finds a difference. For example, 7 - 4 = 3.
+Multiplication is repeated addition. For example, 3 * 4 = 12.
+Division splits a quantity into equal parts. For example, 12 / 3 = 4.
+A fraction represents part of a whole. One half is written 1/2.
+An equation states that two expressions have the same value.
+If x + 2 = 5, then x = 3.
+A prime number is an integer greater than 1 with exactly two positive divisors.
+The first few prime numbers are 2, 3, 5, 7, and 11.
+A triangle has three sides and the sum of its interior angles is 180 degrees.
+A function maps each input in its domain to exactly one output.
