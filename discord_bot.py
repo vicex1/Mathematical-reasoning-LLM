@@ -1,9 +1,10 @@
 import os
 from pathlib import Path
+
 import discord
 from discord import app_commands
-import torch
-from model import CharTokenizer, MathTransformer
+
+from model import complete, format_prompt, load_checkpoint
 
 CHECKPOINT = Path("checkpoints/math_transformer.pt")
 TOKEN = os.getenv("DISCORD_BOT_TOKEN")
@@ -11,25 +12,18 @@ TOKEN = os.getenv("DISCORD_BOT_TOKEN")
 def load_model():
     if not CHECKPOINT.exists():
         raise RuntimeError("Train the model first with: python train.py")
-    device = "cuda" if torch.cuda.is_available() else "cpu"
-    ckpt = torch.load(CHECKPOINT, map_location=device, weights_only=False)
-    tokenizer = CharTokenizer(vocab=ckpt["vocab"])
-    model = MathTransformer(tokenizer.vocab_size, **ckpt["config"]).to(device)
-    model.load_state_dict(ckpt["model"])
-    model.eval()
-    return model, tokenizer, device
+    return load_checkpoint(CHECKPOINT)
 
 model = tokenizer = device = None
 
 def answer(prompt):
-    prompt = "\nUser: " + prompt + "\nAssistant:"
+    prompt = format_prompt(prompt)
     prompt = "".join(ch for ch in prompt if ch in tokenizer.stoi)
     if not prompt:
         return "My current vocabulary cannot represent that message yet."
-    ids = torch.tensor([tokenizer.encode(prompt)], dtype=torch.long, device=device)
-    with torch.no_grad():
-        result = model.generate(ids, max_new_tokens=220, temperature=0.7)
-    return tokenizer.decode(result[0].tolist())[len(prompt):].strip() or "(no output)"
+    return complete(
+        model, tokenizer, device, prompt, max_new_tokens=220, temperature=0.7
+    ).strip() or "(no output)"
 
 class MathBot(discord.Client):
     def __init__(self):

@@ -48,6 +48,16 @@ from https://pytorch.org/get-started/locally/.
 Put plain UTF-8 text files in `data/`. The included `data/toy_math.txt` is only
 a tiny demonstration corpus, nowhere near enough to create a useful model.
 
+To create a reproducible synthetic corpus and held-out evaluation sets:
+
+```bash
+python generate_data.py --seed 1337
+```
+
+This writes `data/synthetic_train.txt`, `data/eval_id.jsonl`, and
+`data/eval_ood.jsonl`. Only `.txt` files are read by training; keep evaluation
+files out of training data.
+
 ## Train and chat
 
 ```bash
@@ -56,8 +66,21 @@ python chat.py
 ```
 
 Training starts from random initialization and saves the model and character
-vocabulary in `checkpoints/`. The training script does not resume from an
+vocabulary in `checkpoints/`. Each run also saves its full configuration as a
+JSON file beside the checkpoint. The training script does not resume from an
 existing checkpoint.
+
+## Tests
+
+Install pytest in the project environment and run:
+
+```bash
+python -m pip install pytest
+python -m pytest
+```
+
+The CPU smoke test runs 50 training steps on a small generated corpus. The same
+test suite runs in GitHub Actions.
 
 ## Run the Discord interface
 
