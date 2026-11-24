@@ -54,9 +54,11 @@ To create a reproducible synthetic corpus and held-out evaluation sets:
 python generate_data.py --seed 1337
 ```
 
-This writes `data/synthetic_train.txt`, `data/eval_id.jsonl`, and
-`data/eval_ood.jsonl`. Only `.txt` files are read by training; keep evaluation
-files out of training data.
+By default this writes training examples to `data/synthetic_train.txt` and
+`data/train_json/synthetic_train.jsonl`, and held-out sets to
+`eval/eval_id.jsonl` and `eval/eval_ood.jsonl`. Use `--format txt` or
+`--format jsonl` to choose one training format. Evaluation files are kept in
+`eval/` and are never training input.
 
 ## Train and chat
 
@@ -111,7 +113,9 @@ every message, scrape history, or retain conversations.
 - `train.py` — next-character language-model training loop
 - `chat.py` — local interactive generation
 - `discord_bot.py` — minimal Discord interface
-- `data/` — permitted training text
+- `data/` — permitted `.txt` training data
+- `data/train_json/` — permitted JSONL training records
+- `eval/` — held-out evaluation sets; never training data
 - `checkpoints/` — generated model files
 
 ## Limitations and roadmap

@@ -42,7 +42,11 @@ def test_tokenizer_round_trip():
 
 def test_generated_answers_are_independently_verified_and_splits_disjoint(tmp_path):
     train_path, eval_id_path, eval_ood_path = generate_dataset(
-        tmp_path, train_per_op=8, eval_per_op=4, seed=41
+        tmp_path / "data",
+        train_per_op=8,
+        eval_per_op=4,
+        seed=41,
+        eval_dir=tmp_path / "eval",
     )
     train_records = train_path.read_text(encoding="utf-8").strip().split("\n\n")
     eval_records = [
@@ -117,7 +121,9 @@ def test_batch_sampler_stays_in_bounds_at_minimum_source_length():
 def test_cpu_training_smoke_saves_checkpoint_and_full_config(tmp_path):
     data_dir = tmp_path / "data"
     checkpoint = tmp_path / "checkpoints" / "smoke.pt"
-    generate_dataset(data_dir, train_per_op=8, eval_per_op=2, seed=7)
+    generate_dataset(
+        data_dir, train_per_op=8, eval_per_op=2, seed=7, eval_dir=tmp_path / "eval"
+    )
     env = os.environ | {
         "OMP_NUM_THREADS": "1",
         "MKL_NUM_THREADS": "1",
@@ -138,6 +144,7 @@ def test_cpu_training_smoke_saves_checkpoint_and_full_config(tmp_path):
             "--n-head", "2",
             "--n-layer", "1",
             "--data-dir", str(data_dir),
+            "--train-jsonl-dir", str(data_dir / "train_json"),
             "--checkpoint", str(checkpoint),
             "--device", "cpu",
             "--cpu-threads", "1",
