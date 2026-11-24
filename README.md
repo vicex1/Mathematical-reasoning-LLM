@@ -1,22 +1,32 @@
-# MathLLM: a tiny language model that can be trained from scratch
+# Mathematical-reasoning-LLM
 
-This is a small educational starter project, not a capable general-purpose LLM.
-It implements a decoder-only Transformer in PyTorch, trains it from random
-initialization, and provides a Discord interface.
+This is a small educational project exploring a decoder-only Transformer
+trained from random initialization to generate mathematical text. It uses
+character-level tokenization and next-character prediction; it is not a
+capable general-purpose LLM or a reliable calculator or proof checker.
+
+## Architecture
+
+- Framework: PyTorch
+- Model: decoder-only Transformer
+- Tokenizer: character-level
+- Objective: next-character prediction
+- Optimizer: AdamW
+- Interfaces: local chat and Discord
 
 ## Important Discord limitation
 
-The Discord bot below does **not** collect server messages for training.
-Discord's Developer Policy restricts using API-obtained message content to train
-AI/ML models without Discord's express permission. The bot only responds when
+The Discord bot does **not** collect server messages for training. Discord's
+Developer Policy restricts using API-obtained message content to train AI/ML
+models without Discord's express permission. The bot only responds when
 mentioned or when `/ask` is used, and does not save conversations.
 
 Train using material you have the rights and permission to use (for example,
-your own exercises, public-domain material, or appropriately licensed datasets).
-Do not add Discord conversations to the training corpus unless Discord has
-expressly authorized that use.
+your own exercises, public-domain material, or appropriately licensed
+datasets). Do not add Discord conversations to the training corpus unless
+Discord has expressly authorized that use.
 
-## 1. Install
+## Install
 
 Python 3.11+ is recommended.
 
@@ -33,33 +43,27 @@ pip install -r requirements.txt
 For GPU training, install the PyTorch build appropriate for your CUDA version
 from https://pytorch.org/get-started/locally/.
 
-## 2. Add training text
+## Add training text
 
 Put plain UTF-8 text files in `data/`. The included `data/toy_math.txt` is only
-a tiny demonstration corpus. It is nowhere near enough to create a useful model.
+a tiny demonstration corpus, nowhere near enough to create a useful model.
 
-## 3. Train from random initialization
+## Train and chat
 
 ```bash
 python train.py --steps 3000
-```
-
-The model and character vocabulary are saved in `checkpoints/`.
-
-Try generating text:
-
-```bash
 python chat.py
 ```
 
-A tiny model trained on a tiny corpus will produce poor and often incorrect
-mathematics. Treat it as an experiment, not a calculator or proof checker.
+Training starts from random initialization and saves the model and character
+vocabulary in `checkpoints/`. The training script does not resume from an
+existing checkpoint.
 
-## 4. Run the Discord interface
+## Run the Discord interface
 
-Create a Discord application and bot in the Discord Developer Portal.
-Invite it to a server with only the permissions it needs. Set the bot token
-as an environment variable:
+Create a Discord application and bot in the Discord Developer Portal. Invite
+it to a server with only the permissions it needs, then set the bot token as
+an environment variable:
 
 ```bash
 # macOS/Linux
@@ -69,15 +73,14 @@ export DISCORD_BOT_TOKEN="your-token"
 $env:DISCORD_BOT_TOKEN="your-token"
 ```
 
-Then:
+Run the bot:
 
 ```bash
 python discord_bot.py
 ```
 
-The bot responds to `/ask` and direct mentions. It does not read every
-message, scrape history, or retain conversations. The model is local; the
-Discord bot is just an interface.
+The model runs locally; the Discord bot is only an interface. It does not read
+every message, scrape history, or retain conversations.
 
 ## Project layout
 
@@ -85,17 +88,21 @@ Discord bot is just an interface.
 - `train.py` — next-character language-model training loop
 - `chat.py` — local interactive generation
 - `discord_bot.py` — minimal Discord interface
-- `data/` — permitted training text goes here
+- `data/` — permitted training text
 - `checkpoints/` — generated model files
 
-## What to improve next
+## Limitations and roadmap
 
-1. Replace character-level tokenization with a subword tokenizer (BPE).
-2. Build a much larger, legally sourced mathematical corpus.
-3. Add a held-out evaluation set and measure exact-answer accuracy.
-4. Add a symbolic verifier (for example SymPy) for arithmetic/algebra checks.
-5. Study continual-learning methods before updating weights from new material.
-6. Only add Discord-derived training data if Discord expressly authorizes it.
+The initial model is intentionally small and is not expected to demonstrate
+meaningful mathematical reasoning. A model does not automatically gain
+reliable reasoning just by predicting the next character; evaluation and
+verification are essential.
 
-A model does not automatically gain reliable mathematical reasoning just by
-predicting the next character. Evaluation and verification are essential.
+Possible next steps:
+
+1. Replace character-level tokenization with a subword tokenizer such as BPE.
+2. Expand the corpus with legally sourced mathematical material.
+3. Add mathematical evaluation benchmarks and a held-out evaluation set.
+4. Add a symbolic verifier (for example, SymPy) for algebra checks.
+5. Add checkpoint resumption and study continual-learning methods.
+6. Only use Discord-derived training data if Discord expressly authorizes it.
