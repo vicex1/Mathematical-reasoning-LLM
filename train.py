@@ -1,5 +1,6 @@
 import argparse
 import json
+import math
 import random
 import re
 from pathlib import Path
@@ -140,7 +141,47 @@ def split_records(sources, seed=1337, validation_fraction=0.1):
     return train_records, val_records
 
 
-def sample_batch(source, block_size, batch_size, device="cpu", generator=None):
+def encode_masked_records(records, tokenizer):
+    pieces = []
+    loss_mask = []
+    for index, (text, _) in enumerate(records):
+        if index:
+            pieces.append("\n\n")
+            loss_mask.extend((False, False))
+        pieces.append(text)
+        mask = [False] * len(text)
+        assistant_marker = "\nAssistant:"
+        marker_index = text.find(assistant_marker)
+        if marker_index >= 0:
+            first_response_char = marker_index + len(assistant_marker)
+            mask[first_response_char:] = [True] * (
+                len(text) - first_response_char
+            )
+        loss_mask.extend(mask)
+    text = "".join(pieces)
+    return (
+        torch.tensor(tokenizer.encode(text), dtype=torch.long),
+        torch.tensor(loss_mask, dtype=torch.bool),
+    )
+
+
+def scheduled_learning_rate(step, total_steps, base_lr, warmup_steps):
+    warmup_steps = min(warmup_steps, max(1, total_steps // 10))
+    if step < warmup_steps:
+        return base_lr * (step + 1) / warmup_steps
+    decay_steps = max(1, total_steps - warmup_steps)
+    progress = min(1.0, (step - warmup_steps + 1) / decay_steps)
+    return base_lr * 0.5 * (1 + math.cos(math.pi * progress))
+
+
+def sample_batch(
+    source,
+    block_size,
+    batch_size,
+    device="cpu",
+    generator=None,
+    loss_mask=None,
+):
     if source.ndim != 1:
         raise ValueError("Source data must be one-dimensional")
     if len(source) <= block_size:
@@ -148,12 +189,28 @@ def sample_batch(source, block_size, batch_size, device="cpu", generator=None):
     if batch_size < 1:
         raise ValueError("batch_size must be positive")
 
-    starts = torch.randint(
-        len(source) - block_size, (batch_size,), generator=generator
-    )
+    if loss_mask is None:
+        starts = torch.randint(
+            len(source) - block_size, (batch_size,), generator=generator
+        )
+    else:
+        if loss_mask.ndim != 1 or len(loss_mask) != len(source):
+            raise ValueError("Loss mask must match the one-dimensional source")
+        eligible = loss_mask[1:].unfold(0, block_size, 1).any(dim=1).nonzero()
+        if eligible.numel() == 0:
+            raise ValueError("Source has no assistant targets in any batch window")
+        starts = eligible[
+            torch.randint(len(eligible), (batch_size,), generator=generator)
+        ].flatten()
     x = torch.stack([source[i:i + block_size] for i in starts])
     y = torch.stack([source[i + 1:i + block_size + 1] for i in starts])
-    return x.to(device), y.to(device)
+    batch = (x.to(device), y.to(device))
+    if loss_mask is None:
+        return batch
+    target_mask = torch.stack([
+        loss_mask[i + 1:i + block_size + 1] for i in starts
+    ])
+    return (*batch, target_mask.to(device))
 
 
 def main():
@@ -163,7 +220,8 @@ def main():
     parser.add_argument("--block-size", type=int, default=128)
     parser.add_argument("--lr", type=float, default=3e-4)
     parser.add_argument("--eval-interval", type=int, default=300)
-    parser.add_argument("--eval-iters", type=int, default=10)
+    parser.add_argument("--eval-iters", type=int, default=50)
+    parser.add_argument("--warmup-steps", type=int, default=100)
     parser.add_argument("--seed", type=int, default=1337)
     parser.add_argument("--n-embd", type=int, default=128)
     parser.add_argument("--n-head", type=int, default=4)
@@ -179,8 +237,15 @@ def main():
     parser.add_argument("--cpu-threads", type=int)
     args = parser.parse_args()
 
-    if args.steps < 1 or args.eval_interval < 1 or args.eval_iters < 1:
-        raise SystemExit("steps, eval-interval, and eval-iters must be positive")
+    if (
+        args.steps < 1
+        or args.eval_interval < 1
+        or args.eval_iters < 1
+        or args.warmup_steps < 1
+    ):
+        raise SystemExit(
+            "steps, eval-interval, eval-iters, and warmup-steps must be positive"
+        )
     if args.device == "cuda" and not torch.cuda.is_available():
         raise SystemExit("CUDA was requested but is not available")
     if args.cpu_threads is not None:
@@ -200,13 +265,11 @@ def main():
         raise SystemExit("Training and validation splits must both contain records.")
 
     tokenizer = CharTokenizer(text=train_text + "\n\n" + val_text)
-    train_ids = tokenizer.encode(train_text)
-    val_ids = tokenizer.encode(val_text)
-    if len(train_ids) < args.block_size + 1 or len(val_ids) < args.block_size + 1:
+    train_data, train_loss_mask = encode_masked_records(train_records, tokenizer)
+    val_data, val_loss_mask = encode_masked_records(val_records, tokenizer)
+    if len(train_data) < args.block_size + 1 or len(val_data) < args.block_size + 1:
         raise SystemExit("Training corpus is too small for this block size.")
 
-    train_data = torch.tensor(train_ids, dtype=torch.long)
-    val_data = torch.tensor(val_ids, dtype=torch.long)
     if len(train_data) <= args.block_size or len(val_data) <= args.block_size:
         raise SystemExit("Both training and validation splits must exceed block_size.")
 
@@ -214,7 +277,7 @@ def main():
     if device == "auto":
         device = "cuda" if torch.cuda.is_available() else "cpu"
     print(
-        f"Device: {device} | characters: {len(train_ids) + len(val_ids)} "
+        f"Device: {device} | characters: {len(train_data) + len(val_data)} "
         f"| vocab: {tokenizer.vocab_size}"
     )
 
@@ -228,44 +291,71 @@ def main():
     model = MathTransformer(vocab_size=tokenizer.vocab_size, **config).to(device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr)
 
-    def batch(source):
+    def batch(source, loss_mask):
         return sample_batch(
-            source, args.block_size, args.batch_size, device=device
+            source,
+            args.block_size,
+            args.batch_size,
+            device=device,
+            loss_mask=loss_mask,
         )
 
     @torch.no_grad()
     def estimate():
         model.eval()
         result = {}
-        for name, source in [("train", train_data), ("val", val_data)]:
+        for name, source, loss_mask in [
+            ("train", train_data, train_loss_mask),
+            ("val", val_data, val_loss_mask),
+        ]:
             losses = []
             for _ in range(args.eval_iters):
-                x, y = batch(source)
-                _, loss = model(x, y)
+                x, y, mask = batch(source, loss_mask)
+                _, loss = model(x, y, loss_mask=mask)
                 losses.append(loss.item())
             result[name] = sum(losses) / len(losses)
         model.train()
         return result
 
+    args.checkpoint.parent.mkdir(parents=True, exist_ok=True)
+    best_val_loss = float("inf")
+    best_step = None
     model.train()
     for step in range(args.steps):
+        learning_rate = scheduled_learning_rate(
+            step, args.steps, args.lr, args.warmup_steps
+        )
+        for param_group in optimizer.param_groups:
+            param_group["lr"] = learning_rate
         if step % args.eval_interval == 0 or step == args.steps - 1:
             metrics = estimate()
-            print(f"step {step}: train={metrics['train']:.3f}, val={metrics['val']:.3f}")
-        x, y = batch(train_data)
-        _, loss = model(x, y)
+            print(
+                f"step {step}: train={metrics['train']:.3f}, "
+                f"val={metrics['val']:.3f}, lr={learning_rate:.6g}"
+            )
+            if metrics["val"] < best_val_loss:
+                best_val_loss = metrics["val"]
+                best_step = step
+                torch.save({
+                    "model": model.state_dict(),
+                    "vocab": tokenizer.vocab(),
+                    "config": config,
+                    "best_validation_loss": best_val_loss,
+                    "best_step": best_step,
+                }, args.checkpoint)
+        x, y, mask = batch(train_data, train_loss_mask)
+        _, loss = model(x, y, loss_mask=mask)
         optimizer.zero_grad(set_to_none=True)
         loss.backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
         optimizer.step()
 
-    args.checkpoint.parent.mkdir(parents=True, exist_ok=True)
-    torch.save({
-        "model": model.state_dict(),
-        "vocab": tokenizer.vocab(),
-        "config": config,
-    }, args.checkpoint)
-    run_config = vars(args) | {"device": device, "model": config}
+    run_config = vars(args) | {
+        "device": device,
+        "model": config,
+        "best_validation_loss": best_val_loss,
+        "best_step": best_step,
+    }
     config_path = args.checkpoint.with_suffix(".json")
     config_path.write_text(
         json.dumps(run_config, indent=2, default=str) + "\n", encoding="utf-8"

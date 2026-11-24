@@ -3,7 +3,15 @@ import json
 import pytest
 
 from data_format import render
-from train import check_eval_leaks, load_training_sources, split_records
+from train import (
+    check_eval_leaks,
+    encode_masked_records,
+    load_training_sources,
+    sample_batch,
+    scheduled_learning_rate,
+    split_records,
+)
+from model import CharTokenizer
 
 
 def test_invalid_jsonl_reports_file_and_line(tmp_path):
@@ -51,3 +59,28 @@ def test_validation_records_are_never_kept_in_train_across_formats(tmp_path):
     val_questions = {question for _, question in val_records}
     assert len(val_questions) == 3
     assert train_questions.isdisjoint(val_questions)
+
+
+def test_loss_mask_covers_only_the_assistant_response():
+    record = {
+        "question": "What is 1 + 1?",
+        "solution": "Add the numbers.",
+        "answer": 2,
+    }
+    text = render(record)
+    tokenizer = CharTokenizer(text=text)
+    ids, mask = encode_masked_records([(text, record["question"])], tokenizer)
+    first_response_char = text.index("\nAssistant:") + len("\nAssistant:")
+
+    assert not mask[:first_response_char].any()
+    assert mask[first_response_char:].all()
+    _, _, target_mask = sample_batch(
+        ids, len(ids) - 1, batch_size=1, loss_mask=mask
+    )
+    assert target_mask[0].tolist() == mask[1:].tolist()
+
+
+def test_learning_rate_warms_up_then_cosine_decays():
+    assert scheduled_learning_rate(0, 40, 1.0, 4) == 0.25
+    assert scheduled_learning_rate(3, 40, 1.0, 4) == 1.0
+    assert scheduled_learning_rate(39, 40, 1.0, 4) == 0.0
