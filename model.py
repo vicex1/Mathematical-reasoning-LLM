@@ -1,7 +1,11 @@
 import math
+from pathlib import Path
+
 import torch
 import torch.nn as nn
 from torch.nn import functional as F
+
+EOS = "\x04"
 
 
 class CharTokenizer:
@@ -29,6 +33,53 @@ class CharTokenizer:
 
     def vocab(self):
         return [ch for ch, _ in sorted(self.stoi.items(), key=lambda x: x[1])]
+
+
+def format_prompt(question):
+    return f"User: {question}\nAssistant:"
+
+
+def load_checkpoint(path, device=None):
+    if device is None:
+        device = "cuda" if torch.cuda.is_available() else "cpu"
+    checkpoint = torch.load(
+        Path(path), map_location=device, weights_only=True
+    )
+    tokenizer = CharTokenizer(vocab=checkpoint["vocab"])
+    model = MathTransformer(tokenizer.vocab_size, **checkpoint["config"]).to(device)
+    model.load_state_dict(checkpoint["model"])
+    model.eval()
+    return model, tokenizer, device
+
+
+@torch.no_grad()
+def complete(model, tok, device, prompt, max_new_tokens=300, temperature=0.0):
+    prompt_ids = tok.encode(prompt)
+    if not prompt_ids:
+        raise ValueError("Prompt must contain at least one token")
+
+    idx = torch.tensor([prompt_ids], dtype=torch.long, device=device)
+    eos_id = tok.stoi.get(EOS)
+    was_training = model.training
+    model.eval()
+    try:
+        for _ in range(max_new_tokens):
+            idx_cond = idx[:, -model.block_size:]
+            logits, _ = model(idx_cond)
+            next_logits = logits[:, -1, :]
+            if temperature > 0:
+                next_id = torch.multinomial(
+                    F.softmax(next_logits / temperature, dim=-1), num_samples=1
+                )
+            else:
+                next_id = torch.argmax(next_logits, dim=-1, keepdim=True)
+            idx = torch.cat((idx, next_id), dim=1)
+            if eos_id is not None and next_id.item() == eos_id:
+                break
+    finally:
+        model.train(was_training)
+
+    return tok.decode(idx[0, len(prompt_ids):].tolist()).removesuffix(EOS)
 
 
 class Head(nn.Module):
