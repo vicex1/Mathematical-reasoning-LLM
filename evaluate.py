@@ -123,7 +123,11 @@ def _print_results(results):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--checkpoint", type=Path, required=True)
+    parser.add_argument(
+        "--checkpoint",
+        type=Path,
+        default=Path("checkpoints/math_transformer.pt"),
+    )
     parser.add_argument("--eval-dir", type=Path, default=Path("eval"))
     parser.add_argument("--limit", type=int)
     parser.add_argument("--max-new-tokens", type=int, default=300)

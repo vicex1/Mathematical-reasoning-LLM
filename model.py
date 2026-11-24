@@ -39,9 +39,17 @@ def format_prompt(question):
     return f"User: {question}\nAssistant:"
 
 
+def default_device():
+    if torch.cuda.is_available():
+        return "cuda"
+    if torch.backends.mps.is_available():
+        return "mps"
+    return "cpu"
+
+
 def load_checkpoint(path, device=None):
     if device is None:
-        device = "cuda" if torch.cuda.is_available() else "cpu"
+        device = default_device()
     checkpoint = torch.load(
         Path(path), map_location=device, weights_only=True
     )

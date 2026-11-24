@@ -3,12 +3,13 @@ import json
 import math
 import random
 import re
+import time
 from pathlib import Path
 
 import torch
 
 from data_format import render
-from model import CharTokenizer, MathTransformer
+from model import CharTokenizer, MathTransformer, default_device
 
 
 QUESTION_PATTERN = re.compile(r"User: (.*?)\nAssistant:", re.DOTALL)
@@ -221,6 +222,7 @@ def main():
     parser.add_argument("--lr", type=float, default=3e-4)
     parser.add_argument("--eval-interval", type=int, default=300)
     parser.add_argument("--eval-iters", type=int, default=50)
+    parser.add_argument("--log-interval", type=int, default=50)
     parser.add_argument("--warmup-steps", type=int, default=100)
     parser.add_argument("--seed", type=int, default=1337)
     parser.add_argument("--n-embd", type=int, default=128)
@@ -233,7 +235,9 @@ def main():
     parser.add_argument(
         "--checkpoint", type=Path, default=Path("checkpoints/math_transformer.pt")
     )
-    parser.add_argument("--device", choices=("auto", "cpu", "cuda"), default="auto")
+    parser.add_argument(
+        "--device", choices=("auto", "cpu", "cuda", "mps"), default="auto"
+    )
     parser.add_argument("--cpu-threads", type=int)
     args = parser.parse_args()
 
@@ -241,13 +245,17 @@ def main():
         args.steps < 1
         or args.eval_interval < 1
         or args.eval_iters < 1
+        or args.log_interval < 1
         or args.warmup_steps < 1
     ):
         raise SystemExit(
-            "steps, eval-interval, eval-iters, and warmup-steps must be positive"
+            "steps, eval-interval, eval-iters, log-interval, "
+            "and warmup-steps must be positive"
         )
     if args.device == "cuda" and not torch.cuda.is_available():
         raise SystemExit("CUDA was requested but is not available")
+    if args.device == "mps" and not torch.backends.mps.is_available():
+        raise SystemExit("MPS was requested but is not available")
     if args.cpu_threads is not None:
         if args.cpu_threads < 1:
             raise SystemExit("cpu-threads must be positive")
@@ -275,7 +283,7 @@ def main():
 
     device = args.device
     if device == "auto":
-        device = "cuda" if torch.cuda.is_available() else "cpu"
+        device = default_device()
     print(
         f"Device: {device} | characters: {len(train_data) + len(val_data)} "
         f"| vocab: {tokenizer.vocab_size}"
@@ -320,6 +328,7 @@ def main():
     args.checkpoint.parent.mkdir(parents=True, exist_ok=True)
     best_val_loss = float("inf")
     best_step = None
+    training_started = time.monotonic()
     model.train()
     for step in range(args.steps):
         learning_rate = scheduled_learning_rate(
@@ -328,6 +337,7 @@ def main():
         for param_group in optimizer.param_groups:
             param_group["lr"] = learning_rate
         if step % args.eval_interval == 0 or step == args.steps - 1:
+            print(f"Evaluating at step {step}/{args.steps}", flush=True)
             metrics = estimate()
             print(
                 f"step {step}: train={metrics['train']:.3f}, "
@@ -349,6 +359,13 @@ def main():
         loss.backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
         optimizer.step()
+        if (step + 1) % args.log_interval == 0 or step == args.steps - 1:
+            elapsed = time.monotonic() - training_started
+            print(
+                f"Progress: {step + 1}/{args.steps} steps "
+                f"({elapsed:.1f}s elapsed)",
+                flush=True,
+            )
 
     run_config = vars(args) | {
         "device": device,

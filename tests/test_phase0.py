@@ -157,6 +157,7 @@ def test_cpu_training_smoke_saves_checkpoint_and_full_config(tmp_path):
     )
 
     assert result.returncode == 0, result.stdout + result.stderr
+    assert "Progress: 50/50 steps" in result.stdout
     assert checkpoint.is_file()
     config_path = checkpoint.with_suffix(".json")
     config = json.loads(config_path.read_text(encoding="utf-8"))
