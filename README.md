@@ -43,10 +43,18 @@ pip install -r requirements.txt
 For GPU training, install the PyTorch build appropriate for your CUDA version
 from https://pytorch.org/get-started/locally/.
 
-## Add training text
+## Add training data
 
-Put plain UTF-8 text files in `data/`. The included `data/toy_math.txt` is only
-a tiny demonstration corpus, nowhere near enough to create a useful model.
+The trainer reads JSONL records by default. Put them in
+`data/train_json/`; each record must contain `question`, `solution`, and
+`answer`. Plain UTF-8 `.txt` files in `data/` are opt-in with
+`--include-txt`; separate examples with blank lines and use the `User:` /
+`Assistant:` format. The included `data/toy_math.txt` is only a tiny
+demonstration corpus, nowhere near enough to create a useful model.
+
+PDFs are not read by `train.py`. Convert material to the supported JSONL or
+text format before training, and only use content you have permission to
+reproduce and use for model training.
 
 To create a reproducible synthetic corpus and held-out evaluation sets:
 
@@ -143,17 +151,33 @@ every message, scrape history, or retain conversations.
 - `eval/` — held-out evaluation sets; never training data
 - `checkpoints/` — generated model files
 
-## Limitations and roadmap
+## Research plan and current progress
 
-The initial model is intentionally small. No mathematical generalisation
-capability is implied by next-character training; evaluation and independent
-answer checking are essential.
+Work is limited to Phase 1 of the development plan. Later AST, symbolic-engine,
+and proof-checker work has **not** started. Results and the pre-registered
+criteria are recorded in [RESULTS.md](./RESULTS.md).
 
-Possible next steps:
+### Phase 1: reliable, measurable baseline
 
-1. Replace character-level tokenization with a subword tokenizer such as BPE.
-2. Expand the corpus with legally sourced mathematical material.
-3. Add mathematical evaluation benchmarks and a held-out evaluation set.
-4. Add a symbolic verifier (for example, SymPy) for algebra checks.
-5. Study continual-learning methods after baseline measurements.
-6. Only use Discord-derived training data if Discord expressly authorizes it.
+- **Milestone 1.1 — pipeline:** Complete. Training uses example-aligned,
+  padded batches and masks padding targets; resume equivalence and padding
+  behavior have tests; canonical deduplication and evaluation-leak checks are
+  active; inference input handling and Discord worker locking are covered.
+- **Milestone 1.2 — measurement:** Complete for the current 10,000-example
+  setup. The ID and OOD splits each contain 2,000 examples (500 per operation);
+  evaluation reports Wilson intervals, and the runner includes three seeds,
+  lookup and character 5-gram baselines, and a training memorisation probe.
+- **Milestone 1.3 — format ablation:** The initial registered run was null and
+  invalid for format comparison because it selected a checkpoint before the
+  final training step. That checkpoint-selection bug is fixed and the rerun is
+  complete. Exact-match accuracy remains near zero, no format met the
+  preregistered criterion, and no format winner is claimed.
+- **Diagnostic scale sweep — in progress:** Plain format only, 3k/10k/30k
+  steps, embedding sizes 128/256, and seeds 11/23/37. Training uses Apple MPS;
+  final evaluation uses CPU. The 128-size 3k and 10k configurations have
+  completed; 128-size 30k is running, with 256-size configurations queued.
+  Findings will be added to `RESULTS.md` after the sweep completes.
+
+The small model's results do not demonstrate mathematical reasoning or
+reliable arithmetic generalisation. Further architecture work is deferred
+until the baseline measurements are complete and reviewed.
