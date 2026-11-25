@@ -250,6 +250,8 @@ on MPS; evaluation uses CPU. Its reports will be added when complete.
   or merge. Follow-up commits remain local and unpushed.
 - The diagnosis and corrected-run report were committed as
   `ae33c55d1feadf5e78973657a8cf0f15b05d94b3`.
+- Expanded corrected-run confidence intervals and diagnosis details were
+  committed as `090f47d8327c33417f26cbcfcad61408443ade3a`.
 - The implementation and runner/reporting changes are recorded in commits
   `6e57c2da960fd83d21de66eba25da2df7ced5909` and
   `5647fc52d02c717e63a58d12b572b7fcd0c2d037`, respectively. The final report
