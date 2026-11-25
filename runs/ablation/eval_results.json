@@ -1,0 +1,418 @@
+{
+  "checkpoint": "runs/ablation/plain-11.pt",
+  "max_new_tokens": 180,
+  "batch_size": 16,
+  "device": "cpu",
+  "sets": {
+    "eval_id": {
+      "count": 2000,
+      "correct": 10,
+      "exact_match_accuracy": 0.005,
+      "well_formed": 1785,
+      "well_formed_rate": 0.8925,
+      "exact_match_ci95": [
+        0.0027181513013266943,
+        0.009179795123181112
+      ],
+      "well_formed_ci95": [
+        0.8781643924974155,
+        0.9053306701861817
+      ],
+      "per_op": {
+        "add": {
+          "count": 500,
+          "correct": 0,
+          "well_formed": 500,
+          "failures": [
+            {
+              "question": "What is 887 + 797?",
+              "expected": 1684,
+              "predicted": 1,
+              "output": " t the t th numbers. se ber: sides. Answer: 1"
+            },
+            {
+              "question": "What is 711 + 355?",
+              "expected": 1066,
+              "predicted": 1,
+              "output": " t the t th numbers. nse swe sides. Answer: 1"
+            },
+            {
+              "question": "What is 277 + 880?",
+              "expected": 1157,
+              "predicted": 1,
+              "output": " t the t th numbers. se ber: sides. Answer: 1"
+            },
+            {
+              "question": "What is 686 + 966?",
+              "expected": 1652,
+              "predicted": 1,
+              "output": " trswe t th numbers. Answer: sides. Answer: 1"
+            },
+            {
+              "question": "What is 483 + 448?",
+              "expected": 931,
+              "predicted": 1,
+              "output": " trswe t th numbers. Answer: sides. Answer: 1"
+            }
+          ],
+          "exact_match_accuracy": 0.0,
+          "well_formed_rate": 1.0,
+          "exact_match_ci95": [
+            0.0,
+            0.007624618530903363
+          ],
+          "well_formed_ci95": [
+            0.9923753814690964,
+            0.9999999999999999
+          ]
+        },
+        "sub": {
+          "count": 500,
+          "correct": 10,
+          "well_formed": 493,
+          "failures": [
+            {
+              "question": "What is 850 - 579?",
+              "expected": 271,
+              "predicted": 1,
+              "output": " t the t th numbers. se ber: sides. Answer: 1"
+            },
+            {
+              "question": "What is 612 - 161?",
+              "expected": 451,
+              "predicted": 1,
+              "output": " trswe t th numbers. Answer: sides. Answer: 1"
+            },
+            {
+              "question": "What is 836 - 186?",
+              "expected": 650,
+              "predicted": 1,
+              "output": " trswe t th numbers. Answer: sides. Answer: 1"
+            },
+            {
+              "question": "What is 50 - 47?",
+              "expected": 3,
+              "predicted": 1,
+              "output": " Multh the th numbers. Answer: sides. Answer: 1"
+            },
+            {
+              "question": "What is 696 - 456?",
+              "expected": 240,
+              "predicted": 1,
+              "output": " trswe t th numbers. Answer: sides. Answer: 1"
+            }
+          ],
+          "exact_match_accuracy": 0.02,
+          "well_formed_rate": 0.986,
+          "exact_match_ci95": [
+            0.010899065235569357,
+            0.03642056855409787
+          ],
+          "well_formed_ci95": [
+            0.9713865738597492,
+            0.9932022969282127
+          ]
+        },
+        "mul_digit": {
+          "count": 500,
+          "correct": 0,
+          "well_formed": 467,
+          "failures": [
+            {
+              "question": "What is 236 * 1?",
+              "expected": 236,
+              "predicted": 1,
+              "output": " Multheracthe numbers. Answer: sides. Answer: 1"
+            },
+            {
+              "question": "What is 549 * 9?",
+              "expected": 4941,
+              "predicted": 1,
+              "output": " Multheracthe numbers. Answer: sides. Answer: 1"
+            },
+            {
+              "question": "What is 691 * 0?",
+              "expected": 0,
+              "predicted": 1,
+              "output": " Multheracthe numbers. Answer: sides. Answer: 1"
+            },
+            {
+              "question": "What is 675 * 9?",
+              "expected": 6075,
+              "predicted": 1,
+              "output": " Multheracthe numbers. Answer: sides. Answer: 1"
+            },
+            {
+              "question": "What is 800 * 0?",
+              "expected": 0,
+              "predicted": 1,
+              "output": " Multheracthe numbers. Answer: sides. Answer: 1"
+            }
+          ],
+          "exact_match_accuracy": 0.0,
+          "well_formed_rate": 0.934,
+          "exact_match_ci95": [
+            0.0,
+            0.007624618530903363
+          ],
+          "well_formed_ci95": [
+            0.9087600691405885,
+            0.9526217619745875
+          ]
+        },
+        "equation": {
+          "count": 500,
+          "correct": 0,
+          "well_formed": 325,
+          "failures": [
+            {
+              "question": "Solve for x: x + 6 = 96.",
+              "expected": 90,
+              "predicted": 1,
+              "output": " t t t nse 1 s. Answer: 1"
+            },
+            {
+              "question": "Solve for x: x + 4 = 266.",
+              "expected": 262,
+              "predicted": null,
+              "output": " t t t se 1 s. Anultr: 1"
+            },
+            {
+              "question": "Solve for x: x + 4 = 424.",
+              "expected": 420,
+              "predicted": 1,
+              "output": " t t t se 1 s. Answer: 1"
+            },
+            {
+              "question": "Solve for x: x + 7 = 118.",
+              "expected": 111,
+              "predicted": 1,
+              "output": " t t t se 1 s. Answer: 1"
+            },
+            {
+              "question": "Solve for x: x + 4 = 93.",
+              "expected": 89,
+              "predicted": 1,
+              "output": " t t t nse 1 s. Answer: 1"
+            }
+          ],
+          "exact_match_accuracy": 0.0,
+          "well_formed_rate": 0.65,
+          "exact_match_ci95": [
+            0.0,
+            0.007624618530903363
+          ],
+          "well_formed_ci95": [
+            0.6071920689703412,
+            0.6905205454703878
+          ]
+        }
+      }
+    },
+    "eval_ood": {
+      "count": 2000,
+      "correct": 0,
+      "exact_match_accuracy": 0.0,
+      "well_formed": 1944,
+      "well_formed_rate": 0.972,
+      "exact_match_ci95": [
+        0.0,
+        0.0019171176005129348
+      ],
+      "well_formed_ci95": [
+        0.9638153485498011,
+        0.9783748924353146
+      ],
+      "per_op": {
+        "add": {
+          "count": 500,
+          "correct": 0,
+          "well_formed": 500,
+          "failures": [
+            {
+              "question": "What is 4382 + 5511?",
+              "expected": 9893,
+              "predicted": 1,
+              "output": " the t th numbe s. se ber: sides. Answer: 1"
+            },
+            {
+              "question": "What is 1738 + 1644?",
+              "expected": 3382,
+              "predicted": 1,
+              "output": " the t th numbe s. se ber: sides. Answer: 1"
+            },
+            {
+              "question": "What is 6775 + 4496?",
+              "expected": 11271,
+              "predicted": 1,
+              "output": " the t th numbe s. se ber: sides. Answer: 1"
+            },
+            {
+              "question": "What is 4261 + 7903?",
+              "expected": 12164,
+              "predicted": 1,
+              "output": " the t th numbe s. se ber: sides. Answer: 1"
+            },
+            {
+              "question": "What is 4390 + 9268?",
+              "expected": 13658,
+              "predicted": 1,
+              "output": " the t th numbe s. se ber: sides. Answer: 1"
+            }
+          ],
+          "exact_match_accuracy": 0.0,
+          "well_formed_rate": 1.0,
+          "exact_match_ci95": [
+            0.0,
+            0.007624618530903363
+          ],
+          "well_formed_ci95": [
+            0.9923753814690964,
+            0.9999999999999999
+          ]
+        },
+        "sub": {
+          "count": 500,
+          "correct": 0,
+          "well_formed": 500,
+          "failures": [
+            {
+              "question": "What is 6910 - 1162?",
+              "expected": 5748,
+              "predicted": 1,
+              "output": " the t th numbe s. se ber: sides. Answer: 1"
+            },
+            {
+              "question": "What is 8295 - 4794?",
+              "expected": 3501,
+              "predicted": 1,
+              "output": " the t th numbe s. se ber: sides. Answer: 1"
+            },
+            {
+              "question": "What is 8409 - 1491?",
+              "expected": 6918,
+              "predicted": 1,
+              "output": " the t th numbe s. se ber: sides. Answer: 1"
+            },
+            {
+              "question": "What is 6337 - 2406?",
+              "expected": 3931,
+              "predicted": 1,
+              "output": " the t th numbe s. se ber: sides. Answer: 1"
+            },
+            {
+              "question": "What is 2364 - 1957?",
+              "expected": 407,
+              "predicted": 1,
+              "output": " the t th numbe s. se ber: sides. Answer: 1"
+            }
+          ],
+          "exact_match_accuracy": 0.0,
+          "well_formed_rate": 1.0,
+          "exact_match_ci95": [
+            0.0,
+            0.007624618530903363
+          ],
+          "well_formed_ci95": [
+            0.9923753814690964,
+            0.9999999999999999
+          ]
+        },
+        "mul_digit": {
+          "count": 500,
+          "correct": 0,
+          "well_formed": 500,
+          "failures": [
+            {
+              "question": "What is 9553 * 5?",
+              "expected": 47765,
+              "predicted": 1,
+              "output": " Answeracthe numbers. Answer: sides. Answer: 1"
+            },
+            {
+              "question": "What is 9816 * 6?",
+              "expected": 58896,
+              "predicted": 1,
+              "output": " Answeracthe numbers. Answer: sides. Answer: 1"
+            },
+            {
+              "question": "What is 2751 * 2?",
+              "expected": 5502,
+              "predicted": 1,
+              "output": " Answeracthe numbers. Answer: sides. Answer: 1"
+            },
+            {
+              "question": "What is 7540 * 6?",
+              "expected": 45240,
+              "predicted": 1,
+              "output": " Answeracthe numbers. Answer: sides. Answer: 1"
+            },
+            {
+              "question": "What is 1381 * 0?",
+              "expected": 0,
+              "predicted": 1,
+              "output": " Answeracthe numbers. Answer: sides. Answer: 1"
+            }
+          ],
+          "exact_match_accuracy": 0.0,
+          "well_formed_rate": 1.0,
+          "exact_match_ci95": [
+            0.0,
+            0.007624618530903363
+          ],
+          "well_formed_ci95": [
+            0.9923753814690964,
+            0.9999999999999999
+          ]
+        },
+        "equation": {
+          "count": 500,
+          "correct": 0,
+          "well_formed": 444,
+          "failures": [
+            {
+              "question": "Solve for x: x + 9 = 2857.",
+              "expected": 2848,
+              "predicted": 1,
+              "output": " t t nse 1 s. Answer: 1"
+            },
+            {
+              "question": "Solve for x: x + 2 = 1251.",
+              "expected": 1249,
+              "predicted": 1,
+              "output": " t t nse 1 s. Answer: 1"
+            },
+            {
+              "question": "Solve for x: x + 9 = 3925.",
+              "expected": 3916,
+              "predicted": 1,
+              "output": " t t nse 1 s. Answer: 1"
+            },
+            {
+              "question": "Solve for x: x + 7 = 3636.",
+              "expected": 3629,
+              "predicted": 1,
+              "output": " t t nse 1 s. Answer: 1"
+            },
+            {
+              "question": "Solve for x: x + 3 = 2353.",
+              "expected": 2350,
+              "predicted": 1,
+              "output": " t t nse 1 s. Answer: 1"
+            }
+          ],
+          "exact_match_accuracy": 0.0,
+          "well_formed_rate": 0.888,
+          "exact_match_ci95": [
+            0.0,
+            0.007624618530903363
+          ],
+          "well_formed_ci95": [
+            0.8573456933034787,
+            0.9127376027165404
+          ]
+        }
+      }
+    }
+  }
+}

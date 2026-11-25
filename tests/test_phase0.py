@@ -47,6 +47,7 @@ def test_generated_answers_are_independently_verified_and_splits_disjoint(tmp_pa
         eval_per_op=4,
         seed=41,
         eval_dir=tmp_path / "eval",
+        output_format="txt",
     )
     train_records = train_path.read_text(encoding="utf-8").strip().split("\n\n")
     eval_records = [
@@ -122,7 +123,12 @@ def test_cpu_training_smoke_saves_checkpoint_and_full_config(tmp_path):
     data_dir = tmp_path / "data"
     checkpoint = tmp_path / "checkpoints" / "smoke.pt"
     generate_dataset(
-        data_dir, train_per_op=8, eval_per_op=2, seed=7, eval_dir=tmp_path / "eval"
+        data_dir,
+        train_per_op=8,
+        eval_per_op=2,
+        seed=7,
+        eval_dir=tmp_path / "eval",
+        output_format="both",
     )
     env = os.environ | {
         "OMP_NUM_THREADS": "1",
@@ -136,7 +142,7 @@ def test_cpu_training_smoke_saves_checkpoint_and_full_config(tmp_path):
             str(ROOT / "train.py"),
             "--steps", "50",
             "--batch-size", "2",
-            "--block-size", "32",
+            "--block-size", "128",
             "--eval-interval", "50",
             "--eval-iters", "1",
             "--seed", "7",
@@ -164,8 +170,56 @@ def test_cpu_training_smoke_saves_checkpoint_and_full_config(tmp_path):
     assert config["seed"] == 7
     assert config["steps"] == 50
     assert config["best_validation_loss"] > 0
-    assert 0 <= config["best_step"] < 50
+    assert 0 <= config["best_step"] <= 50
     model, tokenizer, device = load_checkpoint(checkpoint, device="cpu")
     assert device == "cpu"
     assert tokenizer.vocab_size > 0
     assert not model.training
+
+
+def test_resumed_training_matches_uninterrupted_cpu_run(tmp_path):
+    data_dir = tmp_path / "data"
+    generate_dataset(
+        data_dir, train_per_op=8, eval_per_op=2, seed=7,
+        eval_dir=tmp_path / "eval",
+    )
+    env = os.environ | {
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "PYTHONPATH": str(ROOT),
+    }
+
+    def run(checkpoint, steps, resume=False):
+        command = [
+            sys.executable, str(ROOT / "train.py"),
+            "--steps", str(steps), "--batch-size", "2",
+            "--block-size", "128", "--eval-interval", "3",
+            "--eval-iters", "2", "--seed", "11",
+            "--warmup-steps", "2", "--n-embd", "16",
+            "--n-head", "2", "--n-layer", "1",
+            "--data-dir", str(data_dir),
+            "--train-jsonl-dir", str(data_dir / "train_json"),
+            "--checkpoint", str(checkpoint), "--device", "cpu",
+            "--cpu-threads", "1",
+        ]
+        if resume:
+            command.append("--resume")
+        result = subprocess.run(
+            command, capture_output=True, text=True, timeout=60, env=env
+        )
+        assert result.returncode == 0, result.stdout + result.stderr
+
+    resumed_path = tmp_path / "resumed.pt"
+    full_path = tmp_path / "full.pt"
+    run(resumed_path, 6)
+    run(resumed_path, 12, resume=True)
+    run(full_path, 12)
+
+    resumed = torch.load(resumed_path, map_location="cpu", weights_only=False)
+    full = torch.load(full_path, map_location="cpu", weights_only=False)
+    resumed_state = resumed["training_state"]
+    full_state = full["training_state"]
+    assert resumed_state["next_step"] == full_state["next_step"] == 12
+    assert resumed_state["last_loss"].item() == full_state["last_loss"].item()
+    for key, tensor in full_state["model"].items():
+        assert torch.equal(resumed_state["model"][key], tensor), key

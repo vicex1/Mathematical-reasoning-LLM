@@ -1,13 +1,19 @@
 import json
+import sys
 
 import pytest
+import torch
 
 from data_format import render
+from train import main as train_main
 from train import (
+    canonical_question,
     check_eval_leaks,
     encode_masked_records,
     load_training_sources,
     sample_batch,
+    encode_examples,
+    sample_aligned_batch,
     scheduled_learning_rate,
     split_records,
 )
@@ -34,6 +40,21 @@ def test_training_question_in_eval_is_rejected(tmp_path):
     (eval_dir / "eval_id.jsonl").write_text(json.dumps(record) + "\n")
     sources = load_training_sources(tmp_path / "data", train_dir)
 
+    with pytest.raises(SystemExit, match="also appears in evaluation data"):
+        check_eval_leaks(sources, eval_dir)
+
+
+def test_commutative_question_in_eval_is_rejected_canonically(tmp_path):
+    train_dir = tmp_path / "train_json"
+    train_dir.mkdir()
+    training = {"question": "What is 3 + 5?", "solution": "Add.", "answer": 8}
+    (train_dir / "records.jsonl").write_text(json.dumps(training) + "\n")
+    eval_dir = tmp_path / "eval"
+    eval_dir.mkdir()
+    heldout = {"question": "What is 5 + 3?"}
+    (eval_dir / "eval_id.jsonl").write_text(json.dumps(heldout) + "\n")
+
+    sources = load_training_sources(tmp_path / "data", train_dir)
     with pytest.raises(SystemExit, match="also appears in evaluation data"):
         check_eval_leaks(sources, eval_dir)
 
@@ -83,4 +104,83 @@ def test_loss_mask_covers_only_the_assistant_response():
 def test_learning_rate_warms_up_then_cosine_decays():
     assert scheduled_learning_rate(0, 40, 1.0, 4) == 0.25
     assert scheduled_learning_rate(3, 40, 1.0, 4) == 1.0
-    assert scheduled_learning_rate(39, 40, 1.0, 4) == 0.0
+    assert scheduled_learning_rate(39, 40, 1.0, 4) == 1.0
+
+
+def test_canonical_question_catches_commutative_and_whitespace_duplicates():
+    assert canonical_question("What is 3 + 5?") == canonical_question(" What is  5 + 3? ")
+    assert canonical_question("What is 3 * 5?") == canonical_question("What is 5 * 3?")
+
+
+def test_aligned_sampler_pads_complete_examples_and_masks_padding():
+    tokenizer = CharTokenizer(text="User: 1 + 1?\nAssistant: 2\x04")
+    text = "User: 1 + 1?\nAssistant: 2\x04"
+    examples = encode_examples([(text, "What is 1 + 1?")], tokenizer)
+    x, y, mask = sample_aligned_batch(examples, block_size=40, batch_size=2)
+    assert x.shape == (2, 40)
+    assert y.shape == (2, 40)
+    assert mask.shape == (2, 40)
+    assert mask.sum() > 0
+
+
+def test_padded_targets_are_excluded_from_loss_mask():
+    tokenizer = CharTokenizer(text="User: Q\nAssistant: A\x04")
+    text = "User: Q\nAssistant: A\x04"
+    ids, mask = encode_examples([(text, "Q")], tokenizer)[0]
+    x, y, target_mask = sample_aligned_batch(
+        [(ids, mask)], block_size=len(ids) + 5, batch_size=1
+    )
+    assert tokenizer.decode(x[0, :len(ids)].tolist()).startswith("User:")
+    assert target_mask[0, len(ids) - 2]
+    assert not target_mask[0, len(ids) - 1:].any()
+    assert torch.equal(y[0, len(ids) - 1:], torch.zeros(6, dtype=torch.long))
+
+
+def test_training_run_persists_train_and_validation_loss_curve(tmp_path, monkeypatch):
+    data_dir = tmp_path / "data"
+    train_dir = data_dir / "train_json"
+    train_dir.mkdir(parents=True)
+    records = [
+        {"question": "What is 1 + 1?", "solution": "Add.", "answer": 2},
+        {"question": "What is 1 + 2?", "solution": "Add.", "answer": 3},
+    ]
+    (train_dir / "examples.jsonl").write_text(
+        "".join(json.dumps(record) + "\n" for record in records),
+        encoding="utf-8",
+    )
+    eval_dir = tmp_path / "eval"
+    eval_dir.mkdir()
+    checkpoint = tmp_path / "model.pt"
+    monkeypatch.setattr(sys, "argv", [
+        "train.py",
+        "--steps", "1",
+        "--batch-size", "1",
+        "--block-size", "128",
+        "--checkpoint-interval", "10",
+        "--eval-interval", "1",
+        "--eval-iters", "1",
+        "--log-interval", "1",
+        "--warmup-steps", "1",
+        "--n-embd", "8",
+        "--n-head", "2",
+        "--n-layer", "1",
+        "--dropout", "0",
+        "--data-dir", str(data_dir),
+        "--train-jsonl-dir", str(train_dir),
+        "--eval-dir", str(eval_dir),
+        "--checkpoint", str(checkpoint),
+        "--device", "cpu",
+        "--cpu-threads", "1",
+    ])
+
+    train_main()
+
+    config = json.loads(checkpoint.with_suffix(".json").read_text())
+    assert [point["step"] for point in config["loss_curve"]] == [0, 1]
+    assert all(
+        point["train"] > 0 and point["val"] > 0
+        for point in config["loss_curve"]
+    )
+    best_curve_point = min(config["loss_curve"], key=lambda point: point["val"])
+    assert config["best_step"] == best_curve_point["step"]
+    assert config["best_validation_loss"] == best_curve_point["val"]

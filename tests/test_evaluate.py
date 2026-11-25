@@ -1,7 +1,15 @@
+import json
+
 from model import CharTokenizer, EOS
-from evaluate import evaluate_records
+from evaluate import evaluate_records, wilson_interval
+from baselines import CharacterNgram, lookup_predictions
 
 import torch
+
+
+def test_wilson_interval_is_bounded():
+    low, high = wilson_interval(50, 100)
+    assert 0.0 <= low <= high <= 1.0
 
 
 class ScriptedModel(torch.nn.Module):
@@ -21,7 +29,7 @@ class ScriptedModel(torch.nn.Module):
         logits[:, -1, token_id] = 100.0
         self.token_index += 1
         if token_id == self.sequences[self.sequence_index][-1]:
-            self.sequence_index += 1
+            self.sequence_index = (self.sequence_index + 1) % len(self.sequences)
             self.token_index = 0
         return logits, None
 
@@ -43,7 +51,9 @@ def test_evaluate_records_counts_correct_wrong_and_malformed_outputs():
     sequences = [tokenizer.encode(output + EOS) for output in outputs]
     model = ScriptedModel(tokenizer.vocab_size, sequences)
 
-    results = evaluate_records(model, tokenizer, "cpu", records, max_new_tokens=40)
+    results = evaluate_records(
+        model, tokenizer, "cpu", records, max_new_tokens=40, batch_size=1
+    )
 
     assert results["count"] == 3
     assert results["correct"] == 1
@@ -51,3 +61,47 @@ def test_evaluate_records_counts_correct_wrong_and_malformed_outputs():
     assert results["per_op"]["add"]["exact_match_accuracy"] == 1 / 3
     assert len(results["per_op"]["add"]["failures"]) == 2
     assert results["per_op"]["add"]["failures"][1]["predicted"] is None
+    assert len(results["exact_match_ci95"]) == 2
+    persisted = json.loads(json.dumps(results))
+    assert len(persisted["per_op"]["add"]["exact_match_ci95"]) == 2
+
+
+def test_batched_and_unbatched_evaluation_match():
+    records = [
+        {"op": "add", "question": "What is 1 + 2?", "answer": 3},
+        {"op": "add", "question": "What is 2 + 1?", "answer": 3},
+        {"op": "add", "question": "What is 2 + 2?", "answer": 4},
+    ]
+    output = " Answer: 3"
+    prompt = "User: What is 1 + 2?\nAssistant:"
+    vocab = sorted(set(prompt + output + EOS))
+    tokenizer = CharTokenizer(vocab=vocab)
+    sequence = tokenizer.encode(output + EOS)
+
+    def run(batch_size):
+        model = ScriptedModel(tokenizer.vocab_size, [sequence])
+        return evaluate_records(
+            model, tokenizer, "cpu", records,
+            max_new_tokens=40, batch_size=batch_size,
+        )
+
+    unbatched = run(1)
+    batched = run(3)
+    assert batched == unbatched
+
+
+def test_lookup_uses_canonical_questions_and_ngram_is_deterministic():
+    training = [{
+        "op": "add",
+        "question": "What is 3 + 5?",
+        "solution": "Add the numbers.",
+        "answer": 8,
+    }]
+    queries = [
+        {"op": "add", "question": "What is 5 + 3?", "answer": 8},
+        {"op": "add", "question": "What is 2 + 1?", "answer": 3},
+    ]
+    assert lookup_predictions(training, queries) == [8, None]
+    ngram = CharacterNgram(training)
+    prompt = "User: What is 3 + 5?\nAssistant:"
+    assert ngram.complete(prompt) == ngram.complete(prompt)
