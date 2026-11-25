@@ -40,9 +40,15 @@ committed separately before the first ablation run: `3c8231ca4b8c3b1bf0e73a3893b
   excludes zero for both. Otherwise report the result as null or inconclusive.
 - **Results:** Not run at registration time.
 
-## Phase 1.2/1.3 final report
+## Original Phase 1.2/1.3 run (preserved as a null/failed run)
 
-The complete run used the registered 3 formats × 3 seeds, 300 training steps,
+This is the original run as measured; its metrics are retained unchanged. It
+is a failed run for conclusions. **Root cause:** the trainer evaluated only
+steps 0, 100, and 200 of 300 and never considered the final trained state,
+so checkpoint selection used a stale model. The correction and re-run follow
+below. Do not infer a format ranking from this original table.
+
+The run used the registered 3 formats × 3 seeds, 300 training steps,
 the same 10,000-record training corpus, identical model dimensions, and full
 held-out sets of 2,000 records each. Each split has 500 examples per operation.
 The evaluation data were used only for this final reporting run; they were not
@@ -105,6 +111,123 @@ The standard evaluator CLI was also run on the plain/seed-11 checkpoint; its
 [`eval_results.json`](./runs/ablation/eval_results.json) contains overall and
 per-operation Wilson intervals for ID and OOD.
 
+## Diagnosis and corrected re-run
+
+**Root cause:** the 300-step trainer evaluated at steps 0, 100, and 200, but
+did not evaluate or consider the model after the 300th optimizer step.
+`run_experiments.py` loaded the best checkpoint from those earlier
+evaluations. A diagnostic reproduction confirmed that all nine pre-fix
+checkpoints selected step 200 even though step-300 validation loss was lower.
+For example, plain seed 11 went from 2.192 at step 200 to 1.457 at step 300.
+This checkpoint-selection bug explains the especially poor original
+formatting rates; gold parsing, mask coverage, tokenizer round-trips, and
+context lengths all passed.
+
+**Fix:** the trainer now evaluates the final state and includes it in best
+checkpoint selection. The corrected re-run selected step 300 for all nine
+configurations. Its complete curves, per-seed answer-digit teacher-forced
+accuracy, five greedy ID outputs per format, token lengths, and Wilson
+intervals are recorded in
+[`rerun_finalstep/experiment_results.json`](./runs/ablation/rerun_finalstep/experiment_results.json).
+The separate pre-fix reproduction is retained at
+[`diagnostic_rerun/experiment_results.json`](./runs/ablation/diagnostic_rerun/experiment_results.json)
+and is diagnostic only, not a valid format comparison.
+
+| Format | Seed | Train loss 0 → 300 | Validation loss 0 → 300 | Teacher-forced answer-digit accuracy (train / ID) |
+|---|---:|---:|---:|---:|
+| Plain | 11 | 3.929 → 1.476 | 3.933 → 1.457 | 9.50% / 10.00% |
+| Plain | 23 | 3.934 → 1.538 | 3.935 → 1.505 | 8.58% / 9.48% |
+| Plain | 37 | 3.896 → 1.376 | 3.901 → 1.387 | 7.12% / 7.42% |
+| Reversed | 11 | 3.929 → 1.431 | 3.930 → 1.409 | 2.63% / 2.79% |
+| Reversed | 23 | 3.925 → 1.511 | 3.926 → 1.480 | 2.91% / 3.14% |
+| Reversed | 37 | 3.905 → 1.382 | 3.907 → 1.396 | 3.23% / 3.45% |
+| Scratchpad | 11 | 3.930 → 1.704 | 3.927 → 1.689 | 9.29% / 8.82% |
+| Scratchpad | 23 | 3.909 → 1.765 | 3.909 → 1.745 | 11.03% / 11.17% |
+| Scratchpad | 37 | 3.925 → 1.639 | 3.928 → 1.640 | 6.87% / 7.26% |
+
+The full loss curves have points at 0, 100, 200, and 300 in the JSON report.
+An initial ad-hoc overfit digit-accuracy calculation had an indexing error
+and is discarded; the corrected, tested metric above includes all answer
+digits.
+
+| Format | ID exact match (mean ± seed SD) | ID well-formed (mean ± seed SD) | OOD exact match (mean ± seed SD) | OOD well-formed (mean ± seed SD) | Train-probe exact match | Memorisation gap (mean ± seed SD, pp) |
+|---|---:|---:|---:|---:|---:|---:|
+| Plain | 0.417% ± 0.115% | 89.85% ± 9.96% | 0% ± 0% | 84.18% ± 13.75% | 0.167% ± 0.289% | −0.250 ± 0.361 |
+| Reversed | 0.117% ± 0.104% | 19.70% ± 18.78% | 0% ± 0% | 17.22% ± 14.44% | 0% ± 0% | −0.117 ± 0.104 |
+| Scratchpad | 0.017% ± 0.029% | 42.65% ± 47.34% | 0.017% ± 0.029% | 57.53% ± 49.45% | 0% ± 0% | −0.017 ± 0.029 |
+
+Corrected per-seed and per-operation Wilson CIs are in the report. Exact-match
+accuracy remains near zero, no format met the registered success criterion,
+and no format ordering or generalisation claim is made. The pre-registered
+thresholds and protocol were not changed.
+
+The lookup baseline scored 0/2,000 on ID and OOD for every seed and run. The
+character 5-gram scored 0/2,000 on both sets for plain and scratchpad; for
+reversed it scored 54/2,000 ID (2.70%, 95% Wilson CI 2.08–3.51%) and 48/2,000
+OOD (2.40%, CI 1.81–3.17%). The table below records each run's memorisation
+gap; baseline and probe counts for each are in their linked JSON reports.
+
+| Format | Seed | Original gap (pp) | Pre-fix diagnostic gap (pp) | Corrected re-run gap (pp) | 5-gram ID / OOD |
+|---|---:|---:|---:|---:|---|
+| Plain | 11 | 0.00 | 0.10 | −0.35 | 0 / 0 |
+| Plain | 23 | −0.30 | −0.20 | 0.15 | 0 / 0 |
+| Plain | 37 | −0.20 | 0.00 | −0.55 | 0 / 0 |
+| Reversed | 11 | 0.00 | 0.00 | −0.20 | 54 / 48 |
+| Reversed | 23 | 0.00 | 0.00 | −0.15 | 54 / 48 |
+| Reversed | 37 | 0.00 | 0.00 | 0.00 | 54 / 48 |
+| Scratchpad | 11 | 0.00 | 0.00 | 0.00 | 0 / 0 |
+| Scratchpad | 23 | 0.00 | 0.00 | −0.05 | 0 / 0 |
+| Scratchpad | 37 | 0.00 | 0.00 | 0.00 | 0 / 0 |
+
+### Input, mask, parse, and output checks
+
+For each format, all 10,000 rendered gold training examples parsed to their
+expected answers and round-tripped through the character tokenizer. No
+training example exceeded `block_size=256`. The vocabulary has no dedicated
+padding token: batches right-pad with token ID 0, and the target loss mask is
+false for every padding position. In the example below, next-token targets
+are shifted by one character, so the first `U` is context only; prompt and
+assistant-prefix targets are excluded, and the response is included.
+
+`<EOS>` in the examples is a readable label for the end-of-sequence character
+(`\x04`).
+
+| Format | Longest example | Decoded example | Excluded from loss | Included in loss |
+|---|---:|---|---|---|
+| Plain | 84 | `User: What is 632 + 947?\nAssistant: Add the two numbers. Answer: 1579<EOS>` | `ser: What is 632 + 947?\nAssistant:` | ` Add the two numbers. Answer: 1579<EOS>` |
+| Reversed | 95 | `User: What is 632 + 947?\nAssistant: Add the two numbers. Answer (reversed): 9751<EOS>` | `ser: What is 632 + 947?\nAssistant:` | ` Add the two numbers. Answer (reversed): 9751<EOS>` |
+| Scratchpad | 180 | `User: What is 632 + 947?\nAssistant: Column work: ones 2+7+0=9, write 9, carry 0; tens 3+4+0=7, write 7, carry 0; hundreds 6+9+0=15, write 5, carry 1; final carry 1. Answer: 1579<EOS>` | `ser: What is 632 + 947?\nAssistant:` | ` Column work: ones 2+7+0=9, write 9, carry 0; tens 3+4+0=7, write 7, carry 0; hundreds 6+9+0=15, write 5, carry 1; final carry 1. Answer: 1579<EOS>` |
+
+The original-run diagnostic samples had 35-token prompts. Plain outputs were
+45 tokens (80 total); reversed outputs were 56–57 (91–92 total); scratchpad
+outputs hit the 180-token generation limit (215 total). None exceeded the
+256-token context, and the sampled scratchpad outputs reached—but did not
+exceed—the generation cap. The original report did not retain their raw
+strings. In the corrected re-run, all 15 persisted samples were below both
+limits: plain totals were 65–67 tokens, reversed totals 77, and scratchpad
+totals 177 (142 generated tokens of the 180-token cap). Full prompts,
+outputs, lengths, and exceed/cap flags are in its JSON report.
+
+The 64-example sanity test reached training loss ≤0.01 for each format and
+produced parseable outputs on all 64: exact answers were 64/64 plain, 60/64
+reversed, and 56/64 scratchpad. The low-loss optimization gate passed, but
+generation was not exact on every reversed/scratchpad example; treat this as
+a partial sanity signal, not proof that every generation path is correct.
+
+The plain-only 3k/10k/30k × 128/256 × three-seed sweep is running separately
+on MPS; evaluation uses CPU. Its reports will be added when complete.
+
+## Validation
+
+- `ruff check .`: passed.
+- `python3 -m pytest -q`: 30 passed; two upstream `discord.py` deprecation
+  warnings.
+- The standalone `pytest -q` entry point failed collection because it did not
+  put the repository root on `sys.path` (seven root-module import errors).
+  Running pytest as a Python module resolved the invocation issue; no test
+  failures remain.
+- `git diff --check`: passed.
+
 ## Dataset and implementation notes
 
 - `SECURITY.md` was not present locally at the time of this work.
@@ -114,7 +237,11 @@ per-operation Wilson intervals for ID and OOD.
   `6e57c2da960fd83d21de66eba25da2df7ced5909` and
   `5647fc52d02c717e63a58d12b572b7fcd0c2d037`, respectively. The final report
   and evaluation JSON are committed in `21ef2a9` (full hash
-  `21ef2a9b5b3e8b469c96e3d59f293386280e91cb`).
+  `21ef2a92496e8e04a507836df7b3dd2af3776809`).
+- Diagnostic instrumentation, final-step checkpoint selection, and long-run
+  checkpoint options are in commits `9c1d7fb3c342985026cbd97f888ec61c3b7ef03b`,
+  `a2478fa2eab4874b4e7dd9d1557ac9eb7c885b9a`, and
+  `6d07c4dfdacb2eb25d8464124e12c410d6f59a38`.
 - Phase 1 infrastructure alone is not evidence of arithmetic learning. No
   reasoning or generalisation capability is claimed without the registered
   measurements.
