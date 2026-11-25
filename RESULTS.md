@@ -300,10 +300,11 @@ baselines, and hashes are in the six
 ## Dataset and implementation notes
 
 - `SECURITY.md` was not present locally at the time of this work.
-- Before finalizing the scale-sweep report, the repository branch matched its
-  configured origin (`0` commits ahead and `0` behind); no upstream divergence
-  required a rebase or merge. The final sweep-report commit hash will be
-  recorded here after it is created.
+- Before creating the scale-sweep report commit, the repository branch matched
+  its configured origin (`0` commits ahead and `0` behind); no upstream
+  divergence required a rebase or merge. The six sweep reports and progress
+  refresh are recorded in commit
+  `deb089718b632a2738e3a4277fb0974205dc0113`.
 - The diagnosis and corrected-run report were committed as
   `ae33c55d1feadf5e78973657a8cf0f15b05d94b3`.
 - Expanded corrected-run confidence intervals and diagnosis details were
