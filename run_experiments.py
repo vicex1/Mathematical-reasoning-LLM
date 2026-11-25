@@ -10,9 +10,16 @@ from pathlib import Path
 import torch
 
 from baselines import evaluate_baselines
+from data_format import render
 from evaluate import evaluate_records, wilson_interval
 from train import _read_jsonl_records, load_training_sources, split_records
-from model import default_device, load_checkpoint
+from model import (
+    EOS,
+    complete,
+    default_device,
+    format_prompt,
+    load_checkpoint,
+)
 
 
 ROOT = Path(__file__).resolve().parent
@@ -61,6 +68,96 @@ def _gap_interval(train_metrics, heldout_metrics):
     return [lower, upper]
 
 
+def _answer_digit_positions(text, format_name):
+    marker = (
+        "Answer (reversed):" if format_name == "reversed" else "Answer:"
+    )
+    marker_index = text.rfind(marker)
+    if marker_index < 0:
+        raise ValueError(f"Rendered answer marker not found for {format_name}")
+    answer_start = marker_index + len(marker)
+    answer_text = text[answer_start:].split(EOS, 1)[0]
+    answer = answer_text.strip()
+    answer_start += len(answer_text) - len(answer_text.lstrip())
+    positions = [
+        position
+        for position in range(answer_start, answer_start + len(answer))
+        if text[position].isdigit()
+    ]
+    if not positions:
+        raise ValueError(f"Rendered answer has no digits for {format_name}")
+    return positions
+
+
+def teacher_forced_answer_digit_accuracy(
+    model, tokenizer, device, records, format_name, batch_size=64
+):
+    if batch_size < 1:
+        raise ValueError("batch_size must be positive")
+    grouped = {}
+    for record in records:
+        text = render(record, format_name)
+        ids = tokenizer.encode(text)
+        if len(ids) > model.block_size:
+            raise ValueError(
+                f"Rendered example length {len(ids)} exceeds "
+                f"block_size {model.block_size}"
+            )
+        positions = _answer_digit_positions(text, format_name)
+        grouped.setdefault(len(ids), []).append((ids, positions))
+
+    if not grouped:
+        raise ValueError("At least one record is required")
+    was_training = model.training
+    model.eval()
+    correct = 0
+    total = 0
+    try:
+        with torch.no_grad():
+            for entries in grouped.values():
+                for offset in range(0, len(entries), batch_size):
+                    batch = entries[offset:offset + batch_size]
+                    inputs = torch.tensor(
+                        [ids[:-1] for ids, _ in batch],
+                        dtype=torch.long,
+                        device=device,
+                    )
+                    logits, _ = model(inputs)
+                    predictions = logits.argmax(dim=-1)
+                    rows = []
+                    target_positions = []
+                    expected_ids = []
+                    for row, (ids, positions) in enumerate(batch):
+                        for position in positions:
+                            if position == 0:
+                                raise ValueError(
+                                    "Answer digit has no preceding input token"
+                                )
+                            rows.append(row)
+                            target_positions.append(position - 1)
+                            expected_ids.append(ids[position])
+                    row_ids = torch.tensor(rows, dtype=torch.long, device=device)
+                    token_positions = torch.tensor(
+                        target_positions, dtype=torch.long, device=device
+                    )
+                    expected = torch.tensor(
+                        expected_ids, dtype=torch.long, device=device
+                    )
+                    correct += int(
+                        (
+                            predictions[row_ids, token_positions] == expected
+                        ).sum().item()
+                    )
+                    total += len(expected_ids)
+    finally:
+        model.train(was_training)
+    return {
+        "correct": correct,
+        "count": total,
+        "accuracy": correct / total,
+    }
+
+
 def _aggregate(results):
     summary = {}
     for format_name in FORMATS:
@@ -103,7 +200,10 @@ def _aggregate(results):
 
 def run(args):
     device = default_device() if args.device == "auto" else args.device
-    if device == "cpu":
+    eval_device = (
+        default_device() if args.eval_device == "auto" else args.eval_device
+    )
+    if "cpu" in {device, eval_device}:
         torch.set_num_threads(args.cpu_threads)
     train_path = Path(args.train_jsonl)
     train_dir = train_path.parent
@@ -148,20 +248,31 @@ def run(args):
                 "--cpu-threads", str(args.cpu_threads),
             ]
             subprocess.run(command, cwd=ROOT, check=True)
-            model, tokenizer, device = load_checkpoint(checkpoint, device=device)
+            train_config = json.loads(
+                checkpoint.with_suffix(".json").read_text(encoding="utf-8")
+            )
+            model, tokenizer, _ = load_checkpoint(
+                checkpoint, device=eval_device
+            )
             model.eval()
             id_metrics = evaluate_records(
-                model, tokenizer, device, id_records,
+                model, tokenizer, eval_device, id_records,
                 max_new_tokens=args.max_new_tokens, batch_size=args.eval_batch_size,
             )
             ood_metrics = evaluate_records(
-                model, tokenizer, device, ood_records,
+                model, tokenizer, eval_device, ood_records,
                 max_new_tokens=args.max_new_tokens, batch_size=args.eval_batch_size,
             )
             probe_rows = _probe_sample(train_rows, seed)
             probe_metrics = evaluate_records(
-                model, tokenizer, device, probe_rows,
+                model, tokenizer, eval_device, probe_rows,
                 max_new_tokens=args.max_new_tokens, batch_size=args.eval_batch_size,
+            )
+            train_digit_accuracy = teacher_forced_answer_digit_accuracy(
+                model, tokenizer, eval_device, train_rows, format_name
+            )
+            id_digit_accuracy = teacher_forced_answer_digit_accuracy(
+                model, tokenizer, eval_device, id_records, format_name
             )
             gap = (
                 probe_metrics["exact_match_accuracy"]
@@ -185,8 +296,45 @@ def run(args):
                     "train_sample": probe_metrics["exact_match_accuracy"],
                     "heldout": id_metrics["exact_match_accuracy"],
                 },
+                "training_curve": train_config["loss_curve"],
+                "teacher_forced_answer_digit_accuracy": {
+                    "train": train_digit_accuracy,
+                    "eval_id": id_digit_accuracy,
+                },
                 "baselines": baseline,
             })
+            if seed == args.seeds[0]:
+                raw_id_samples = []
+                for record in id_records[:5]:
+                    prompt = format_prompt(record["question"])
+                    output = complete(
+                        model,
+                        tokenizer,
+                        eval_device,
+                        prompt,
+                        max_new_tokens=args.max_new_tokens,
+                        temperature=0,
+                    )
+                    prompt_tokens = len(tokenizer.encode(prompt))
+                    output_tokens = len(tokenizer.encode(output))
+                    raw_id_samples.append({
+                        "question": record["question"],
+                        "prompt": prompt,
+                        "output": output,
+                        "prompt_tokens": prompt_tokens,
+                        "output_tokens": output_tokens,
+                        "total_tokens": prompt_tokens + output_tokens,
+                        "exceeds_block_size": (
+                            prompt_tokens + output_tokens > args.block_size
+                        ),
+                        "exceeds_max_new_tokens": (
+                            output_tokens > args.max_new_tokens
+                        ),
+                        "generation_limit_reached": (
+                            output_tokens == args.max_new_tokens
+                        ),
+                    })
+                results[-1]["raw_id_samples"] = raw_id_samples
             del model
 
     report = {
@@ -198,6 +346,7 @@ def run(args):
             "seeds": args.seeds,
             "steps": args.steps,
             "device": device,
+            "evaluation_device": eval_device,
             "cpu_threads": args.cpu_threads,
             "torch_version": torch.__version__,
             "batch_size": args.batch_size,
@@ -254,6 +403,9 @@ def main():
     parser.add_argument("--cpu-threads", type=int, default=1)
     parser.add_argument(
         "--device", choices=("auto", "cpu", "cuda", "mps"), default="auto"
+    )
+    parser.add_argument(
+        "--eval-device", choices=("auto", "cpu", "cuda", "mps"), default="auto"
     )
     parser.add_argument("--eval-batch-size", type=int, default=16)
     parser.add_argument("--max-new-tokens", type=int, default=180)

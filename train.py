@@ -384,6 +384,7 @@ def main():
     best_val_loss = float("inf")
     best_step = None
     checkpoint_payload = None
+    loss_curve = []
     if args.resume:
         if not args.checkpoint.exists():
             raise SystemExit(f"Resume checkpoint not found: {args.checkpoint}")
@@ -412,6 +413,7 @@ def main():
         start_step = state["next_step"]
         best_val_loss = saved["best_validation_loss"]
         best_step = saved["best_step"]
+        loss_curve = list(state.get("loss_curve", []))
         torch.set_rng_state(state["rng_state"])
         if torch.cuda.is_available() and state["cuda_rng_state"] is not None:
             torch.cuda.set_rng_state_all(state["cuda_rng_state"])
@@ -467,6 +469,7 @@ def main():
         if step % args.eval_interval == 0:
             print(f"Evaluating at step {step}/{args.steps}", flush=True)
             metrics = estimate()
+            loss_curve.append({"step": step, **metrics})
             print(
                 f"step {step}: train={metrics['train']:.3f}, "
                 f"val={metrics['val']:.3f}, lr={learning_rate:.6g}"
@@ -503,6 +506,7 @@ def main():
             ),
             "python_rng_state": random.getstate(),
             "last_loss": loss.detach().cpu(),
+            "loss_curve": list(loss_curve),
         }
         torch.save(checkpoint_payload, args.checkpoint)
         if (step + 1) % args.log_interval == 0 or step == args.steps - 1:
@@ -513,11 +517,18 @@ def main():
                 flush=True,
             )
 
+    if not loss_curve or loss_curve[-1]["step"] != args.steps:
+        final_metrics = estimate()
+        loss_curve.append({"step": args.steps, **final_metrics})
+        checkpoint_payload["training_state"]["loss_curve"] = list(loss_curve)
+        torch.save(checkpoint_payload, args.checkpoint)
+
     run_config = vars(args) | {
         "device": device,
         "model": config,
         "best_validation_loss": best_val_loss,
         "best_step": best_step,
+        "loss_curve": loss_curve,
     }
     config_path = args.checkpoint.with_suffix(".json")
     config_path.write_text(

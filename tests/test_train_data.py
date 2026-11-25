@@ -1,9 +1,11 @@
 import json
+import sys
 
 import pytest
 import torch
 
 from data_format import render
+from train import main as train_main
 from train import (
     canonical_question,
     check_eval_leaks,
@@ -132,3 +134,49 @@ def test_padded_targets_are_excluded_from_loss_mask():
     assert target_mask[0, len(ids) - 2]
     assert not target_mask[0, len(ids) - 1:].any()
     assert torch.equal(y[0, len(ids) - 1:], torch.zeros(6, dtype=torch.long))
+
+
+def test_training_run_persists_train_and_validation_loss_curve(tmp_path, monkeypatch):
+    data_dir = tmp_path / "data"
+    train_dir = data_dir / "train_json"
+    train_dir.mkdir(parents=True)
+    records = [
+        {"question": "What is 1 + 1?", "solution": "Add.", "answer": 2},
+        {"question": "What is 1 + 2?", "solution": "Add.", "answer": 3},
+    ]
+    (train_dir / "examples.jsonl").write_text(
+        "".join(json.dumps(record) + "\n" for record in records),
+        encoding="utf-8",
+    )
+    eval_dir = tmp_path / "eval"
+    eval_dir.mkdir()
+    checkpoint = tmp_path / "model.pt"
+    monkeypatch.setattr(sys, "argv", [
+        "train.py",
+        "--steps", "1",
+        "--batch-size", "1",
+        "--block-size", "128",
+        "--eval-interval", "1",
+        "--eval-iters", "1",
+        "--log-interval", "1",
+        "--warmup-steps", "1",
+        "--n-embd", "8",
+        "--n-head", "2",
+        "--n-layer", "1",
+        "--dropout", "0",
+        "--data-dir", str(data_dir),
+        "--train-jsonl-dir", str(train_dir),
+        "--eval-dir", str(eval_dir),
+        "--checkpoint", str(checkpoint),
+        "--device", "cpu",
+        "--cpu-threads", "1",
+    ])
+
+    train_main()
+
+    config = json.loads(checkpoint.with_suffix(".json").read_text())
+    assert [point["step"] for point in config["loss_curve"]] == [0, 1]
+    assert all(
+        point["train"] > 0 and point["val"] > 0
+        for point in config["loss_curve"]
+    )
