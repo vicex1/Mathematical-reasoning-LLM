@@ -68,7 +68,12 @@ def complete(model, tok, device, prompt, max_new_tokens=300, temperature=0.0):
 
 @torch.no_grad()
 def complete_batch(
-    model, tok, device, prompts, max_new_tokens=300, temperature=0.0
+    model,
+    tok,
+    device,
+    prompts,
+    max_new_tokens=300,
+    temperature=0.0,
 ):
     if not prompts:
         return []

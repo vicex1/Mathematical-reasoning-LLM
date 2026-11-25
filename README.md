@@ -92,6 +92,8 @@ This trains each configuration, reports ID/OOD metrics with Wilson intervals,
 compares lookup-table and character 5-gram baselines, and records a training
 memorisation probe in `runs/ablation/experiment_results.json`. This experiment
 is evidence about this fixed setup only; consult `RESULTS.md`.
+The runner uses an available accelerator by default; pass `--device cpu` to
+reproduce the registered CPU run.
 
 ## Tests
 
