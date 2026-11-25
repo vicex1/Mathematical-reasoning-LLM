@@ -113,7 +113,8 @@ per-operation Wilson intervals for ID and OOD.
 - The implementation and runner/reporting changes are recorded in commits
   `6e57c2da960fd83d21de66eba25da2df7ced5909` and
   `5647fc52d02c717e63a58d12b572b7fcd0c2d037`, respectively. The final report
-  and evaluation JSON are committed with this phase's completion.
+  and evaluation JSON are committed in `21ef2a9` (full hash
+  `21ef2a9b5b3e8b469c96e3d59f293386280e91cb`).
 - Phase 1 infrastructure alone is not evidence of arithmetic learning. No
   reasoning or generalisation capability is claimed without the registered
   measurements.
