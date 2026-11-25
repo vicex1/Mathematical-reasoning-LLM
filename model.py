@@ -39,9 +39,17 @@ def format_prompt(question):
     return f"User: {question}\nAssistant:"
 
 
+def default_device():
+    if torch.cuda.is_available():
+        return "cuda"
+    if torch.backends.mps.is_available():
+        return "mps"
+    return "cpu"
+
+
 def load_checkpoint(path, device=None):
     if device is None:
-        device = "cuda" if torch.cuda.is_available() else "cpu"
+        device = default_device()
     checkpoint = torch.load(
         Path(path), map_location=device, weights_only=True
     )
@@ -171,7 +179,7 @@ class MathTransformer(nn.Module):
         elif isinstance(module, nn.Embedding):
             torch.nn.init.normal_(module.weight, mean=0.0, std=0.02)
 
-    def forward(self, idx, targets=None):
+    def forward(self, idx, targets=None, loss_mask=None):
         B, T = idx.shape
         if T > self.block_size:
             raise ValueError("Input exceeds block_size")
@@ -182,7 +190,21 @@ class MathTransformer(nn.Module):
         loss = None
         if targets is not None:
             B, T, C = logits.shape
-            loss = F.cross_entropy(logits.view(B*T, C), targets.view(B*T))
+            losses = F.cross_entropy(
+                logits.view(B * T, C),
+                targets.view(B * T),
+                reduction="none",
+            )
+            if loss_mask is None:
+                loss = losses.mean()
+            else:
+                if loss_mask.shape != targets.shape:
+                    raise ValueError("Loss mask must have the same shape as targets")
+                flat_mask = loss_mask.reshape(-1).to(dtype=losses.dtype)
+                mask_count = flat_mask.sum()
+                if mask_count.item() == 0:
+                    raise ValueError("Loss mask must include at least one target")
+                loss = (losses * flat_mask).sum() / mask_count
         return logits, loss
 
     @torch.no_grad()

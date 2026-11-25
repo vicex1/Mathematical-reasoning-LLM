@@ -1,0 +1,2399 @@
+User: What is 632 + 947?
+Assistant: Add the two numbers: 632 + 947 = 1579. Answer: 1579
+
+User: What is 546 + 726?
+Assistant: Add the two numbers: 546 + 726 = 1272. Answer: 1272
+
+User: What is 374 + 584?
+Assistant: Add the two numbers: 374 + 584 = 958. Answer: 958
+
+User: What is 599 + 749?
+Assistant: Add the two numbers: 599 + 749 = 1348. Answer: 1348
+
+User: What is 169 + 793?
+Assistant: Add the two numbers: 169 + 793 = 962. Answer: 962
+
+User: What is 844 + 340?
+Assistant: Add the two numbers: 844 + 340 = 1184. Answer: 1184
+
+User: What is 392 + 650?
+Assistant: Add the two numbers: 392 + 650 = 1042. Answer: 1042
+
+User: What is 808 + 368?
+Assistant: Add the two numbers: 808 + 368 = 1176. Answer: 1176
+
+User: What is 943 + 315?
+Assistant: Add the two numbers: 943 + 315 = 1258. Answer: 1258
+
+User: What is 400 + 713?
+Assistant: Add the two numbers: 400 + 713 = 1113. Answer: 1113
+
+User: What is 209 + 779?
+Assistant: Add the two numbers: 209 + 779 = 988. Answer: 988
+
+User: What is 672 + 884?
+Assistant: Add the two numbers: 672 + 884 = 1556. Answer: 1556
+
+User: What is 934 + 373?
+Assistant: Add the two numbers: 934 + 373 = 1307. Answer: 1307
+
+User: What is 111 + 435?
+Assistant: Add the two numbers: 111 + 435 = 546. Answer: 546
+
+User: What is 840 + 650?
+Assistant: Add the two numbers: 840 + 650 = 1490. Answer: 1490
+
+User: What is 408 + 921?
+Assistant: Add the two numbers: 408 + 921 = 1329. Answer: 1329
+
+User: What is 66 + 517?
+Assistant: Add the two numbers: 66 + 517 = 583. Answer: 583
+
+User: What is 715 + 684?
+Assistant: Add the two numbers: 715 + 684 = 1399. Answer: 1399
+
+User: What is 356 + 909?
+Assistant: Add the two numbers: 356 + 909 = 1265. Answer: 1265
+
+User: What is 413 + 413?
+Assistant: Add the two numbers: 413 + 413 = 826. Answer: 826
+
+User: What is 820 + 755?
+Assistant: Add the two numbers: 820 + 755 = 1575. Answer: 1575
+
+User: What is 819 + 318?
+Assistant: Add the two numbers: 819 + 318 = 1137. Answer: 1137
+
+User: What is 679 + 18?
+Assistant: Add the two numbers: 679 + 18 = 697. Answer: 697
+
+User: What is 852 + 361?
+Assistant: Add the two numbers: 852 + 361 = 1213. Answer: 1213
+
+User: What is 608 + 121?
+Assistant: Add the two numbers: 608 + 121 = 729. Answer: 729
+
+User: What is 471 + 252?
+Assistant: Add the two numbers: 471 + 252 = 723. Answer: 723
+
+User: What is 980 + 175?
+Assistant: Add the two numbers: 980 + 175 = 1155. Answer: 1155
+
+User: What is 814 + 872?
+Assistant: Add the two numbers: 814 + 872 = 1686. Answer: 1686
+
+User: What is 321 + 695?
+Assistant: Add the two numbers: 321 + 695 = 1016. Answer: 1016
+
+User: What is 707 + 943?
+Assistant: Add the two numbers: 707 + 943 = 1650. Answer: 1650
+
+User: What is 937 + 619?
+Assistant: Add the two numbers: 937 + 619 = 1556. Answer: 1556
+
+User: What is 468 + 617?
+Assistant: Add the two numbers: 468 + 617 = 1085. Answer: 1085
+
+User: What is 271 + 823?
+Assistant: Add the two numbers: 271 + 823 = 1094. Answer: 1094
+
+User: What is 205 + 560?
+Assistant: Add the two numbers: 205 + 560 = 765. Answer: 765
+
+User: What is 68 + 653?
+Assistant: Add the two numbers: 68 + 653 = 721. Answer: 721
+
+User: What is 538 + 992?
+Assistant: Add the two numbers: 538 + 992 = 1530. Answer: 1530
+
+User: What is 633 + 993?
+Assistant: Add the two numbers: 633 + 993 = 1626. Answer: 1626
+
+User: What is 591 + 792?
+Assistant: Add the two numbers: 591 + 792 = 1383. Answer: 1383
+
+User: What is 44 + 73?
+Assistant: Add the two numbers: 44 + 73 = 117. Answer: 117
+
+User: What is 417 + 985?
+Assistant: Add the two numbers: 417 + 985 = 1402. Answer: 1402
+
+User: What is 668 + 923?
+Assistant: Add the two numbers: 668 + 923 = 1591. Answer: 1591
+
+User: What is 634 + 55?
+Assistant: Add the two numbers: 634 + 55 = 689. Answer: 689
+
+User: What is 691 + 17?
+Assistant: Add the two numbers: 691 + 17 = 708. Answer: 708
+
+User: What is 650 + 201?
+Assistant: Add the two numbers: 650 + 201 = 851. Answer: 851
+
+User: What is 201 + 107?
+Assistant: Add the two numbers: 201 + 107 = 308. Answer: 308
+
+User: What is 291 + 201?
+Assistant: Add the two numbers: 291 + 201 = 492. Answer: 492
+
+User: What is 463 + 767?
+Assistant: Add the two numbers: 463 + 767 = 1230. Answer: 1230
+
+User: What is 938 + 817?
+Assistant: Add the two numbers: 938 + 817 = 1755. Answer: 1755
+
+User: What is 582 + 321?
+Assistant: Add the two numbers: 582 + 321 = 903. Answer: 903
+
+User: What is 12 + 814?
+Assistant: Add the two numbers: 12 + 814 = 826. Answer: 826
+
+User: What is 959 + 625?
+Assistant: Add the two numbers: 959 + 625 = 1584. Answer: 1584
+
+User: What is 341 + 442?
+Assistant: Add the two numbers: 341 + 442 = 783. Answer: 783
+
+User: What is 585 + 809?
+Assistant: Add the two numbers: 585 + 809 = 1394. Answer: 1394
+
+User: What is 234 + 562?
+Assistant: Add the two numbers: 234 + 562 = 796. Answer: 796
+
+User: What is 46 + 794?
+Assistant: Add the two numbers: 46 + 794 = 840. Answer: 840
+
+User: What is 568 + 743?
+Assistant: Add the two numbers: 568 + 743 = 1311. Answer: 1311
+
+User: What is 661 + 314?
+Assistant: Add the two numbers: 661 + 314 = 975. Answer: 975
+
+User: What is 868 + 912?
+Assistant: Add the two numbers: 868 + 912 = 1780. Answer: 1780
+
+User: What is 218 + 626?
+Assistant: Add the two numbers: 218 + 626 = 844. Answer: 844
+
+User: What is 997 + 185?
+Assistant: Add the two numbers: 997 + 185 = 1182. Answer: 1182
+
+User: What is 541 + 539?
+Assistant: Add the two numbers: 541 + 539 = 1080. Answer: 1080
+
+User: What is 541 + 189?
+Assistant: Add the two numbers: 541 + 189 = 730. Answer: 730
+
+User: What is 793 + 678?
+Assistant: Add the two numbers: 793 + 678 = 1471. Answer: 1471
+
+User: What is 51 + 764?
+Assistant: Add the two numbers: 51 + 764 = 815. Answer: 815
+
+User: What is 506 + 720?
+Assistant: Add the two numbers: 506 + 720 = 1226. Answer: 1226
+
+User: What is 754 + 597?
+Assistant: Add the two numbers: 754 + 597 = 1351. Answer: 1351
+
+User: What is 466 + 996?
+Assistant: Add the two numbers: 466 + 996 = 1462. Answer: 1462
+
+User: What is 920 + 25?
+Assistant: Add the two numbers: 920 + 25 = 945. Answer: 945
+
+User: What is 824 + 534?
+Assistant: Add the two numbers: 824 + 534 = 1358. Answer: 1358
+
+User: What is 499 + 555?
+Assistant: Add the two numbers: 499 + 555 = 1054. Answer: 1054
+
+User: What is 770 + 669?
+Assistant: Add the two numbers: 770 + 669 = 1439. Answer: 1439
+
+User: What is 746 + 955?
+Assistant: Add the two numbers: 746 + 955 = 1701. Answer: 1701
+
+User: What is 361 + 752?
+Assistant: Add the two numbers: 361 + 752 = 1113. Answer: 1113
+
+User: What is 571 + 817?
+Assistant: Add the two numbers: 571 + 817 = 1388. Answer: 1388
+
+User: What is 582 + 660?
+Assistant: Add the two numbers: 582 + 660 = 1242. Answer: 1242
+
+User: What is 263 + 268?
+Assistant: Add the two numbers: 263 + 268 = 531. Answer: 531
+
+User: What is 68 + 725?
+Assistant: Add the two numbers: 68 + 725 = 793. Answer: 793
+
+User: What is 133 + 970?
+Assistant: Add the two numbers: 133 + 970 = 1103. Answer: 1103
+
+User: What is 60 + 925?
+Assistant: Add the two numbers: 60 + 925 = 985. Answer: 985
+
+User: What is 174 + 323?
+Assistant: Add the two numbers: 174 + 323 = 497. Answer: 497
+
+User: What is 839 + 80?
+Assistant: Add the two numbers: 839 + 80 = 919. Answer: 919
+
+User: What is 196 + 450?
+Assistant: Add the two numbers: 196 + 450 = 646. Answer: 646
+
+User: What is 975 + 553?
+Assistant: Add the two numbers: 975 + 553 = 1528. Answer: 1528
+
+User: What is 853 + 259?
+Assistant: Add the two numbers: 853 + 259 = 1112. Answer: 1112
+
+User: What is 898 + 54?
+Assistant: Add the two numbers: 898 + 54 = 952. Answer: 952
+
+User: What is 567 + 153?
+Assistant: Add the two numbers: 567 + 153 = 720. Answer: 720
+
+User: What is 437 + 357?
+Assistant: Add the two numbers: 437 + 357 = 794. Answer: 794
+
+User: What is 620 + 734?
+Assistant: Add the two numbers: 620 + 734 = 1354. Answer: 1354
+
+User: What is 902 + 928?
+Assistant: Add the two numbers: 902 + 928 = 1830. Answer: 1830
+
+User: What is 953 + 43?
+Assistant: Add the two numbers: 953 + 43 = 996. Answer: 996
+
+User: What is 440 + 294?
+Assistant: Add the two numbers: 440 + 294 = 734. Answer: 734
+
+User: What is 758 + 994?
+Assistant: Add the two numbers: 758 + 994 = 1752. Answer: 1752
+
+User: What is 159 + 57?
+Assistant: Add the two numbers: 159 + 57 = 216. Answer: 216
+
+User: What is 649 + 472?
+Assistant: Add the two numbers: 649 + 472 = 1121. Answer: 1121
+
+User: What is 355 + 389?
+Assistant: Add the two numbers: 355 + 389 = 744. Answer: 744
+
+User: What is 70 + 213?
+Assistant: Add the two numbers: 70 + 213 = 283. Answer: 283
+
+User: What is 360 + 672?
+Assistant: Add the two numbers: 360 + 672 = 1032. Answer: 1032
+
+User: What is 693 + 659?
+Assistant: Add the two numbers: 693 + 659 = 1352. Answer: 1352
+
+User: What is 615 + 269?
+Assistant: Add the two numbers: 615 + 269 = 884. Answer: 884
+
+User: What is 734 + 218?
+Assistant: Add the two numbers: 734 + 218 = 952. Answer: 952
+
+User: What is 196 + 139?
+Assistant: Add the two numbers: 196 + 139 = 335. Answer: 335
+
+User: What is 495 + 401?
+Assistant: Add the two numbers: 495 + 401 = 896. Answer: 896
+
+User: What is 627 + 439?
+Assistant: Add the two numbers: 627 + 439 = 1066. Answer: 1066
+
+User: What is 566 + 258?
+Assistant: Add the two numbers: 566 + 258 = 824. Answer: 824
+
+User: What is 163 + 226?
+Assistant: Add the two numbers: 163 + 226 = 389. Answer: 389
+
+User: What is 728 + 862?
+Assistant: Add the two numbers: 728 + 862 = 1590. Answer: 1590
+
+User: What is 341 + 402?
+Assistant: Add the two numbers: 341 + 402 = 743. Answer: 743
+
+User: What is 639 + 199?
+Assistant: Add the two numbers: 639 + 199 = 838. Answer: 838
+
+User: What is 821 + 781?
+Assistant: Add the two numbers: 821 + 781 = 1602. Answer: 1602
+
+User: What is 980 + 639?
+Assistant: Add the two numbers: 980 + 639 = 1619. Answer: 1619
+
+User: What is 951 + 427?
+Assistant: Add the two numbers: 951 + 427 = 1378. Answer: 1378
+
+User: What is 956 + 162?
+Assistant: Add the two numbers: 956 + 162 = 1118. Answer: 1118
+
+User: What is 735 + 480?
+Assistant: Add the two numbers: 735 + 480 = 1215. Answer: 1215
+
+User: What is 636 + 714?
+Assistant: Add the two numbers: 636 + 714 = 1350. Answer: 1350
+
+User: What is 644 + 329?
+Assistant: Add the two numbers: 644 + 329 = 973. Answer: 973
+
+User: What is 40 + 30?
+Assistant: Add the two numbers: 40 + 30 = 70. Answer: 70
+
+User: What is 552 + 614?
+Assistant: Add the two numbers: 552 + 614 = 1166. Answer: 1166
+
+User: What is 196 + 656?
+Assistant: Add the two numbers: 196 + 656 = 852. Answer: 852
+
+User: What is 447 + 314?
+Assistant: Add the two numbers: 447 + 314 = 761. Answer: 761
+
+User: What is 781 + 965?
+Assistant: Add the two numbers: 781 + 965 = 1746. Answer: 1746
+
+User: What is 982 + 559?
+Assistant: Add the two numbers: 982 + 559 = 1541. Answer: 1541
+
+User: What is 322 + 799?
+Assistant: Add the two numbers: 322 + 799 = 1121. Answer: 1121
+
+User: What is 412 + 894?
+Assistant: Add the two numbers: 412 + 894 = 1306. Answer: 1306
+
+User: What is 367 + 230?
+Assistant: Add the two numbers: 367 + 230 = 597. Answer: 597
+
+User: What is 939 + 312?
+Assistant: Add the two numbers: 939 + 312 = 1251. Answer: 1251
+
+User: What is 913 + 450?
+Assistant: Add the two numbers: 913 + 450 = 1363. Answer: 1363
+
+User: What is 594 + 388?
+Assistant: Add the two numbers: 594 + 388 = 982. Answer: 982
+
+User: What is 988 + 651?
+Assistant: Add the two numbers: 988 + 651 = 1639. Answer: 1639
+
+User: What is 389 + 147?
+Assistant: Add the two numbers: 389 + 147 = 536. Answer: 536
+
+User: What is 638 + 840?
+Assistant: Add the two numbers: 638 + 840 = 1478. Answer: 1478
+
+User: What is 282 + 780?
+Assistant: Add the two numbers: 282 + 780 = 1062. Answer: 1062
+
+User: What is 764 + 242?
+Assistant: Add the two numbers: 764 + 242 = 1006. Answer: 1006
+
+User: What is 394 + 832?
+Assistant: Add the two numbers: 394 + 832 = 1226. Answer: 1226
+
+User: What is 725 + 87?
+Assistant: Add the two numbers: 725 + 87 = 812. Answer: 812
+
+User: What is 471 + 710?
+Assistant: Add the two numbers: 471 + 710 = 1181. Answer: 1181
+
+User: What is 2 + 350?
+Assistant: Add the two numbers: 2 + 350 = 352. Answer: 352
+
+User: What is 87 + 861?
+Assistant: Add the two numbers: 87 + 861 = 948. Answer: 948
+
+User: What is 954 + 281?
+Assistant: Add the two numbers: 954 + 281 = 1235. Answer: 1235
+
+User: What is 503 + 539?
+Assistant: Add the two numbers: 503 + 539 = 1042. Answer: 1042
+
+User: What is 839 + 608?
+Assistant: Add the two numbers: 839 + 608 = 1447. Answer: 1447
+
+User: What is 930 + 398?
+Assistant: Add the two numbers: 930 + 398 = 1328. Answer: 1328
+
+User: What is 142 + 38?
+Assistant: Add the two numbers: 142 + 38 = 180. Answer: 180
+
+User: What is 879 + 965?
+Assistant: Add the two numbers: 879 + 965 = 1844. Answer: 1844
+
+User: What is 516 + 595?
+Assistant: Add the two numbers: 516 + 595 = 1111. Answer: 1111
+
+User: What is 387 + 200?
+Assistant: Add the two numbers: 387 + 200 = 587. Answer: 587
+
+User: What is 654 + 454?
+Assistant: Add the two numbers: 654 + 454 = 1108. Answer: 1108
+
+User: What is 116 + 683?
+Assistant: Add the two numbers: 116 + 683 = 799. Answer: 799
+
+User: What is 248 + 308?
+Assistant: Add the two numbers: 248 + 308 = 556. Answer: 556
+
+User: What is 53 + 503?
+Assistant: Add the two numbers: 53 + 503 = 556. Answer: 556
+
+User: What is 809 + 734?
+Assistant: Add the two numbers: 809 + 734 = 1543. Answer: 1543
+
+User: What is 217 + 364?
+Assistant: Add the two numbers: 217 + 364 = 581. Answer: 581
+
+User: What is 547 + 336?
+Assistant: Add the two numbers: 547 + 336 = 883. Answer: 883
+
+User: What is 951 + 283?
+Assistant: Add the two numbers: 951 + 283 = 1234. Answer: 1234
+
+User: What is 593 + 992?
+Assistant: Add the two numbers: 593 + 992 = 1585. Answer: 1585
+
+User: What is 105 + 697?
+Assistant: Add the two numbers: 105 + 697 = 802. Answer: 802
+
+User: What is 876 + 689?
+Assistant: Add the two numbers: 876 + 689 = 1565. Answer: 1565
+
+User: What is 973 + 156?
+Assistant: Add the two numbers: 973 + 156 = 1129. Answer: 1129
+
+User: What is 517 + 788?
+Assistant: Add the two numbers: 517 + 788 = 1305. Answer: 1305
+
+User: What is 605 + 687?
+Assistant: Add the two numbers: 605 + 687 = 1292. Answer: 1292
+
+User: What is 659 + 44?
+Assistant: Add the two numbers: 659 + 44 = 703. Answer: 703
+
+User: What is 656 + 573?
+Assistant: Add the two numbers: 656 + 573 = 1229. Answer: 1229
+
+User: What is 508 + 303?
+Assistant: Add the two numbers: 508 + 303 = 811. Answer: 811
+
+User: What is 16 + 152?
+Assistant: Add the two numbers: 16 + 152 = 168. Answer: 168
+
+User: What is 151 + 477?
+Assistant: Add the two numbers: 151 + 477 = 628. Answer: 628
+
+User: What is 82 + 937?
+Assistant: Add the two numbers: 82 + 937 = 1019. Answer: 1019
+
+User: What is 894 + 664?
+Assistant: Add the two numbers: 894 + 664 = 1558. Answer: 1558
+
+User: What is 750 + 630?
+Assistant: Add the two numbers: 750 + 630 = 1380. Answer: 1380
+
+User: What is 500 + 952?
+Assistant: Add the two numbers: 500 + 952 = 1452. Answer: 1452
+
+User: What is 468 + 752?
+Assistant: Add the two numbers: 468 + 752 = 1220. Answer: 1220
+
+User: What is 739 + 21?
+Assistant: Add the two numbers: 739 + 21 = 760. Answer: 760
+
+User: What is 179 + 809?
+Assistant: Add the two numbers: 179 + 809 = 988. Answer: 988
+
+User: What is 197 + 166?
+Assistant: Add the two numbers: 197 + 166 = 363. Answer: 363
+
+User: What is 242 + 769?
+Assistant: Add the two numbers: 242 + 769 = 1011. Answer: 1011
+
+User: What is 228 + 663?
+Assistant: Add the two numbers: 228 + 663 = 891. Answer: 891
+
+User: What is 43 + 727?
+Assistant: Add the two numbers: 43 + 727 = 770. Answer: 770
+
+User: What is 647 + 818?
+Assistant: Add the two numbers: 647 + 818 = 1465. Answer: 1465
+
+User: What is 451 + 472?
+Assistant: Add the two numbers: 451 + 472 = 923. Answer: 923
+
+User: What is 729 + 824?
+Assistant: Add the two numbers: 729 + 824 = 1553. Answer: 1553
+
+User: What is 415 + 689?
+Assistant: Add the two numbers: 415 + 689 = 1104. Answer: 1104
+
+User: What is 314 + 770?
+Assistant: Add the two numbers: 314 + 770 = 1084. Answer: 1084
+
+User: What is 320 + 25?
+Assistant: Add the two numbers: 320 + 25 = 345. Answer: 345
+
+User: What is 707 + 436?
+Assistant: Add the two numbers: 707 + 436 = 1143. Answer: 1143
+
+User: What is 361 + 811?
+Assistant: Add the two numbers: 361 + 811 = 1172. Answer: 1172
+
+User: What is 645 + 104?
+Assistant: Add the two numbers: 645 + 104 = 749. Answer: 749
+
+User: What is 803 + 173?
+Assistant: Add the two numbers: 803 + 173 = 976. Answer: 976
+
+User: What is 83 + 734?
+Assistant: Add the two numbers: 83 + 734 = 817. Answer: 817
+
+User: What is 15 + 929?
+Assistant: Add the two numbers: 15 + 929 = 944. Answer: 944
+
+User: What is 306 + 645?
+Assistant: Add the two numbers: 306 + 645 = 951. Answer: 951
+
+User: What is 675 + 879?
+Assistant: Add the two numbers: 675 + 879 = 1554. Answer: 1554
+
+User: What is 198 + 160?
+Assistant: Add the two numbers: 198 + 160 = 358. Answer: 358
+
+User: What is 700 + 201?
+Assistant: Add the two numbers: 700 + 201 = 901. Answer: 901
+
+User: What is 109 + 80?
+Assistant: Add the two numbers: 109 + 80 = 189. Answer: 189
+
+User: What is 163 + 563?
+Assistant: Add the two numbers: 163 + 563 = 726. Answer: 726
+
+User: What is 657 + 933?
+Assistant: Add the two numbers: 657 + 933 = 1590. Answer: 1590
+
+User: What is 414 + 591?
+Assistant: Add the two numbers: 414 + 591 = 1005. Answer: 1005
+
+User: What is 609 + 251?
+Assistant: Add the two numbers: 609 + 251 = 860. Answer: 860
+
+User: What is 945 + 936?
+Assistant: Add the two numbers: 945 + 936 = 1881. Answer: 1881
+
+User: What is 916 + 60?
+Assistant: Add the two numbers: 916 + 60 = 976. Answer: 976
+
+User: What is 440 + 232?
+Assistant: Add the two numbers: 440 + 232 = 672. Answer: 672
+
+User: What is 696 + 807?
+Assistant: Add the two numbers: 696 + 807 = 1503. Answer: 1503
+
+User: What is 426 - 168?
+Assistant: Subtract the second number: 426 - 168 = 258. Answer: 258
+
+User: What is 872 - 564?
+Assistant: Subtract the second number: 872 - 564 = 308. Answer: 308
+
+User: What is 473 - 242?
+Assistant: Subtract the second number: 473 - 242 = 231. Answer: 231
+
+User: What is 763 - 198?
+Assistant: Subtract the second number: 763 - 198 = 565. Answer: 565
+
+User: What is 76 - 9?
+Assistant: Subtract the second number: 76 - 9 = 67. Answer: 67
+
+User: What is 70 - 17?
+Assistant: Subtract the second number: 70 - 17 = 53. Answer: 53
+
+User: What is 370 - 139?
+Assistant: Subtract the second number: 370 - 139 = 231. Answer: 231
+
+User: What is 595 - 387?
+Assistant: Subtract the second number: 595 - 387 = 208. Answer: 208
+
+User: What is 29 - 0?
+Assistant: Subtract the second number: 29 - 0 = 29. Answer: 29
+
+User: What is 960 - 827?
+Assistant: Subtract the second number: 960 - 827 = 133. Answer: 133
+
+User: What is 696 - 250?
+Assistant: Subtract the second number: 696 - 250 = 446. Answer: 446
+
+User: What is 61 - 34?
+Assistant: Subtract the second number: 61 - 34 = 27. Answer: 27
+
+User: What is 564 - 117?
+Assistant: Subtract the second number: 564 - 117 = 447. Answer: 447
+
+User: What is 866 - 667?
+Assistant: Subtract the second number: 866 - 667 = 199. Answer: 199
+
+User: What is 997 - 407?
+Assistant: Subtract the second number: 997 - 407 = 590. Answer: 590
+
+User: What is 982 - 285?
+Assistant: Subtract the second number: 982 - 285 = 697. Answer: 697
+
+User: What is 535 - 293?
+Assistant: Subtract the second number: 535 - 293 = 242. Answer: 242
+
+User: What is 160 - 1?
+Assistant: Subtract the second number: 160 - 1 = 159. Answer: 159
+
+User: What is 866 - 424?
+Assistant: Subtract the second number: 866 - 424 = 442. Answer: 442
+
+User: What is 307 - 248?
+Assistant: Subtract the second number: 307 - 248 = 59. Answer: 59
+
+User: What is 381 - 19?
+Assistant: Subtract the second number: 381 - 19 = 362. Answer: 362
+
+User: What is 786 - 680?
+Assistant: Subtract the second number: 786 - 680 = 106. Answer: 106
+
+User: What is 331 - 6?
+Assistant: Subtract the second number: 331 - 6 = 325. Answer: 325
+
+User: What is 775 - 617?
+Assistant: Subtract the second number: 775 - 617 = 158. Answer: 158
+
+User: What is 58 - 5?
+Assistant: Subtract the second number: 58 - 5 = 53. Answer: 53
+
+User: What is 778 - 54?
+Assistant: Subtract the second number: 778 - 54 = 724. Answer: 724
+
+User: What is 840 - 780?
+Assistant: Subtract the second number: 840 - 780 = 60. Answer: 60
+
+User: What is 384 - 223?
+Assistant: Subtract the second number: 384 - 223 = 161. Answer: 161
+
+User: What is 639 - 431?
+Assistant: Subtract the second number: 639 - 431 = 208. Answer: 208
+
+User: What is 407 - 242?
+Assistant: Subtract the second number: 407 - 242 = 165. Answer: 165
+
+User: What is 178 - 3?
+Assistant: Subtract the second number: 178 - 3 = 175. Answer: 175
+
+User: What is 509 - 495?
+Assistant: Subtract the second number: 509 - 495 = 14. Answer: 14
+
+User: What is 691 - 188?
+Assistant: Subtract the second number: 691 - 188 = 503. Answer: 503
+
+User: What is 195 - 18?
+Assistant: Subtract the second number: 195 - 18 = 177. Answer: 177
+
+User: What is 436 - 96?
+Assistant: Subtract the second number: 436 - 96 = 340. Answer: 340
+
+User: What is 91 - 70?
+Assistant: Subtract the second number: 91 - 70 = 21. Answer: 21
+
+User: What is 656 - 535?
+Assistant: Subtract the second number: 656 - 535 = 121. Answer: 121
+
+User: What is 804 - 161?
+Assistant: Subtract the second number: 804 - 161 = 643. Answer: 643
+
+User: What is 428 - 113?
+Assistant: Subtract the second number: 428 - 113 = 315. Answer: 315
+
+User: What is 907 - 617?
+Assistant: Subtract the second number: 907 - 617 = 290. Answer: 290
+
+User: What is 861 - 82?
+Assistant: Subtract the second number: 861 - 82 = 779. Answer: 779
+
+User: What is 980 - 228?
+Assistant: Subtract the second number: 980 - 228 = 752. Answer: 752
+
+User: What is 514 - 190?
+Assistant: Subtract the second number: 514 - 190 = 324. Answer: 324
+
+User: What is 448 - 10?
+Assistant: Subtract the second number: 448 - 10 = 438. Answer: 438
+
+User: What is 436 - 267?
+Assistant: Subtract the second number: 436 - 267 = 169. Answer: 169
+
+User: What is 560 - 312?
+Assistant: Subtract the second number: 560 - 312 = 248. Answer: 248
+
+User: What is 107 - 91?
+Assistant: Subtract the second number: 107 - 91 = 16. Answer: 16
+
+User: What is 947 - 648?
+Assistant: Subtract the second number: 947 - 648 = 299. Answer: 299
+
+User: What is 330 - 144?
+Assistant: Subtract the second number: 330 - 144 = 186. Answer: 186
+
+User: What is 53 - 45?
+Assistant: Subtract the second number: 53 - 45 = 8. Answer: 8
+
+User: What is 899 - 502?
+Assistant: Subtract the second number: 899 - 502 = 397. Answer: 397
+
+User: What is 376 - 166?
+Assistant: Subtract the second number: 376 - 166 = 210. Answer: 210
+
+User: What is 26 - 24?
+Assistant: Subtract the second number: 26 - 24 = 2. Answer: 2
+
+User: What is 370 - 299?
+Assistant: Subtract the second number: 370 - 299 = 71. Answer: 71
+
+User: What is 606 - 338?
+Assistant: Subtract the second number: 606 - 338 = 268. Answer: 268
+
+User: What is 936 - 715?
+Assistant: Subtract the second number: 936 - 715 = 221. Answer: 221
+
+User: What is 222 - 26?
+Assistant: Subtract the second number: 222 - 26 = 196. Answer: 196
+
+User: What is 918 - 551?
+Assistant: Subtract the second number: 918 - 551 = 367. Answer: 367
+
+User: What is 28 - 22?
+Assistant: Subtract the second number: 28 - 22 = 6. Answer: 6
+
+User: What is 973 - 63?
+Assistant: Subtract the second number: 973 - 63 = 910. Answer: 910
+
+User: What is 412 - 352?
+Assistant: Subtract the second number: 412 - 352 = 60. Answer: 60
+
+User: What is 542 - 407?
+Assistant: Subtract the second number: 542 - 407 = 135. Answer: 135
+
+User: What is 40 - 25?
+Assistant: Subtract the second number: 40 - 25 = 15. Answer: 15
+
+User: What is 1 - 0?
+Assistant: Subtract the second number: 1 - 0 = 1. Answer: 1
+
+User: What is 695 - 629?
+Assistant: Subtract the second number: 695 - 629 = 66. Answer: 66
+
+User: What is 994 - 444?
+Assistant: Subtract the second number: 994 - 444 = 550. Answer: 550
+
+User: What is 739 - 467?
+Assistant: Subtract the second number: 739 - 467 = 272. Answer: 272
+
+User: What is 85 - 41?
+Assistant: Subtract the second number: 85 - 41 = 44. Answer: 44
+
+User: What is 612 - 536?
+Assistant: Subtract the second number: 612 - 536 = 76. Answer: 76
+
+User: What is 630 - 458?
+Assistant: Subtract the second number: 630 - 458 = 172. Answer: 172
+
+User: What is 575 - 523?
+Assistant: Subtract the second number: 575 - 523 = 52. Answer: 52
+
+User: What is 980 - 218?
+Assistant: Subtract the second number: 980 - 218 = 762. Answer: 762
+
+User: What is 92 - 58?
+Assistant: Subtract the second number: 92 - 58 = 34. Answer: 34
+
+User: What is 600 - 371?
+Assistant: Subtract the second number: 600 - 371 = 229. Answer: 229
+
+User: What is 764 - 380?
+Assistant: Subtract the second number: 764 - 380 = 384. Answer: 384
+
+User: What is 34 - 9?
+Assistant: Subtract the second number: 34 - 9 = 25. Answer: 25
+
+User: What is 150 - 27?
+Assistant: Subtract the second number: 150 - 27 = 123. Answer: 123
+
+User: What is 234 - 205?
+Assistant: Subtract the second number: 234 - 205 = 29. Answer: 29
+
+User: What is 636 - 418?
+Assistant: Subtract the second number: 636 - 418 = 218. Answer: 218
+
+User: What is 168 - 34?
+Assistant: Subtract the second number: 168 - 34 = 134. Answer: 134
+
+User: What is 207 - 169?
+Assistant: Subtract the second number: 207 - 169 = 38. Answer: 38
+
+User: What is 843 - 271?
+Assistant: Subtract the second number: 843 - 271 = 572. Answer: 572
+
+User: What is 396 - 247?
+Assistant: Subtract the second number: 396 - 247 = 149. Answer: 149
+
+User: What is 347 - 35?
+Assistant: Subtract the second number: 347 - 35 = 312. Answer: 312
+
+User: What is 383 - 316?
+Assistant: Subtract the second number: 383 - 316 = 67. Answer: 67
+
+User: What is 222 - 41?
+Assistant: Subtract the second number: 222 - 41 = 181. Answer: 181
+
+User: What is 845 - 614?
+Assistant: Subtract the second number: 845 - 614 = 231. Answer: 231
+
+User: What is 899 - 483?
+Assistant: Subtract the second number: 899 - 483 = 416. Answer: 416
+
+User: What is 276 - 276?
+Assistant: Subtract the second number: 276 - 276 = 0. Answer: 0
+
+User: What is 822 - 87?
+Assistant: Subtract the second number: 822 - 87 = 735. Answer: 735
+
+User: What is 691 - 287?
+Assistant: Subtract the second number: 691 - 287 = 404. Answer: 404
+
+User: What is 496 - 131?
+Assistant: Subtract the second number: 496 - 131 = 365. Answer: 365
+
+User: What is 155 - 27?
+Assistant: Subtract the second number: 155 - 27 = 128. Answer: 128
+
+User: What is 782 - 209?
+Assistant: Subtract the second number: 782 - 209 = 573. Answer: 573
+
+User: What is 897 - 148?
+Assistant: Subtract the second number: 897 - 148 = 749. Answer: 749
+
+User: What is 722 - 715?
+Assistant: Subtract the second number: 722 - 715 = 7. Answer: 7
+
+User: What is 168 - 38?
+Assistant: Subtract the second number: 168 - 38 = 130. Answer: 130
+
+User: What is 45 - 42?
+Assistant: Subtract the second number: 45 - 42 = 3. Answer: 3
+
+User: What is 3 - 0?
+Assistant: Subtract the second number: 3 - 0 = 3. Answer: 3
+
+User: What is 243 - 201?
+Assistant: Subtract the second number: 243 - 201 = 42. Answer: 42
+
+User: What is 361 - 63?
+Assistant: Subtract the second number: 361 - 63 = 298. Answer: 298
+
+User: What is 318 - 102?
+Assistant: Subtract the second number: 318 - 102 = 216. Answer: 216
+
+User: What is 673 - 64?
+Assistant: Subtract the second number: 673 - 64 = 609. Answer: 609
+
+User: What is 749 - 527?
+Assistant: Subtract the second number: 749 - 527 = 222. Answer: 222
+
+User: What is 433 - 318?
+Assistant: Subtract the second number: 433 - 318 = 115. Answer: 115
+
+User: What is 538 - 387?
+Assistant: Subtract the second number: 538 - 387 = 151. Answer: 151
+
+User: What is 749 - 413?
+Assistant: Subtract the second number: 749 - 413 = 336. Answer: 336
+
+User: What is 93 - 25?
+Assistant: Subtract the second number: 93 - 25 = 68. Answer: 68
+
+User: What is 832 - 189?
+Assistant: Subtract the second number: 832 - 189 = 643. Answer: 643
+
+User: What is 734 - 369?
+Assistant: Subtract the second number: 734 - 369 = 365. Answer: 365
+
+User: What is 731 - 221?
+Assistant: Subtract the second number: 731 - 221 = 510. Answer: 510
+
+User: What is 966 - 718?
+Assistant: Subtract the second number: 966 - 718 = 248. Answer: 248
+
+User: What is 544 - 58?
+Assistant: Subtract the second number: 544 - 58 = 486. Answer: 486
+
+User: What is 742 - 248?
+Assistant: Subtract the second number: 742 - 248 = 494. Answer: 494
+
+User: What is 103 - 37?
+Assistant: Subtract the second number: 103 - 37 = 66. Answer: 66
+
+User: What is 570 - 324?
+Assistant: Subtract the second number: 570 - 324 = 246. Answer: 246
+
+User: What is 294 - 165?
+Assistant: Subtract the second number: 294 - 165 = 129. Answer: 129
+
+User: What is 897 - 297?
+Assistant: Subtract the second number: 897 - 297 = 600. Answer: 600
+
+User: What is 938 - 44?
+Assistant: Subtract the second number: 938 - 44 = 894. Answer: 894
+
+User: What is 261 - 215?
+Assistant: Subtract the second number: 261 - 215 = 46. Answer: 46
+
+User: What is 329 - 174?
+Assistant: Subtract the second number: 329 - 174 = 155. Answer: 155
+
+User: What is 706 - 91?
+Assistant: Subtract the second number: 706 - 91 = 615. Answer: 615
+
+User: What is 658 - 554?
+Assistant: Subtract the second number: 658 - 554 = 104. Answer: 104
+
+User: What is 777 - 603?
+Assistant: Subtract the second number: 777 - 603 = 174. Answer: 174
+
+User: What is 276 - 274?
+Assistant: Subtract the second number: 276 - 274 = 2. Answer: 2
+
+User: What is 283 - 17?
+Assistant: Subtract the second number: 283 - 17 = 266. Answer: 266
+
+User: What is 897 - 330?
+Assistant: Subtract the second number: 897 - 330 = 567. Answer: 567
+
+User: What is 907 - 852?
+Assistant: Subtract the second number: 907 - 852 = 55. Answer: 55
+
+User: What is 52 - 8?
+Assistant: Subtract the second number: 52 - 8 = 44. Answer: 44
+
+User: What is 439 - 254?
+Assistant: Subtract the second number: 439 - 254 = 185. Answer: 185
+
+User: What is 908 - 510?
+Assistant: Subtract the second number: 908 - 510 = 398. Answer: 398
+
+User: What is 659 - 580?
+Assistant: Subtract the second number: 659 - 580 = 79. Answer: 79
+
+User: What is 352 - 86?
+Assistant: Subtract the second number: 352 - 86 = 266. Answer: 266
+
+User: What is 616 - 384?
+Assistant: Subtract the second number: 616 - 384 = 232. Answer: 232
+
+User: What is 997 - 529?
+Assistant: Subtract the second number: 997 - 529 = 468. Answer: 468
+
+User: What is 675 - 21?
+Assistant: Subtract the second number: 675 - 21 = 654. Answer: 654
+
+User: What is 451 - 37?
+Assistant: Subtract the second number: 451 - 37 = 414. Answer: 414
+
+User: What is 599 - 194?
+Assistant: Subtract the second number: 599 - 194 = 405. Answer: 405
+
+User: What is 899 - 711?
+Assistant: Subtract the second number: 899 - 711 = 188. Answer: 188
+
+User: What is 549 - 392?
+Assistant: Subtract the second number: 549 - 392 = 157. Answer: 157
+
+User: What is 755 - 317?
+Assistant: Subtract the second number: 755 - 317 = 438. Answer: 438
+
+User: What is 213 - 203?
+Assistant: Subtract the second number: 213 - 203 = 10. Answer: 10
+
+User: What is 538 - 501?
+Assistant: Subtract the second number: 538 - 501 = 37. Answer: 37
+
+User: What is 693 - 627?
+Assistant: Subtract the second number: 693 - 627 = 66. Answer: 66
+
+User: What is 634 - 417?
+Assistant: Subtract the second number: 634 - 417 = 217. Answer: 217
+
+User: What is 577 - 463?
+Assistant: Subtract the second number: 577 - 463 = 114. Answer: 114
+
+User: What is 734 - 606?
+Assistant: Subtract the second number: 734 - 606 = 128. Answer: 128
+
+User: What is 131 - 100?
+Assistant: Subtract the second number: 131 - 100 = 31. Answer: 31
+
+User: What is 388 - 382?
+Assistant: Subtract the second number: 388 - 382 = 6. Answer: 6
+
+User: What is 398 - 91?
+Assistant: Subtract the second number: 398 - 91 = 307. Answer: 307
+
+User: What is 79 - 33?
+Assistant: Subtract the second number: 79 - 33 = 46. Answer: 46
+
+User: What is 339 - 66?
+Assistant: Subtract the second number: 339 - 66 = 273. Answer: 273
+
+User: What is 258 - 138?
+Assistant: Subtract the second number: 258 - 138 = 120. Answer: 120
+
+User: What is 730 - 536?
+Assistant: Subtract the second number: 730 - 536 = 194. Answer: 194
+
+User: What is 257 - 54?
+Assistant: Subtract the second number: 257 - 54 = 203. Answer: 203
+
+User: What is 103 - 79?
+Assistant: Subtract the second number: 103 - 79 = 24. Answer: 24
+
+User: What is 191 - 33?
+Assistant: Subtract the second number: 191 - 33 = 158. Answer: 158
+
+User: What is 357 - 347?
+Assistant: Subtract the second number: 357 - 347 = 10. Answer: 10
+
+User: What is 423 - 66?
+Assistant: Subtract the second number: 423 - 66 = 357. Answer: 357
+
+User: What is 524 - 124?
+Assistant: Subtract the second number: 524 - 124 = 400. Answer: 400
+
+User: What is 671 - 156?
+Assistant: Subtract the second number: 671 - 156 = 515. Answer: 515
+
+User: What is 517 - 396?
+Assistant: Subtract the second number: 517 - 396 = 121. Answer: 121
+
+User: What is 716 - 355?
+Assistant: Subtract the second number: 716 - 355 = 361. Answer: 361
+
+User: What is 685 - 444?
+Assistant: Subtract the second number: 685 - 444 = 241. Answer: 241
+
+User: What is 565 - 17?
+Assistant: Subtract the second number: 565 - 17 = 548. Answer: 548
+
+User: What is 795 - 310?
+Assistant: Subtract the second number: 795 - 310 = 485. Answer: 485
+
+User: What is 96 - 49?
+Assistant: Subtract the second number: 96 - 49 = 47. Answer: 47
+
+User: What is 744 - 397?
+Assistant: Subtract the second number: 744 - 397 = 347. Answer: 347
+
+User: What is 639 - 525?
+Assistant: Subtract the second number: 639 - 525 = 114. Answer: 114
+
+User: What is 469 - 392?
+Assistant: Subtract the second number: 469 - 392 = 77. Answer: 77
+
+User: What is 32 - 6?
+Assistant: Subtract the second number: 32 - 6 = 26. Answer: 26
+
+User: What is 64 - 30?
+Assistant: Subtract the second number: 64 - 30 = 34. Answer: 34
+
+User: What is 793 - 156?
+Assistant: Subtract the second number: 793 - 156 = 637. Answer: 637
+
+User: What is 238 - 179?
+Assistant: Subtract the second number: 238 - 179 = 59. Answer: 59
+
+User: What is 70 - 3?
+Assistant: Subtract the second number: 70 - 3 = 67. Answer: 67
+
+User: What is 753 - 56?
+Assistant: Subtract the second number: 753 - 56 = 697. Answer: 697
+
+User: What is 930 - 636?
+Assistant: Subtract the second number: 930 - 636 = 294. Answer: 294
+
+User: What is 47 - 37?
+Assistant: Subtract the second number: 47 - 37 = 10. Answer: 10
+
+User: What is 978 - 534?
+Assistant: Subtract the second number: 978 - 534 = 444. Answer: 444
+
+User: What is 631 - 27?
+Assistant: Subtract the second number: 631 - 27 = 604. Answer: 604
+
+User: What is 587 - 325?
+Assistant: Subtract the second number: 587 - 325 = 262. Answer: 262
+
+User: What is 794 - 157?
+Assistant: Subtract the second number: 794 - 157 = 637. Answer: 637
+
+User: What is 632 - 351?
+Assistant: Subtract the second number: 632 - 351 = 281. Answer: 281
+
+User: What is 254 - 76?
+Assistant: Subtract the second number: 254 - 76 = 178. Answer: 178
+
+User: What is 609 - 310?
+Assistant: Subtract the second number: 609 - 310 = 299. Answer: 299
+
+User: What is 961 - 351?
+Assistant: Subtract the second number: 961 - 351 = 610. Answer: 610
+
+User: What is 940 - 315?
+Assistant: Subtract the second number: 940 - 315 = 625. Answer: 625
+
+User: What is 989 - 625?
+Assistant: Subtract the second number: 989 - 625 = 364. Answer: 364
+
+User: What is 405 - 389?
+Assistant: Subtract the second number: 405 - 389 = 16. Answer: 16
+
+User: What is 347 - 91?
+Assistant: Subtract the second number: 347 - 91 = 256. Answer: 256
+
+User: What is 33 - 25?
+Assistant: Subtract the second number: 33 - 25 = 8. Answer: 8
+
+User: What is 933 - 102?
+Assistant: Subtract the second number: 933 - 102 = 831. Answer: 831
+
+User: What is 448 - 216?
+Assistant: Subtract the second number: 448 - 216 = 232. Answer: 232
+
+User: What is 409 - 117?
+Assistant: Subtract the second number: 409 - 117 = 292. Answer: 292
+
+User: What is 458 - 391?
+Assistant: Subtract the second number: 458 - 391 = 67. Answer: 67
+
+User: What is 649 - 73?
+Assistant: Subtract the second number: 649 - 73 = 576. Answer: 576
+
+User: What is 240 - 1?
+Assistant: Subtract the second number: 240 - 1 = 239. Answer: 239
+
+User: What is 724 - 530?
+Assistant: Subtract the second number: 724 - 530 = 194. Answer: 194
+
+User: What is 188 - 103?
+Assistant: Subtract the second number: 188 - 103 = 85. Answer: 85
+
+User: What is 274 - 174?
+Assistant: Subtract the second number: 274 - 174 = 100. Answer: 100
+
+User: What is 263 * 7?
+Assistant: Multiply: 263 * 7 = 1841. Answer: 1841
+
+User: What is 182 * 1?
+Assistant: Multiply: 182 * 1 = 182. Answer: 182
+
+User: What is 2 * 8?
+Assistant: Multiply: 2 * 8 = 16. Answer: 16
+
+User: What is 654 * 4?
+Assistant: Multiply: 654 * 4 = 2616. Answer: 2616
+
+User: What is 322 * 7?
+Assistant: Multiply: 322 * 7 = 2254. Answer: 2254
+
+User: What is 29 * 4?
+Assistant: Multiply: 29 * 4 = 116. Answer: 116
+
+User: What is 582 * 3?
+Assistant: Multiply: 582 * 3 = 1746. Answer: 1746
+
+User: What is 538 * 7?
+Assistant: Multiply: 538 * 7 = 3766. Answer: 3766
+
+User: What is 403 * 1?
+Assistant: Multiply: 403 * 1 = 403. Answer: 403
+
+User: What is 359 * 0?
+Assistant: Multiply: 359 * 0 = 0. Answer: 0
+
+User: What is 785 * 0?
+Assistant: Multiply: 785 * 0 = 0. Answer: 0
+
+User: What is 798 * 3?
+Assistant: Multiply: 798 * 3 = 2394. Answer: 2394
+
+User: What is 518 * 9?
+Assistant: Multiply: 518 * 9 = 4662. Answer: 4662
+
+User: What is 272 * 9?
+Assistant: Multiply: 272 * 9 = 2448. Answer: 2448
+
+User: What is 467 * 4?
+Assistant: Multiply: 467 * 4 = 1868. Answer: 1868
+
+User: What is 860 * 7?
+Assistant: Multiply: 860 * 7 = 6020. Answer: 6020
+
+User: What is 189 * 8?
+Assistant: Multiply: 189 * 8 = 1512. Answer: 1512
+
+User: What is 697 * 0?
+Assistant: Multiply: 697 * 0 = 0. Answer: 0
+
+User: What is 966 * 5?
+Assistant: Multiply: 966 * 5 = 4830. Answer: 4830
+
+User: What is 689 * 7?
+Assistant: Multiply: 689 * 7 = 4823. Answer: 4823
+
+User: What is 414 * 9?
+Assistant: Multiply: 414 * 9 = 3726. Answer: 3726
+
+User: What is 567 * 9?
+Assistant: Multiply: 567 * 9 = 5103. Answer: 5103
+
+User: What is 37 * 3?
+Assistant: Multiply: 37 * 3 = 111. Answer: 111
+
+User: What is 642 * 7?
+Assistant: Multiply: 642 * 7 = 4494. Answer: 4494
+
+User: What is 652 * 8?
+Assistant: Multiply: 652 * 8 = 5216. Answer: 5216
+
+User: What is 192 * 7?
+Assistant: Multiply: 192 * 7 = 1344. Answer: 1344
+
+User: What is 875 * 4?
+Assistant: Multiply: 875 * 4 = 3500. Answer: 3500
+
+User: What is 305 * 9?
+Assistant: Multiply: 305 * 9 = 2745. Answer: 2745
+
+User: What is 168 * 7?
+Assistant: Multiply: 168 * 7 = 1176. Answer: 1176
+
+User: What is 546 * 4?
+Assistant: Multiply: 546 * 4 = 2184. Answer: 2184
+
+User: What is 867 * 6?
+Assistant: Multiply: 867 * 6 = 5202. Answer: 5202
+
+User: What is 554 * 7?
+Assistant: Multiply: 554 * 7 = 3878. Answer: 3878
+
+User: What is 605 * 8?
+Assistant: Multiply: 605 * 8 = 4840. Answer: 4840
+
+User: What is 540 * 6?
+Assistant: Multiply: 540 * 6 = 3240. Answer: 3240
+
+User: What is 446 * 0?
+Assistant: Multiply: 446 * 0 = 0. Answer: 0
+
+User: What is 149 * 5?
+Assistant: Multiply: 149 * 5 = 745. Answer: 745
+
+User: What is 699 * 1?
+Assistant: Multiply: 699 * 1 = 699. Answer: 699
+
+User: What is 994 * 9?
+Assistant: Multiply: 994 * 9 = 8946. Answer: 8946
+
+User: What is 400 * 5?
+Assistant: Multiply: 400 * 5 = 2000. Answer: 2000
+
+User: What is 109 * 8?
+Assistant: Multiply: 109 * 8 = 872. Answer: 872
+
+User: What is 959 * 3?
+Assistant: Multiply: 959 * 3 = 2877. Answer: 2877
+
+User: What is 233 * 5?
+Assistant: Multiply: 233 * 5 = 1165. Answer: 1165
+
+User: What is 272 * 2?
+Assistant: Multiply: 272 * 2 = 544. Answer: 544
+
+User: What is 643 * 7?
+Assistant: Multiply: 643 * 7 = 4501. Answer: 4501
+
+User: What is 933 * 3?
+Assistant: Multiply: 933 * 3 = 2799. Answer: 2799
+
+User: What is 867 * 5?
+Assistant: Multiply: 867 * 5 = 4335. Answer: 4335
+
+User: What is 111 * 7?
+Assistant: Multiply: 111 * 7 = 777. Answer: 777
+
+User: What is 320 * 1?
+Assistant: Multiply: 320 * 1 = 320. Answer: 320
+
+User: What is 645 * 0?
+Assistant: Multiply: 645 * 0 = 0. Answer: 0
+
+User: What is 574 * 1?
+Assistant: Multiply: 574 * 1 = 574. Answer: 574
+
+User: What is 220 * 3?
+Assistant: Multiply: 220 * 3 = 660. Answer: 660
+
+User: What is 198 * 8?
+Assistant: Multiply: 198 * 8 = 1584. Answer: 1584
+
+User: What is 807 * 6?
+Assistant: Multiply: 807 * 6 = 4842. Answer: 4842
+
+User: What is 598 * 6?
+Assistant: Multiply: 598 * 6 = 3588. Answer: 3588
+
+User: What is 698 * 1?
+Assistant: Multiply: 698 * 1 = 698. Answer: 698
+
+User: What is 893 * 0?
+Assistant: Multiply: 893 * 0 = 0. Answer: 0
+
+User: What is 828 * 0?
+Assistant: Multiply: 828 * 0 = 0. Answer: 0
+
+User: What is 143 * 3?
+Assistant: Multiply: 143 * 3 = 429. Answer: 429
+
+User: What is 583 * 0?
+Assistant: Multiply: 583 * 0 = 0. Answer: 0
+
+User: What is 367 * 8?
+Assistant: Multiply: 367 * 8 = 2936. Answer: 2936
+
+User: What is 914 * 7?
+Assistant: Multiply: 914 * 7 = 6398. Answer: 6398
+
+User: What is 535 * 9?
+Assistant: Multiply: 535 * 9 = 4815. Answer: 4815
+
+User: What is 52 * 3?
+Assistant: Multiply: 52 * 3 = 156. Answer: 156
+
+User: What is 70 * 8?
+Assistant: Multiply: 70 * 8 = 560. Answer: 560
+
+User: What is 333 * 8?
+Assistant: Multiply: 333 * 8 = 2664. Answer: 2664
+
+User: What is 136 * 5?
+Assistant: Multiply: 136 * 5 = 680. Answer: 680
+
+User: What is 551 * 8?
+Assistant: Multiply: 551 * 8 = 4408. Answer: 4408
+
+User: What is 976 * 4?
+Assistant: Multiply: 976 * 4 = 3904. Answer: 3904
+
+User: What is 321 * 8?
+Assistant: Multiply: 321 * 8 = 2568. Answer: 2568
+
+User: What is 851 * 7?
+Assistant: Multiply: 851 * 7 = 5957. Answer: 5957
+
+User: What is 263 * 1?
+Assistant: Multiply: 263 * 1 = 263. Answer: 263
+
+User: What is 454 * 4?
+Assistant: Multiply: 454 * 4 = 1816. Answer: 1816
+
+User: What is 118 * 0?
+Assistant: Multiply: 118 * 0 = 0. Answer: 0
+
+User: What is 33 * 3?
+Assistant: Multiply: 33 * 3 = 99. Answer: 99
+
+User: What is 776 * 4?
+Assistant: Multiply: 776 * 4 = 3104. Answer: 3104
+
+User: What is 755 * 4?
+Assistant: Multiply: 755 * 4 = 3020. Answer: 3020
+
+User: What is 87 * 2?
+Assistant: Multiply: 87 * 2 = 174. Answer: 174
+
+User: What is 233 * 2?
+Assistant: Multiply: 233 * 2 = 466. Answer: 466
+
+User: What is 750 * 2?
+Assistant: Multiply: 750 * 2 = 1500. Answer: 1500
+
+User: What is 100 * 8?
+Assistant: Multiply: 100 * 8 = 800. Answer: 800
+
+User: What is 144 * 5?
+Assistant: Multiply: 144 * 5 = 720. Answer: 720
+
+User: What is 739 * 4?
+Assistant: Multiply: 739 * 4 = 2956. Answer: 2956
+
+User: What is 773 * 1?
+Assistant: Multiply: 773 * 1 = 773. Answer: 773
+
+User: What is 172 * 4?
+Assistant: Multiply: 172 * 4 = 688. Answer: 688
+
+User: What is 988 * 8?
+Assistant: Multiply: 988 * 8 = 7904. Answer: 7904
+
+User: What is 419 * 4?
+Assistant: Multiply: 419 * 4 = 1676. Answer: 1676
+
+User: What is 440 * 0?
+Assistant: Multiply: 440 * 0 = 0. Answer: 0
+
+User: What is 441 * 3?
+Assistant: Multiply: 441 * 3 = 1323. Answer: 1323
+
+User: What is 892 * 4?
+Assistant: Multiply: 892 * 4 = 3568. Answer: 3568
+
+User: What is 511 * 4?
+Assistant: Multiply: 511 * 4 = 2044. Answer: 2044
+
+User: What is 705 * 4?
+Assistant: Multiply: 705 * 4 = 2820. Answer: 2820
+
+User: What is 928 * 6?
+Assistant: Multiply: 928 * 6 = 5568. Answer: 5568
+
+User: What is 121 * 9?
+Assistant: Multiply: 121 * 9 = 1089. Answer: 1089
+
+User: What is 572 * 8?
+Assistant: Multiply: 572 * 8 = 4576. Answer: 4576
+
+User: What is 264 * 2?
+Assistant: Multiply: 264 * 2 = 528. Answer: 528
+
+User: What is 324 * 8?
+Assistant: Multiply: 324 * 8 = 2592. Answer: 2592
+
+User: What is 537 * 5?
+Assistant: Multiply: 537 * 5 = 2685. Answer: 2685
+
+User: What is 941 * 7?
+Assistant: Multiply: 941 * 7 = 6587. Answer: 6587
+
+User: What is 872 * 7?
+Assistant: Multiply: 872 * 7 = 6104. Answer: 6104
+
+User: What is 133 * 6?
+Assistant: Multiply: 133 * 6 = 798. Answer: 798
+
+User: What is 764 * 4?
+Assistant: Multiply: 764 * 4 = 3056. Answer: 3056
+
+User: What is 450 * 9?
+Assistant: Multiply: 450 * 9 = 4050. Answer: 4050
+
+User: What is 135 * 8?
+Assistant: Multiply: 135 * 8 = 1080. Answer: 1080
+
+User: What is 294 * 5?
+Assistant: Multiply: 294 * 5 = 1470. Answer: 1470
+
+User: What is 806 * 0?
+Assistant: Multiply: 806 * 0 = 0. Answer: 0
+
+User: What is 656 * 9?
+Assistant: Multiply: 656 * 9 = 5904. Answer: 5904
+
+User: What is 626 * 5?
+Assistant: Multiply: 626 * 5 = 3130. Answer: 3130
+
+User: What is 497 * 1?
+Assistant: Multiply: 497 * 1 = 497. Answer: 497
+
+User: What is 274 * 8?
+Assistant: Multiply: 274 * 8 = 2192. Answer: 2192
+
+User: What is 632 * 2?
+Assistant: Multiply: 632 * 2 = 1264. Answer: 1264
+
+User: What is 857 * 4?
+Assistant: Multiply: 857 * 4 = 3428. Answer: 3428
+
+User: What is 790 * 2?
+Assistant: Multiply: 790 * 2 = 1580. Answer: 1580
+
+User: What is 878 * 4?
+Assistant: Multiply: 878 * 4 = 3512. Answer: 3512
+
+User: What is 388 * 8?
+Assistant: Multiply: 388 * 8 = 3104. Answer: 3104
+
+User: What is 737 * 2?
+Assistant: Multiply: 737 * 2 = 1474. Answer: 1474
+
+User: What is 851 * 5?
+Assistant: Multiply: 851 * 5 = 4255. Answer: 4255
+
+User: What is 248 * 5?
+Assistant: Multiply: 248 * 5 = 1240. Answer: 1240
+
+User: What is 879 * 5?
+Assistant: Multiply: 879 * 5 = 4395. Answer: 4395
+
+User: What is 548 * 9?
+Assistant: Multiply: 548 * 9 = 4932. Answer: 4932
+
+User: What is 16 * 5?
+Assistant: Multiply: 16 * 5 = 80. Answer: 80
+
+User: What is 461 * 3?
+Assistant: Multiply: 461 * 3 = 1383. Answer: 1383
+
+User: What is 882 * 8?
+Assistant: Multiply: 882 * 8 = 7056. Answer: 7056
+
+User: What is 343 * 7?
+Assistant: Multiply: 343 * 7 = 2401. Answer: 2401
+
+User: What is 600 * 6?
+Assistant: Multiply: 600 * 6 = 3600. Answer: 3600
+
+User: What is 237 * 2?
+Assistant: Multiply: 237 * 2 = 474. Answer: 474
+
+User: What is 762 * 3?
+Assistant: Multiply: 762 * 3 = 2286. Answer: 2286
+
+User: What is 994 * 5?
+Assistant: Multiply: 994 * 5 = 4970. Answer: 4970
+
+User: What is 264 * 3?
+Assistant: Multiply: 264 * 3 = 792. Answer: 792
+
+User: What is 148 * 4?
+Assistant: Multiply: 148 * 4 = 592. Answer: 592
+
+User: What is 696 * 8?
+Assistant: Multiply: 696 * 8 = 5568. Answer: 5568
+
+User: What is 886 * 7?
+Assistant: Multiply: 886 * 7 = 6202. Answer: 6202
+
+User: What is 679 * 6?
+Assistant: Multiply: 679 * 6 = 4074. Answer: 4074
+
+User: What is 675 * 0?
+Assistant: Multiply: 675 * 0 = 0. Answer: 0
+
+User: What is 264 * 4?
+Assistant: Multiply: 264 * 4 = 1056. Answer: 1056
+
+User: What is 693 * 5?
+Assistant: Multiply: 693 * 5 = 3465. Answer: 3465
+
+User: What is 27 * 2?
+Assistant: Multiply: 27 * 2 = 54. Answer: 54
+
+User: What is 531 * 5?
+Assistant: Multiply: 531 * 5 = 2655. Answer: 2655
+
+User: What is 789 * 1?
+Assistant: Multiply: 789 * 1 = 789. Answer: 789
+
+User: What is 909 * 5?
+Assistant: Multiply: 909 * 5 = 4545. Answer: 4545
+
+User: What is 734 * 0?
+Assistant: Multiply: 734 * 0 = 0. Answer: 0
+
+User: What is 644 * 2?
+Assistant: Multiply: 644 * 2 = 1288. Answer: 1288
+
+User: What is 93 * 8?
+Assistant: Multiply: 93 * 8 = 744. Answer: 744
+
+User: What is 215 * 7?
+Assistant: Multiply: 215 * 7 = 1505. Answer: 1505
+
+User: What is 195 * 8?
+Assistant: Multiply: 195 * 8 = 1560. Answer: 1560
+
+User: What is 383 * 6?
+Assistant: Multiply: 383 * 6 = 2298. Answer: 2298
+
+User: What is 176 * 3?
+Assistant: Multiply: 176 * 3 = 528. Answer: 528
+
+User: What is 219 * 3?
+Assistant: Multiply: 219 * 3 = 657. Answer: 657
+
+User: What is 22 * 9?
+Assistant: Multiply: 22 * 9 = 198. Answer: 198
+
+User: What is 547 * 5?
+Assistant: Multiply: 547 * 5 = 2735. Answer: 2735
+
+User: What is 891 * 2?
+Assistant: Multiply: 891 * 2 = 1782. Answer: 1782
+
+User: What is 590 * 7?
+Assistant: Multiply: 590 * 7 = 4130. Answer: 4130
+
+User: What is 810 * 5?
+Assistant: Multiply: 810 * 5 = 4050. Answer: 4050
+
+User: What is 882 * 1?
+Assistant: Multiply: 882 * 1 = 882. Answer: 882
+
+User: What is 728 * 4?
+Assistant: Multiply: 728 * 4 = 2912. Answer: 2912
+
+User: What is 114 * 9?
+Assistant: Multiply: 114 * 9 = 1026. Answer: 1026
+
+User: What is 296 * 6?
+Assistant: Multiply: 296 * 6 = 1776. Answer: 1776
+
+User: What is 860 * 0?
+Assistant: Multiply: 860 * 0 = 0. Answer: 0
+
+User: What is 468 * 4?
+Assistant: Multiply: 468 * 4 = 1872. Answer: 1872
+
+User: What is 495 * 6?
+Assistant: Multiply: 495 * 6 = 2970. Answer: 2970
+
+User: What is 326 * 4?
+Assistant: Multiply: 326 * 4 = 1304. Answer: 1304
+
+User: What is 691 * 3?
+Assistant: Multiply: 691 * 3 = 2073. Answer: 2073
+
+User: What is 761 * 2?
+Assistant: Multiply: 761 * 2 = 1522. Answer: 1522
+
+User: What is 486 * 4?
+Assistant: Multiply: 486 * 4 = 1944. Answer: 1944
+
+User: What is 638 * 6?
+Assistant: Multiply: 638 * 6 = 3828. Answer: 3828
+
+User: What is 532 * 0?
+Assistant: Multiply: 532 * 0 = 0. Answer: 0
+
+User: What is 461 * 5?
+Assistant: Multiply: 461 * 5 = 2305. Answer: 2305
+
+User: What is 808 * 6?
+Assistant: Multiply: 808 * 6 = 4848. Answer: 4848
+
+User: What is 355 * 7?
+Assistant: Multiply: 355 * 7 = 2485. Answer: 2485
+
+User: What is 649 * 1?
+Assistant: Multiply: 649 * 1 = 649. Answer: 649
+
+User: What is 509 * 4?
+Assistant: Multiply: 509 * 4 = 2036. Answer: 2036
+
+User: What is 103 * 7?
+Assistant: Multiply: 103 * 7 = 721. Answer: 721
+
+User: What is 351 * 8?
+Assistant: Multiply: 351 * 8 = 2808. Answer: 2808
+
+User: What is 353 * 0?
+Assistant: Multiply: 353 * 0 = 0. Answer: 0
+
+User: What is 229 * 7?
+Assistant: Multiply: 229 * 7 = 1603. Answer: 1603
+
+User: What is 428 * 1?
+Assistant: Multiply: 428 * 1 = 428. Answer: 428
+
+User: What is 894 * 8?
+Assistant: Multiply: 894 * 8 = 7152. Answer: 7152
+
+User: What is 672 * 1?
+Assistant: Multiply: 672 * 1 = 672. Answer: 672
+
+User: What is 88 * 1?
+Assistant: Multiply: 88 * 1 = 88. Answer: 88
+
+User: What is 639 * 3?
+Assistant: Multiply: 639 * 3 = 1917. Answer: 1917
+
+User: What is 488 * 6?
+Assistant: Multiply: 488 * 6 = 2928. Answer: 2928
+
+User: What is 989 * 7?
+Assistant: Multiply: 989 * 7 = 6923. Answer: 6923
+
+User: What is 884 * 5?
+Assistant: Multiply: 884 * 5 = 4420. Answer: 4420
+
+User: What is 252 * 5?
+Assistant: Multiply: 252 * 5 = 1260. Answer: 1260
+
+User: What is 807 * 4?
+Assistant: Multiply: 807 * 4 = 3228. Answer: 3228
+
+User: What is 820 * 8?
+Assistant: Multiply: 820 * 8 = 6560. Answer: 6560
+
+User: What is 89 * 5?
+Assistant: Multiply: 89 * 5 = 445. Answer: 445
+
+User: What is 492 * 3?
+Assistant: Multiply: 492 * 3 = 1476. Answer: 1476
+
+User: What is 624 * 0?
+Assistant: Multiply: 624 * 0 = 0. Answer: 0
+
+User: What is 2 * 2?
+Assistant: Multiply: 2 * 2 = 4. Answer: 4
+
+User: What is 100 * 5?
+Assistant: Multiply: 100 * 5 = 500. Answer: 500
+
+User: What is 208 * 9?
+Assistant: Multiply: 208 * 9 = 1872. Answer: 1872
+
+User: What is 653 * 4?
+Assistant: Multiply: 653 * 4 = 2612. Answer: 2612
+
+User: What is 529 * 5?
+Assistant: Multiply: 529 * 5 = 2645. Answer: 2645
+
+User: What is 642 * 4?
+Assistant: Multiply: 642 * 4 = 2568. Answer: 2568
+
+User: What is 524 * 6?
+Assistant: Multiply: 524 * 6 = 3144. Answer: 3144
+
+User: What is 844 * 8?
+Assistant: Multiply: 844 * 8 = 6752. Answer: 6752
+
+User: What is 147 * 8?
+Assistant: Multiply: 147 * 8 = 1176. Answer: 1176
+
+User: What is 181 * 4?
+Assistant: Multiply: 181 * 4 = 724. Answer: 724
+
+User: What is 14 * 3?
+Assistant: Multiply: 14 * 3 = 42. Answer: 42
+
+User: What is 783 * 6?
+Assistant: Multiply: 783 * 6 = 4698. Answer: 4698
+
+User: Solve for x: x + 9 = 329.
+Assistant: Subtract 9 from both sides: x = 329 - 9 = 320. Answer: 320
+
+User: Solve for x: x + 1 = 757.
+Assistant: Subtract 1 from both sides: x = 757 - 1 = 756. Answer: 756
+
+User: Solve for x: x + 2 = 947.
+Assistant: Subtract 2 from both sides: x = 947 - 2 = 945. Answer: 945
+
+User: Solve for x: x + 8 = 454.
+Assistant: Subtract 8 from both sides: x = 454 - 8 = 446. Answer: 446
+
+User: Solve for x: x + 4 = 364.
+Assistant: Subtract 4 from both sides: x = 364 - 4 = 360. Answer: 360
+
+User: Solve for x: x + 9 = 659.
+Assistant: Subtract 9 from both sides: x = 659 - 9 = 650. Answer: 650
+
+User: Solve for x: x + 9 = 429.
+Assistant: Subtract 9 from both sides: x = 429 - 9 = 420. Answer: 420
+
+User: Solve for x: x + 6 = 245.
+Assistant: Subtract 6 from both sides: x = 245 - 6 = 239. Answer: 239
+
+User: Solve for x: x + 9 = 339.
+Assistant: Subtract 9 from both sides: x = 339 - 9 = 330. Answer: 330
+
+User: Solve for x: x + 4 = 81.
+Assistant: Subtract 4 from both sides: x = 81 - 4 = 77. Answer: 77
+
+User: Solve for x: x + 3 = 242.
+Assistant: Subtract 3 from both sides: x = 242 - 3 = 239. Answer: 239
+
+User: Solve for x: x + 6 = 560.
+Assistant: Subtract 6 from both sides: x = 560 - 6 = 554. Answer: 554
+
+User: Solve for x: x + 2 = 548.
+Assistant: Subtract 2 from both sides: x = 548 - 2 = 546. Answer: 546
+
+User: Solve for x: x + 2 = 991.
+Assistant: Subtract 2 from both sides: x = 991 - 2 = 989. Answer: 989
+
+User: Solve for x: x + 7 = 1002.
+Assistant: Subtract 7 from both sides: x = 1002 - 7 = 995. Answer: 995
+
+User: Solve for x: x + 2 = 136.
+Assistant: Subtract 2 from both sides: x = 136 - 2 = 134. Answer: 134
+
+User: Solve for x: x + 3 = 330.
+Assistant: Subtract 3 from both sides: x = 330 - 3 = 327. Answer: 327
+
+User: Solve for x: x + 1 = 202.
+Assistant: Subtract 1 from both sides: x = 202 - 1 = 201. Answer: 201
+
+User: Solve for x: x + 4 = 424.
+Assistant: Subtract 4 from both sides: x = 424 - 4 = 420. Answer: 420
+
+User: Solve for x: x + 4 = 818.
+Assistant: Subtract 4 from both sides: x = 818 - 4 = 814. Answer: 814
+
+User: Solve for x: x + 7 = 123.
+Assistant: Subtract 7 from both sides: x = 123 - 7 = 116. Answer: 116
+
+User: Solve for x: x + 4 = 577.
+Assistant: Subtract 4 from both sides: x = 577 - 4 = 573. Answer: 573
+
+User: Solve for x: x + 4 = 991.
+Assistant: Subtract 4 from both sides: x = 991 - 4 = 987. Answer: 987
+
+User: Solve for x: x + 4 = 640.
+Assistant: Subtract 4 from both sides: x = 640 - 4 = 636. Answer: 636
+
+User: Solve for x: x + 6 = 767.
+Assistant: Subtract 6 from both sides: x = 767 - 6 = 761. Answer: 761
+
+User: Solve for x: x + 6 = 317.
+Assistant: Subtract 6 from both sides: x = 317 - 6 = 311. Answer: 311
+
+User: Solve for x: x + 4 = 815.
+Assistant: Subtract 4 from both sides: x = 815 - 4 = 811. Answer: 811
+
+User: Solve for x: x + 8 = 341.
+Assistant: Subtract 8 from both sides: x = 341 - 8 = 333. Answer: 333
+
+User: Solve for x: x + 2 = 883.
+Assistant: Subtract 2 from both sides: x = 883 - 2 = 881. Answer: 881
+
+User: Solve for x: x + 1 = 857.
+Assistant: Subtract 1 from both sides: x = 857 - 1 = 856. Answer: 856
+
+User: Solve for x: x + 2 = 982.
+Assistant: Subtract 2 from both sides: x = 982 - 2 = 980. Answer: 980
+
+User: Solve for x: x + 7 = 738.
+Assistant: Subtract 7 from both sides: x = 738 - 7 = 731. Answer: 731
+
+User: Solve for x: x + 8 = 93.
+Assistant: Subtract 8 from both sides: x = 93 - 8 = 85. Answer: 85
+
+User: Solve for x: x + 1 = 525.
+Assistant: Subtract 1 from both sides: x = 525 - 1 = 524. Answer: 524
+
+User: Solve for x: x + 2 = 646.
+Assistant: Subtract 2 from both sides: x = 646 - 2 = 644. Answer: 644
+
+User: Solve for x: x + 9 = 904.
+Assistant: Subtract 9 from both sides: x = 904 - 9 = 895. Answer: 895
+
+User: Solve for x: x + 6 = 752.
+Assistant: Subtract 6 from both sides: x = 752 - 6 = 746. Answer: 746
+
+User: Solve for x: x + 3 = 644.
+Assistant: Subtract 3 from both sides: x = 644 - 3 = 641. Answer: 641
+
+User: Solve for x: x + 8 = 580.
+Assistant: Subtract 8 from both sides: x = 580 - 8 = 572. Answer: 572
+
+User: Solve for x: x + 8 = 427.
+Assistant: Subtract 8 from both sides: x = 427 - 8 = 419. Answer: 419
+
+User: Solve for x: x + 5 = 15.
+Assistant: Subtract 5 from both sides: x = 15 - 5 = 10. Answer: 10
+
+User: Solve for x: x + 1 = 224.
+Assistant: Subtract 1 from both sides: x = 224 - 1 = 223. Answer: 223
+
+User: Solve for x: x + 6 = 839.
+Assistant: Subtract 6 from both sides: x = 839 - 6 = 833. Answer: 833
+
+User: Solve for x: x + 1 = 491.
+Assistant: Subtract 1 from both sides: x = 491 - 1 = 490. Answer: 490
+
+User: Solve for x: x + 3 = 228.
+Assistant: Subtract 3 from both sides: x = 228 - 3 = 225. Answer: 225
+
+User: Solve for x: x + 5 = 91.
+Assistant: Subtract 5 from both sides: x = 91 - 5 = 86. Answer: 86
+
+User: Solve for x: x + 3 = 311.
+Assistant: Subtract 3 from both sides: x = 311 - 3 = 308. Answer: 308
+
+User: Solve for x: x + 3 = 451.
+Assistant: Subtract 3 from both sides: x = 451 - 3 = 448. Answer: 448
+
+User: Solve for x: x + 5 = 424.
+Assistant: Subtract 5 from both sides: x = 424 - 5 = 419. Answer: 419
+
+User: Solve for x: x + 8 = 375.
+Assistant: Subtract 8 from both sides: x = 375 - 8 = 367. Answer: 367
+
+User: Solve for x: x + 1 = 915.
+Assistant: Subtract 1 from both sides: x = 915 - 1 = 914. Answer: 914
+
+User: Solve for x: x + 2 = 884.
+Assistant: Subtract 2 from both sides: x = 884 - 2 = 882. Answer: 882
+
+User: Solve for x: x + 3 = 817.
+Assistant: Subtract 3 from both sides: x = 817 - 3 = 814. Answer: 814
+
+User: Solve for x: x + 4 = 20.
+Assistant: Subtract 4 from both sides: x = 20 - 4 = 16. Answer: 16
+
+User: Solve for x: x + 4 = 389.
+Assistant: Subtract 4 from both sides: x = 389 - 4 = 385. Answer: 385
+
+User: Solve for x: x + 1 = 237.
+Assistant: Subtract 1 from both sides: x = 237 - 1 = 236. Answer: 236
+
+User: Solve for x: x + 3 = 731.
+Assistant: Subtract 3 from both sides: x = 731 - 3 = 728. Answer: 728
+
+User: Solve for x: x + 5 = 843.
+Assistant: Subtract 5 from both sides: x = 843 - 5 = 838. Answer: 838
+
+User: Solve for x: x + 9 = 931.
+Assistant: Subtract 9 from both sides: x = 931 - 9 = 922. Answer: 922
+
+User: Solve for x: x + 3 = 704.
+Assistant: Subtract 3 from both sides: x = 704 - 3 = 701. Answer: 701
+
+User: Solve for x: x + 4 = 286.
+Assistant: Subtract 4 from both sides: x = 286 - 4 = 282. Answer: 282
+
+User: Solve for x: x + 8 = 225.
+Assistant: Subtract 8 from both sides: x = 225 - 8 = 217. Answer: 217
+
+User: Solve for x: x + 9 = 62.
+Assistant: Subtract 9 from both sides: x = 62 - 9 = 53. Answer: 53
+
+User: Solve for x: x + 5 = 326.
+Assistant: Subtract 5 from both sides: x = 326 - 5 = 321. Answer: 321
+
+User: Solve for x: x + 8 = 733.
+Assistant: Subtract 8 from both sides: x = 733 - 8 = 725. Answer: 725
+
+User: Solve for x: x + 8 = 38.
+Assistant: Subtract 8 from both sides: x = 38 - 8 = 30. Answer: 30
+
+User: Solve for x: x + 7 = 456.
+Assistant: Subtract 7 from both sides: x = 456 - 7 = 449. Answer: 449
+
+User: Solve for x: x + 6 = 732.
+Assistant: Subtract 6 from both sides: x = 732 - 6 = 726. Answer: 726
+
+User: Solve for x: x + 2 = 267.
+Assistant: Subtract 2 from both sides: x = 267 - 2 = 265. Answer: 265
+
+User: Solve for x: x + 5 = 674.
+Assistant: Subtract 5 from both sides: x = 674 - 5 = 669. Answer: 669
+
+User: Solve for x: x + 2 = 77.
+Assistant: Subtract 2 from both sides: x = 77 - 2 = 75. Answer: 75
+
+User: Solve for x: x + 5 = 749.
+Assistant: Subtract 5 from both sides: x = 749 - 5 = 744. Answer: 744
+
+User: Solve for x: x + 8 = 287.
+Assistant: Subtract 8 from both sides: x = 287 - 8 = 279. Answer: 279
+
+User: Solve for x: x + 5 = 652.
+Assistant: Subtract 5 from both sides: x = 652 - 5 = 647. Answer: 647
+
+User: Solve for x: x + 1 = 398.
+Assistant: Subtract 1 from both sides: x = 398 - 1 = 397. Answer: 397
+
+User: Solve for x: x + 4 = 886.
+Assistant: Subtract 4 from both sides: x = 886 - 4 = 882. Answer: 882
+
+User: Solve for x: x + 9 = 204.
+Assistant: Subtract 9 from both sides: x = 204 - 9 = 195. Answer: 195
+
+User: Solve for x: x + 4 = 688.
+Assistant: Subtract 4 from both sides: x = 688 - 4 = 684. Answer: 684
+
+User: Solve for x: x + 1 = 707.
+Assistant: Subtract 1 from both sides: x = 707 - 1 = 706. Answer: 706
+
+User: Solve for x: x + 2 = 254.
+Assistant: Subtract 2 from both sides: x = 254 - 2 = 252. Answer: 252
+
+User: Solve for x: x + 9 = 945.
+Assistant: Subtract 9 from both sides: x = 945 - 9 = 936. Answer: 936
+
+User: Solve for x: x + 5 = 271.
+Assistant: Subtract 5 from both sides: x = 271 - 5 = 266. Answer: 266
+
+User: Solve for x: x + 5 = 347.
+Assistant: Subtract 5 from both sides: x = 347 - 5 = 342. Answer: 342
+
+User: Solve for x: x + 3 = 890.
+Assistant: Subtract 3 from both sides: x = 890 - 3 = 887. Answer: 887
+
+User: Solve for x: x + 4 = 458.
+Assistant: Subtract 4 from both sides: x = 458 - 4 = 454. Answer: 454
+
+User: Solve for x: x + 9 = 948.
+Assistant: Subtract 9 from both sides: x = 948 - 9 = 939. Answer: 939
+
+User: Solve for x: x + 8 = 842.
+Assistant: Subtract 8 from both sides: x = 842 - 8 = 834. Answer: 834
+
+User: Solve for x: x + 3 = 86.
+Assistant: Subtract 3 from both sides: x = 86 - 3 = 83. Answer: 83
+
+User: Solve for x: x + 3 = 109.
+Assistant: Subtract 3 from both sides: x = 109 - 3 = 106. Answer: 106
+
+User: Solve for x: x + 2 = 447.
+Assistant: Subtract 2 from both sides: x = 447 - 2 = 445. Answer: 445
+
+User: Solve for x: x + 8 = 64.
+Assistant: Subtract 8 from both sides: x = 64 - 8 = 56. Answer: 56
+
+User: Solve for x: x + 9 = 423.
+Assistant: Subtract 9 from both sides: x = 423 - 9 = 414. Answer: 414
+
+User: Solve for x: x + 2 = 824.
+Assistant: Subtract 2 from both sides: x = 824 - 2 = 822. Answer: 822
+
+User: Solve for x: x + 6 = 519.
+Assistant: Subtract 6 from both sides: x = 519 - 6 = 513. Answer: 513
+
+User: Solve for x: x + 1 = 932.
+Assistant: Subtract 1 from both sides: x = 932 - 1 = 931. Answer: 931
+
+User: Solve for x: x + 7 = 68.
+Assistant: Subtract 7 from both sides: x = 68 - 7 = 61. Answer: 61
+
+User: Solve for x: x + 7 = 606.
+Assistant: Subtract 7 from both sides: x = 606 - 7 = 599. Answer: 599
+
+User: Solve for x: x + 1 = 399.
+Assistant: Subtract 1 from both sides: x = 399 - 1 = 398. Answer: 398
+
+User: Solve for x: x + 4 = 675.
+Assistant: Subtract 4 from both sides: x = 675 - 4 = 671. Answer: 671
+
+User: Solve for x: x + 7 = 338.
+Assistant: Subtract 7 from both sides: x = 338 - 7 = 331. Answer: 331
+
+User: Solve for x: x + 9 = 275.
+Assistant: Subtract 9 from both sides: x = 275 - 9 = 266. Answer: 266
+
+User: Solve for x: x + 9 = 271.
+Assistant: Subtract 9 from both sides: x = 271 - 9 = 262. Answer: 262
+
+User: Solve for x: x + 6 = 206.
+Assistant: Subtract 6 from both sides: x = 206 - 6 = 200. Answer: 200
+
+User: Solve for x: x + 8 = 49.
+Assistant: Subtract 8 from both sides: x = 49 - 8 = 41. Answer: 41
+
+User: Solve for x: x + 3 = 743.
+Assistant: Subtract 3 from both sides: x = 743 - 3 = 740. Answer: 740
+
+User: Solve for x: x + 9 = 782.
+Assistant: Subtract 9 from both sides: x = 782 - 9 = 773. Answer: 773
+
+User: Solve for x: x + 3 = 332.
+Assistant: Subtract 3 from both sides: x = 332 - 3 = 329. Answer: 329
+
+User: Solve for x: x + 8 = 641.
+Assistant: Subtract 8 from both sides: x = 641 - 8 = 633. Answer: 633
+
+User: Solve for x: x + 4 = 40.
+Assistant: Subtract 4 from both sides: x = 40 - 4 = 36. Answer: 36
+
+User: Solve for x: x + 2 = 562.
+Assistant: Subtract 2 from both sides: x = 562 - 2 = 560. Answer: 560
+
+User: Solve for x: x + 2 = 604.
+Assistant: Subtract 2 from both sides: x = 604 - 2 = 602. Answer: 602
+
+User: Solve for x: x + 1 = 178.
+Assistant: Subtract 1 from both sides: x = 178 - 1 = 177. Answer: 177
+
+User: Solve for x: x + 3 = 823.
+Assistant: Subtract 3 from both sides: x = 823 - 3 = 820. Answer: 820
+
+User: Solve for x: x + 7 = 829.
+Assistant: Subtract 7 from both sides: x = 829 - 7 = 822. Answer: 822
+
+User: Solve for x: x + 6 = 581.
+Assistant: Subtract 6 from both sides: x = 581 - 6 = 575. Answer: 575
+
+User: Solve for x: x + 6 = 528.
+Assistant: Subtract 6 from both sides: x = 528 - 6 = 522. Answer: 522
+
+User: Solve for x: x + 2 = 611.
+Assistant: Subtract 2 from both sides: x = 611 - 2 = 609. Answer: 609
+
+User: Solve for x: x + 4 = 693.
+Assistant: Subtract 4 from both sides: x = 693 - 4 = 689. Answer: 689
+
+User: Solve for x: x + 8 = 983.
+Assistant: Subtract 8 from both sides: x = 983 - 8 = 975. Answer: 975
+
+User: Solve for x: x + 7 = 965.
+Assistant: Subtract 7 from both sides: x = 965 - 7 = 958. Answer: 958
+
+User: Solve for x: x + 7 = 760.
+Assistant: Subtract 7 from both sides: x = 760 - 7 = 753. Answer: 753
+
+User: Solve for x: x + 5 = 394.
+Assistant: Subtract 5 from both sides: x = 394 - 5 = 389. Answer: 389
+
+User: Solve for x: x + 3 = 248.
+Assistant: Subtract 3 from both sides: x = 248 - 3 = 245. Answer: 245
+
+User: Solve for x: x + 6 = 619.
+Assistant: Subtract 6 from both sides: x = 619 - 6 = 613. Answer: 613
+
+User: Solve for x: x + 3 = 381.
+Assistant: Subtract 3 from both sides: x = 381 - 3 = 378. Answer: 378
+
+User: Solve for x: x + 5 = 818.
+Assistant: Subtract 5 from both sides: x = 818 - 5 = 813. Answer: 813
+
+User: Solve for x: x + 4 = 312.
+Assistant: Subtract 4 from both sides: x = 312 - 4 = 308. Answer: 308
+
+User: Solve for x: x + 4 = 353.
+Assistant: Subtract 4 from both sides: x = 353 - 4 = 349. Answer: 349
+
+User: Solve for x: x + 3 = 661.
+Assistant: Subtract 3 from both sides: x = 661 - 3 = 658. Answer: 658
+
+User: Solve for x: x + 6 = 675.
+Assistant: Subtract 6 from both sides: x = 675 - 6 = 669. Answer: 669
+
+User: Solve for x: x + 9 = 969.
+Assistant: Subtract 9 from both sides: x = 969 - 9 = 960. Answer: 960
+
+User: Solve for x: x + 8 = 449.
+Assistant: Subtract 8 from both sides: x = 449 - 8 = 441. Answer: 441
+
+User: Solve for x: x + 2 = 521.
+Assistant: Subtract 2 from both sides: x = 521 - 2 = 519. Answer: 519
+
+User: Solve for x: x + 4 = 214.
+Assistant: Subtract 4 from both sides: x = 214 - 4 = 210. Answer: 210
+
+User: Solve for x: x + 9 = 291.
+Assistant: Subtract 9 from both sides: x = 291 - 9 = 282. Answer: 282
+
+User: Solve for x: x + 3 = 417.
+Assistant: Subtract 3 from both sides: x = 417 - 3 = 414. Answer: 414
+
+User: Solve for x: x + 5 = 224.
+Assistant: Subtract 5 from both sides: x = 224 - 5 = 219. Answer: 219
+
+User: Solve for x: x + 6 = 233.
+Assistant: Subtract 6 from both sides: x = 233 - 6 = 227. Answer: 227
+
+User: Solve for x: x + 3 = 422.
+Assistant: Subtract 3 from both sides: x = 422 - 3 = 419. Answer: 419
+
+User: Solve for x: x + 4 = 430.
+Assistant: Subtract 4 from both sides: x = 430 - 4 = 426. Answer: 426
+
+User: Solve for x: x + 4 = 732.
+Assistant: Subtract 4 from both sides: x = 732 - 4 = 728. Answer: 728
+
+User: Solve for x: x + 8 = 658.
+Assistant: Subtract 8 from both sides: x = 658 - 8 = 650. Answer: 650
+
+User: Solve for x: x + 3 = 475.
+Assistant: Subtract 3 from both sides: x = 475 - 3 = 472. Answer: 472
+
+User: Solve for x: x + 1 = 878.
+Assistant: Subtract 1 from both sides: x = 878 - 1 = 877. Answer: 877
+
+User: Solve for x: x + 1 = 25.
+Assistant: Subtract 1 from both sides: x = 25 - 1 = 24. Answer: 24
+
+User: Solve for x: x + 8 = 958.
+Assistant: Subtract 8 from both sides: x = 958 - 8 = 950. Answer: 950
+
+User: Solve for x: x + 5 = 671.
+Assistant: Subtract 5 from both sides: x = 671 - 5 = 666. Answer: 666
+
+User: Solve for x: x + 7 = 943.
+Assistant: Subtract 7 from both sides: x = 943 - 7 = 936. Answer: 936
+
+User: Solve for x: x + 3 = 871.
+Assistant: Subtract 3 from both sides: x = 871 - 3 = 868. Answer: 868
+
+User: Solve for x: x + 5 = 249.
+Assistant: Subtract 5 from both sides: x = 249 - 5 = 244. Answer: 244
+
+User: Solve for x: x + 3 = 842.
+Assistant: Subtract 3 from both sides: x = 842 - 3 = 839. Answer: 839
+
+User: Solve for x: x + 6 = 137.
+Assistant: Subtract 6 from both sides: x = 137 - 6 = 131. Answer: 131
+
+User: Solve for x: x + 9 = 682.
+Assistant: Subtract 9 from both sides: x = 682 - 9 = 673. Answer: 673
+
+User: Solve for x: x + 6 = 763.
+Assistant: Subtract 6 from both sides: x = 763 - 6 = 757. Answer: 757
+
+User: Solve for x: x + 5 = 683.
+Assistant: Subtract 5 from both sides: x = 683 - 5 = 678. Answer: 678
+
+User: Solve for x: x + 5 = 511.
+Assistant: Subtract 5 from both sides: x = 511 - 5 = 506. Answer: 506
+
+User: Solve for x: x + 6 = 368.
+Assistant: Subtract 6 from both sides: x = 368 - 6 = 362. Answer: 362
+
+User: Solve for x: x + 5 = 32.
+Assistant: Subtract 5 from both sides: x = 32 - 5 = 27. Answer: 27
+
+User: Solve for x: x + 5 = 993.
+Assistant: Subtract 5 from both sides: x = 993 - 5 = 988. Answer: 988
+
+User: Solve for x: x + 6 = 524.
+Assistant: Subtract 6 from both sides: x = 524 - 6 = 518. Answer: 518
+
+User: Solve for x: x + 5 = 860.
+Assistant: Subtract 5 from both sides: x = 860 - 5 = 855. Answer: 855
+
+User: Solve for x: x + 8 = 645.
+Assistant: Subtract 8 from both sides: x = 645 - 8 = 637. Answer: 637
+
+User: Solve for x: x + 3 = 629.
+Assistant: Subtract 3 from both sides: x = 629 - 3 = 626. Answer: 626
+
+User: Solve for x: x + 4 = 402.
+Assistant: Subtract 4 from both sides: x = 402 - 4 = 398. Answer: 398
+
+User: Solve for x: x + 3 = 146.
+Assistant: Subtract 3 from both sides: x = 146 - 3 = 143. Answer: 143
+
+User: Solve for x: x + 9 = 79.
+Assistant: Subtract 9 from both sides: x = 79 - 9 = 70. Answer: 70
+
+User: Solve for x: x + 4 = 114.
+Assistant: Subtract 4 from both sides: x = 114 - 4 = 110. Answer: 110
+
+User: Solve for x: x + 4 = 325.
+Assistant: Subtract 4 from both sides: x = 325 - 4 = 321. Answer: 321
+
+User: Solve for x: x + 6 = 439.
+Assistant: Subtract 6 from both sides: x = 439 - 6 = 433. Answer: 433
+
+User: Solve for x: x + 6 = 182.
+Assistant: Subtract 6 from both sides: x = 182 - 6 = 176. Answer: 176
+
+User: Solve for x: x + 4 = 927.
+Assistant: Subtract 4 from both sides: x = 927 - 4 = 923. Answer: 923
+
+User: Solve for x: x + 5 = 21.
+Assistant: Subtract 5 from both sides: x = 21 - 5 = 16. Answer: 16
+
+User: Solve for x: x + 5 = 727.
+Assistant: Subtract 5 from both sides: x = 727 - 5 = 722. Answer: 722
+
+User: Solve for x: x + 6 = 277.
+Assistant: Subtract 6 from both sides: x = 277 - 6 = 271. Answer: 271
+
+User: Solve for x: x + 8 = 47.
+Assistant: Subtract 8 from both sides: x = 47 - 8 = 39. Answer: 39
+
+User: Solve for x: x + 6 = 987.
+Assistant: Subtract 6 from both sides: x = 987 - 6 = 981. Answer: 981
+
+User: Solve for x: x + 4 = 73.
+Assistant: Subtract 4 from both sides: x = 73 - 4 = 69. Answer: 69
+
+User: Solve for x: x + 5 = 299.
+Assistant: Subtract 5 from both sides: x = 299 - 5 = 294. Answer: 294
+
+User: Solve for x: x + 3 = 250.
+Assistant: Subtract 3 from both sides: x = 250 - 3 = 247. Answer: 247
+
+User: Solve for x: x + 5 = 305.
+Assistant: Subtract 5 from both sides: x = 305 - 5 = 300. Answer: 300
+
+User: Solve for x: x + 4 = 653.
+Assistant: Subtract 4 from both sides: x = 653 - 4 = 649. Answer: 649
+
+User: Solve for x: x + 2 = 610.
+Assistant: Subtract 2 from both sides: x = 610 - 2 = 608. Answer: 608
+
+User: Solve for x: x + 9 = 90.
+Assistant: Subtract 9 from both sides: x = 90 - 9 = 81. Answer: 81
+
+User: Solve for x: x + 5 = 58.
+Assistant: Subtract 5 from both sides: x = 58 - 5 = 53. Answer: 53
+
+User: Solve for x: x + 4 = 716.
+Assistant: Subtract 4 from both sides: x = 716 - 4 = 712. Answer: 712
+
+User: Solve for x: x + 7 = 973.
+Assistant: Subtract 7 from both sides: x = 973 - 7 = 966. Answer: 966
+
+User: Solve for x: x + 2 = 765.
+Assistant: Subtract 2 from both sides: x = 765 - 2 = 763. Answer: 763
+
+User: Solve for x: x + 7 = 50.
+Assistant: Subtract 7 from both sides: x = 50 - 7 = 43. Answer: 43
+
+User: Solve for x: x + 9 = 703.
+Assistant: Subtract 9 from both sides: x = 703 - 9 = 694. Answer: 694
+
+User: Solve for x: x + 7 = 864.
+Assistant: Subtract 7 from both sides: x = 864 - 7 = 857. Answer: 857
+
+User: Solve for x: x + 3 = 470.
+Assistant: Subtract 3 from both sides: x = 470 - 3 = 467. Answer: 467
+
+User: Solve for x: x + 1 = 906.
+Assistant: Subtract 1 from both sides: x = 906 - 1 = 905. Answer: 905
+
+User: Solve for x: x + 3 = 700.
+Assistant: Subtract 3 from both sides: x = 700 - 3 = 697. Answer: 697
+
+User: Solve for x: x + 1 = 244.
+Assistant: Subtract 1 from both sides: x = 244 - 1 = 243. Answer: 243
+
+User: Solve for x: x + 6 = 170.
+Assistant: Subtract 6 from both sides: x = 170 - 6 = 164. Answer: 164
+
+User: Solve for x: x + 4 = 33.
+Assistant: Subtract 4 from both sides: x = 33 - 4 = 29. Answer: 29
+
+User: Solve for x: x + 8 = 307.
+Assistant: Subtract 8 from both sides: x = 307 - 8 = 299. Answer: 299
+
+User: Solve for x: x + 3 = 562.
+Assistant: Subtract 3 from both sides: x = 562 - 3 = 559. Answer: 559
+
+User: Solve for x: x + 9 = 886.
+Assistant: Subtract 9 from both sides: x = 886 - 9 = 877. Answer: 877
+
+User: Solve for x: x + 9 = 690.
+Assistant: Subtract 9 from both sides: x = 690 - 9 = 681. Answer: 681
