@@ -148,7 +148,11 @@ and is diagnostic only, not a valid format comparison.
 The full loss curves have points at 0, 100, 200, and 300 in the JSON report.
 An initial ad-hoc overfit digit-accuracy calculation had an indexing error
 and is discarded; the corrected, tested metric above includes all answer
-digits.
+digits. Corrected ID answer-digit accuracy ranges 7.42–10.00% for plain,
+2.79–3.45% for reversed, and 7.26–11.17% for scratchpad. Digit frequencies
+are not uniform, so these are descriptive teacher-forced token accuracies,
+not a formal chance-level test; they show weak digit prediction even before
+free-running output formatting.
 
 | Format | ID exact match (mean ± seed SD) | ID well-formed (mean ± seed SD) | OOD exact match (mean ± seed SD) | OOD well-formed (mean ± seed SD) | Train-probe exact match | Memorisation gap (mean ± seed SD, pp) |
 |---|---:|---:|---:|---:|---:|---:|
@@ -202,6 +206,11 @@ padding token: batches right-pad with token ID 0, and the target loss mask is
 false for every padding position. In the example below, next-token targets
 are shifted by one character, so the first `U` is context only; prompt and
 assistant-prefix targets are excluded, and the response is included.
+
+The canonical-form leakage check passed against both `eval_id.jsonl` and
+`eval_ood.jsonl`. Each split contains 2,000 records (500 per operation), with
+no canonical duplicates within a split and no canonical question shared with
+the 10,000 training records.
 
 `<EOS>` in the examples is a readable label for the end-of-sequence character
 (`\x04`).
