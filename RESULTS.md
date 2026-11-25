@@ -161,23 +161,37 @@ accuracy remains near zero, no format met the registered success criterion,
 and no format ordering or generalisation claim is made. The pre-registered
 thresholds and protocol were not changed.
 
+| Format | Seed | ID exact match (95% Wilson CI) | ID well-formed (95% Wilson CI) | OOD exact match (95% Wilson CI) | OOD well-formed (95% Wilson CI) | Train probe exact |
+|---|---:|---|---|---|---|---:|
+| Plain | 11 | 7/2000 (0.35%; 0.17–0.72) | 1954/2000 (97.70%; 96.95–98.27) | 0/2000 (0%; 0–0.19) | 1502/2000 (75.10%; 73.16–76.95) | 0/400 |
+| Plain | 23 | 7/2000 (0.35%; 0.17–0.72) | 1864/2000 (93.20%; 92.01–94.22) | 0/2000 (0%; 0–0.19) | 2000/2000 (100%; 99.81–100) | 2/400 |
+| Plain | 37 | 11/2000 (0.55%; 0.31–0.98) | 1573/2000 (78.65%; 76.80–80.39) | 0/2000 (0%; 0–0.19) | 1549/2000 (77.45%; 75.57–79.23) | 0/400 |
+| Reversed | 11 | 4/2000 (0.20%; 0.08–0.51) | 748/2000 (37.40%; 35.31–39.54) | 0/2000 (0%; 0–0.19) | 500/2000 (25.00%; 23.15–26.94) | 0/400 |
+| Reversed | 23 | 3/2000 (0.15%; 0.05–0.44) | 434/2000 (21.70%; 19.95–23.56) | 0/2000 (0%; 0–0.19) | 522/2000 (26.10%; 24.22–28.07) | 0/400 |
+| Reversed | 37 | 0/2000 (0%; 0–0.19) | 0/2000 (0%; 0–0.19) | 0/2000 (0%; 0–0.19) | 11/2000 (0.55%; 0.31–0.98) | 0/400 |
+| Scratchpad | 11 | 0/2000 (0%; 0–0.19) | 2/2000 (0.10%; 0.03–0.36) | 0/2000 (0%; 0–0.19) | 45/2000 (2.25%; 1.69–3.00) | 0/400 |
+| Scratchpad | 23 | 1/2000 (0.05%; 0.01–0.28) | 1873/2000 (93.65%; 92.50–94.64) | 1/2000 (0.05%; 0.01–0.28) | 1951/2000 (97.55%; 96.78–98.14) | 0/400 |
+| Scratchpad | 37 | 0/2000 (0%; 0–0.19) | 684/2000 (34.20%; 32.15–36.31) | 0/2000 (0%; 0–0.19) | 1456/2000 (72.80%; 70.81–74.71) | 0/400 |
+
 The lookup baseline scored 0/2,000 on ID and OOD for every seed and run. The
 character 5-gram scored 0/2,000 on both sets for plain and scratchpad; for
 reversed it scored 54/2,000 ID (2.70%, 95% Wilson CI 2.08–3.51%) and 48/2,000
-OOD (2.40%, CI 1.81–3.17%). The table below records each run's memorisation
-gap; baseline and probe counts for each are in their linked JSON reports.
+OOD (2.40%, CI 1.81–3.17%). The reversed 5-gram outputs were well-formed on
+all 2,000 examples in each split; lookup and other-format 5-gram outputs had
+zero well-formed answers. The table below records each run's memorisation gap;
+baseline and probe counts for each are in their linked JSON reports.
 
-| Format | Seed | Original gap (pp) | Pre-fix diagnostic gap (pp) | Corrected re-run gap (pp) | 5-gram ID / OOD |
+| Format | Seed | Original gap (pp) | Pre-fix diagnostic gap (pp) | Corrected gap (pp, 95% CI) | 5-gram ID / OOD |
 |---|---:|---:|---:|---:|---|
-| Plain | 11 | 0.00 | 0.10 | −0.35 | 0 / 0 |
-| Plain | 23 | −0.30 | −0.20 | 0.15 | 0 / 0 |
-| Plain | 37 | −0.20 | 0.00 | −0.55 | 0 / 0 |
-| Reversed | 11 | 0.00 | 0.00 | −0.20 | 54 / 48 |
-| Reversed | 23 | 0.00 | 0.00 | −0.15 | 54 / 48 |
-| Reversed | 37 | 0.00 | 0.00 | 0.00 | 54 / 48 |
-| Scratchpad | 11 | 0.00 | 0.00 | 0.00 | 0 / 0 |
-| Scratchpad | 23 | 0.00 | 0.00 | −0.05 | 0 / 0 |
-| Scratchpad | 37 | 0.00 | 0.00 | 0.00 | 0 / 0 |
+| Plain | 11 | 0.00 | 0.10 | −0.35 (−0.72–0.62) | 0 / 0 |
+| Plain | 23 | −0.30 | −0.20 | 0.15 (−0.37–1.47) | 0 / 0 |
+| Plain | 37 | −0.20 | 0.00 | −0.55 (−0.98–0.43) | 0 / 0 |
+| Reversed | 11 | 0.00 | 0.00 | −0.20 (−0.51–0.76) | 54 / 48 |
+| Reversed | 23 | 0.00 | 0.00 | −0.15 (−0.44–0.81) | 54 / 48 |
+| Reversed | 37 | 0.00 | 0.00 | 0.00 (−0.19–0.95) | 54 / 48 |
+| Scratchpad | 11 | 0.00 | 0.00 | 0.00 (−0.19–0.95) | 0 / 0 |
+| Scratchpad | 23 | 0.00 | 0.00 | −0.05 (−0.28–0.90) | 0 / 0 |
+| Scratchpad | 37 | 0.00 | 0.00 | 0.00 (−0.19–0.95) | 0 / 0 |
 
 ### Input, mask, parse, and output checks
 
@@ -231,12 +245,11 @@ on MPS; evaluation uses CPU. Its reports will be added when complete.
 ## Dataset and implementation notes
 
 - `SECURITY.md` was not present locally at the time of this work.
-- The repository branch and its configured origin were identical before work
-  began (`0` commits ahead and `0` behind).
+- Before this follow-up, the repository branch matched its configured origin
+  (`0` commits ahead and `0` behind); no upstream divergence required a rebase
+  or merge. Follow-up commits remain local and unpushed.
 - The diagnosis and corrected-run report were committed as
-  `ae33c55d1feadf5e78973657a8cf0f15b05d94b3`. The current branch is ahead of
-  origin by nine commits and behind by zero; there was no upstream divergence
-  to reconcile, and these local commits have not been pushed.
+  `ae33c55d1feadf5e78973657a8cf0f15b05d94b3`.
 - The implementation and runner/reporting changes are recorded in commits
   `6e57c2da960fd83d21de66eba25da2df7ced5909` and
   `5647fc52d02c717e63a58d12b572b7fcd0c2d037`, respectively. The final report
