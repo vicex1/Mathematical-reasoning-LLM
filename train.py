@@ -1,6 +1,6 @@
 import argparse
+import hashlib
 import json
-import math
 import random
 import re
 import time
@@ -8,7 +8,7 @@ from pathlib import Path
 
 import torch
 
-from data_format import render
+from data_format import canonical_question, render
 from model import CharTokenizer, MathTransformer, default_device
 
 
@@ -40,7 +40,13 @@ def _read_jsonl_records(path, required_fields):
     return records
 
 
-def load_training_sources(data_dir, train_jsonl_dir, include_toy=False):
+def load_training_sources(
+    data_dir,
+    train_jsonl_dir,
+    include_toy=False,
+    include_txt=False,
+    data_format="plain",
+):
     data_dir = Path(data_dir)
     train_jsonl_dir = Path(train_jsonl_dir)
     txt_paths = sorted(data_dir.glob("*.txt"))
@@ -51,7 +57,8 @@ def load_training_sources(data_dir, train_jsonl_dir, include_toy=False):
             raise SystemExit(f"Refusing evaluation file as training data: {path}")
 
     sources = []
-    for path in txt_paths:
+    seen_questions = set()
+    for path in txt_paths if include_txt else []:
         if path.name == "toy_math.txt" and not include_toy:
             continue
         text = path.read_text(encoding="utf-8").strip()
@@ -64,14 +71,24 @@ def load_training_sources(data_dir, train_jsonl_dir, include_toy=False):
         records = []
         for example in examples:
             match = QUESTION_PATTERN.search(example)
-            records.append((example, match.group(1) if match else None))
-        sources.append((path, records))
+            question = match.group(1) if match else None
+            key = canonical_question(question)
+            if key is not None and key in seen_questions:
+                continue
+            if key is not None:
+                seen_questions.add(key)
+            records.append((example, question))
+        if records:
+            sources.append((path, records))
 
     for path in jsonl_paths:
-        records = [
-            (render(record), record["question"])
-            for record in _read_jsonl_records(path, REQUIRED_FIELDS)
-        ]
+        records = []
+        for record in _read_jsonl_records(path, REQUIRED_FIELDS):
+            key = canonical_question(record["question"])
+            if key in seen_questions:
+                continue
+            seen_questions.add(key)
+            records.append((render(record, data_format), record["question"]))
         if records:
             sources.append((path, records))
 
@@ -85,7 +102,7 @@ def load_training_sources(data_dir, train_jsonl_dir, include_toy=False):
 
 def check_eval_leaks(sources, eval_dir):
     training_questions = {
-        question
+        canonical_question(question)
         for _, records in sources
         for _, question in records
         if question is not None
@@ -95,7 +112,7 @@ def check_eval_leaks(sources, eval_dir):
         for line_number, record in enumerate(
             _read_jsonl_records(path, {"question"}), start=1
         ):
-            if record["question"] in training_questions:
+            if canonical_question(record["question"]) in training_questions:
                 raise SystemExit(
                     f"Training question from {path}:{line_number} also appears "
                     "in evaluation data"
@@ -166,13 +183,56 @@ def encode_masked_records(records, tokenizer):
     )
 
 
+def encode_examples(records, tokenizer):
+    examples = []
+    for text, _ in records:
+        ids = torch.tensor(tokenizer.encode(text), dtype=torch.long)
+        assistant_marker = "\nAssistant:"
+        marker_index = text.find(assistant_marker)
+        mask = torch.zeros(len(text), dtype=torch.bool)
+        if marker_index >= 0:
+            first_response_char = marker_index + len(assistant_marker)
+            mask[first_response_char:] = True
+        examples.append((ids, mask))
+    return examples
+
+
+def sample_aligned_batch(examples, block_size, batch_size, device="cpu", generator=None):
+    if batch_size < 1:
+        raise ValueError("batch_size must be positive")
+    for ids, mask in examples:
+        if len(ids) > block_size:
+            raise ValueError(
+                f"Example length {len(ids)} exceeds block_size {block_size}; "
+                "increase block_size"
+            )
+    indices = torch.randint(
+        len(examples), (batch_size,), generator=generator
+    )
+    xs, ys, masks = [], [], []
+    for index in indices:
+        ids, mask = examples[index.item()]
+        padding = block_size - len(ids)
+        x = torch.cat((ids, torch.zeros(padding, dtype=torch.long)))
+        y = torch.cat((ids[1:], torch.zeros(padding + 1, dtype=torch.long)))
+        target_mask = torch.cat((
+            mask[1:],
+            torch.zeros(padding + 1, dtype=torch.bool),
+        ))
+        xs.append(x)
+        ys.append(y)
+        masks.append(target_mask)
+    return (
+        torch.stack(xs).to(device),
+        torch.stack(ys).to(device),
+        torch.stack(masks).to(device),
+    )
+
+
 def scheduled_learning_rate(step, total_steps, base_lr, warmup_steps):
-    warmup_steps = min(warmup_steps, max(1, total_steps // 10))
     if step < warmup_steps:
         return base_lr * (step + 1) / warmup_steps
-    decay_steps = max(1, total_steps - warmup_steps)
-    progress = min(1.0, (step - warmup_steps + 1) / decay_steps)
-    return base_lr * 0.5 * (1 + math.cos(math.pi * progress))
+    return base_lr
 
 
 def sample_batch(
@@ -231,7 +291,13 @@ def main():
     parser.add_argument("--dropout", type=float, default=0.1)
     parser.add_argument("--data-dir", type=Path, default=Path("data"))
     parser.add_argument("--train-jsonl-dir", type=Path, default=Path("data/train_json"))
+    parser.add_argument("--eval-dir", type=Path, default=Path("eval"))
     parser.add_argument("--include-toy", action="store_true")
+    parser.add_argument("--include-txt", action="store_true")
+    parser.add_argument("--resume", action="store_true")
+    parser.add_argument(
+        "--data-format", choices=("plain", "reversed", "scratchpad"), default="plain"
+    )
     parser.add_argument(
         "--checkpoint", type=Path, default=Path("checkpoints/math_transformer.pt")
     )
@@ -263,29 +329,45 @@ def main():
     torch.manual_seed(args.seed)
 
     sources = load_training_sources(
-        args.data_dir, args.train_jsonl_dir, include_toy=args.include_toy
+        args.data_dir,
+        args.train_jsonl_dir,
+        include_toy=args.include_toy,
+        include_txt=args.include_txt,
+        data_format=args.data_format,
     )
-    check_eval_leaks(sources, Path("eval"))
+    check_eval_leaks(sources, args.eval_dir)
     train_records, val_records = split_records(sources, seed=args.seed)
     train_text = "\n\n".join(text for text, _ in train_records)
     val_text = "\n\n".join(text for text, _ in val_records)
     if not train_text or not val_text:
         raise SystemExit("Training and validation splits must both contain records.")
+    data_fingerprint = hashlib.sha256(
+        (train_text + "\n--VALIDATION--\n" + val_text).encode("utf-8")
+    ).hexdigest()
 
-    tokenizer = CharTokenizer(text=train_text + "\n\n" + val_text)
-    train_data, train_loss_mask = encode_masked_records(train_records, tokenizer)
-    val_data, val_loss_mask = encode_masked_records(val_records, tokenizer)
-    if len(train_data) < args.block_size + 1 or len(val_data) < args.block_size + 1:
-        raise SystemExit("Training corpus is too small for this block size.")
-
-    if len(train_data) <= args.block_size or len(val_data) <= args.block_size:
-        raise SystemExit("Both training and validation splits must exceed block_size.")
+    shared_format_vocabulary = (
+        "Column work: ones tens hundreds thousands ten-thousands "
+        "write carry borrow final Answer (reversed):"
+    )
+    tokenizer = CharTokenizer(
+        text=train_text + "\n\n" + val_text + shared_format_vocabulary
+    )
+    train_examples = encode_examples(train_records, tokenizer)
+    val_examples = encode_examples(val_records, tokenizer)
+    longest_example = max(
+        len(ids) for ids, _ in train_examples + val_examples
+    )
+    if longest_example > args.block_size:
+        raise SystemExit(
+            f"Longest example is {longest_example} characters, "
+            f"but block_size is {args.block_size}"
+        )
 
     device = args.device
     if device == "auto":
         device = default_device()
     print(
-        f"Device: {device} | characters: {len(train_data) + len(val_data)} "
+        f"Device: {device} | examples: {len(train_examples) + len(val_examples)} "
         f"| vocab: {tokenizer.vocab_size}"
     )
 
@@ -298,14 +380,62 @@ def main():
     }
     model = MathTransformer(vocab_size=tokenizer.vocab_size, **config).to(device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr)
+    start_step = 0
+    best_val_loss = float("inf")
+    best_step = None
+    checkpoint_payload = None
+    if args.resume:
+        if not args.checkpoint.exists():
+            raise SystemExit(f"Resume checkpoint not found: {args.checkpoint}")
+        saved = torch.load(
+            args.checkpoint, map_location="cpu", weights_only=False
+        )
+        state = saved.get("training_state")
+        if state is None:
+            raise SystemExit("Checkpoint has no resumable training state")
+        expected = {
+            "model_config": config,
+            "data_fingerprint": data_fingerprint,
+            "seed": args.seed,
+            "learning_rate": args.lr,
+            "batch_size": args.batch_size,
+            "warmup_steps": args.warmup_steps,
+            "eval_interval": args.eval_interval,
+            "eval_iters": args.eval_iters,
+            "data_format": args.data_format,
+            "device": device,
+        }
+        if state["identity"] != expected:
+            raise SystemExit("Resume configuration or training data does not match")
+        model.load_state_dict(state["model"])
+        optimizer.load_state_dict(state["optimizer"])
+        start_step = state["next_step"]
+        best_val_loss = saved["best_validation_loss"]
+        best_step = saved["best_step"]
+        torch.set_rng_state(state["rng_state"])
+        if torch.cuda.is_available() and state["cuda_rng_state"] is not None:
+            torch.cuda.set_rng_state_all(state["cuda_rng_state"])
+        random.setstate(state["python_rng_state"])
+        checkpoint_payload = saved
+    identity = {
+        "model_config": config,
+        "data_fingerprint": data_fingerprint,
+        "seed": args.seed,
+        "learning_rate": args.lr,
+        "batch_size": args.batch_size,
+        "warmup_steps": args.warmup_steps,
+        "eval_interval": args.eval_interval,
+        "eval_iters": args.eval_iters,
+        "data_format": args.data_format,
+        "device": device,
+    }
 
     def batch(source, loss_mask):
-        return sample_batch(
+        return sample_aligned_batch(
             source,
             args.block_size,
             args.batch_size,
             device=device,
-            loss_mask=loss_mask,
         )
 
     @torch.no_grad()
@@ -313,8 +443,8 @@ def main():
         model.eval()
         result = {}
         for name, source, loss_mask in [
-            ("train", train_data, train_loss_mask),
-            ("val", val_data, val_loss_mask),
+            ("train", train_examples, None),
+            ("val", val_examples, None),
         ]:
             losses = []
             for _ in range(args.eval_iters):
@@ -326,17 +456,15 @@ def main():
         return result
 
     args.checkpoint.parent.mkdir(parents=True, exist_ok=True)
-    best_val_loss = float("inf")
-    best_step = None
     training_started = time.monotonic()
     model.train()
-    for step in range(args.steps):
+    for step in range(start_step, args.steps):
         learning_rate = scheduled_learning_rate(
             step, args.steps, args.lr, args.warmup_steps
         )
         for param_group in optimizer.param_groups:
             param_group["lr"] = learning_rate
-        if step % args.eval_interval == 0 or step == args.steps - 1:
+        if step % args.eval_interval == 0:
             print(f"Evaluating at step {step}/{args.steps}", flush=True)
             metrics = estimate()
             print(
@@ -346,19 +474,37 @@ def main():
             if metrics["val"] < best_val_loss:
                 best_val_loss = metrics["val"]
                 best_step = step
-                torch.save({
-                    "model": model.state_dict(),
+                checkpoint_payload = {
+                    "model": {
+                        key: value.detach().clone()
+                        for key, value in model.state_dict().items()
+                    },
                     "vocab": tokenizer.vocab(),
                     "config": config,
                     "best_validation_loss": best_val_loss,
                     "best_step": best_step,
-                }, args.checkpoint)
-        x, y, mask = batch(train_data, train_loss_mask)
+                }
+        x, y, mask = batch(train_examples, None)
         _, loss = model(x, y, loss_mask=mask)
         optimizer.zero_grad(set_to_none=True)
         loss.backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
         optimizer.step()
+        checkpoint_payload["training_state"] = {
+            "identity": identity,
+            "model": model.state_dict(),
+            "optimizer": optimizer.state_dict(),
+            "next_step": step + 1,
+            "rng_state": torch.get_rng_state(),
+            "cuda_rng_state": (
+                torch.cuda.get_rng_state_all()
+                if torch.cuda.is_available()
+                else None
+            ),
+            "python_rng_state": random.getstate(),
+            "last_loss": loss.detach().cpu(),
+        }
+        torch.save(checkpoint_payload, args.checkpoint)
         if (step + 1) % args.log_interval == 0 or step == args.steps - 1:
             elapsed = time.monotonic() - training_started
             print(

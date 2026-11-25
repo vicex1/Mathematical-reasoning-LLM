@@ -3,7 +3,7 @@ import json
 import random
 from pathlib import Path
 
-from data_format import render
+from data_format import canonical_question, render
 
 OPS = ("add", "sub", "mul_digit", "equation")
 
@@ -15,21 +15,18 @@ def make_problem(op, rng=None, ood=False):
     if op == "add":
         a, b = rng.randint(low, high), rng.randint(low, high)
         answer = a + b
-        assert answer == a + b
         question = f"What is {a} + {b}?"
         solution = f"Add the two numbers: {a} + {b} = {answer}."
     elif op == "sub":
         a = rng.randint(max(low, 1), high)
         b = rng.randint(low, a)
         answer = a - b
-        assert answer == a - b
         question = f"What is {a} - {b}?"
         solution = f"Subtract the second number: {a} - {b} = {answer}."
     elif op == "mul_digit":
         a = rng.randint(max(low, 1), high)
         b = rng.randint(0, 9)
         answer = a * b
-        assert answer == a * b
         question = f"What is {a} * {b}?"
         solution = f"Multiply: {a} * {b} = {answer}."
     elif op == "equation":
@@ -37,7 +34,6 @@ def make_problem(op, rng=None, ood=False):
         x = rng.randint(max(low, 1), high)
         right_side = x + offset
         answer = x
-        assert answer + offset == right_side
         question = f"Solve for x: x + {offset} = {right_side}."
         solution = (
             f"Subtract {offset} from both sides: "
@@ -56,33 +52,40 @@ def make_problem(op, rng=None, ood=False):
 
 def generate_dataset(
     output_dir,
-    train_per_op=200,
-    eval_per_op=50,
+    train_per_op=2500,
+    eval_per_op=500,
     seed=1337,
-    output_format="both",
+    output_format="jsonl",
     eval_dir=Path("eval"),
+    eval_seed=None,
+    ood_seed=None,
 ):
     if train_per_op < 1 or eval_per_op < 1:
         raise ValueError("train_per_op and eval_per_op must be positive")
     if output_format not in {"txt", "jsonl", "both"}:
         raise ValueError("output_format must be txt, jsonl, or both")
 
-    rng = random.Random(seed)
+    train_rng = random.Random(seed)
+    eval_rng = random.Random(seed + 1 if eval_seed is None else eval_seed)
+    ood_rng = random.Random(seed + 2 if ood_seed is None else ood_seed)
     used_questions = set()
 
-    def collect(op, count, ood=False):
+    def collect(op, count, rng, ood=False):
         problems = []
         while len(problems) < count:
             problem = make_problem(op, rng, ood=ood)
-            if problem["question"] in used_questions:
+            key = canonical_question(problem["question"])
+            if key in used_questions:
                 continue
-            used_questions.add(problem["question"])
+            used_questions.add(key)
             problems.append(problem)
         return problems
 
-    train = [p for op in OPS for p in collect(op, train_per_op)]
-    eval_id = [p for op in OPS for p in collect(op, eval_per_op)]
-    eval_ood = [p for op in OPS for p in collect(op, eval_per_op, ood=True)]
+    train = [p for op in OPS for p in collect(op, train_per_op, train_rng)]
+    eval_id = [p for op in OPS for p in collect(op, eval_per_op, eval_rng)]
+    eval_ood = [
+        p for op in OPS for p in collect(op, eval_per_op, ood_rng, ood=True)
+    ]
 
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -122,10 +125,12 @@ def generate_dataset(
 def main():
     parser = argparse.ArgumentParser(description="Generate verified synthetic math data.")
     parser.add_argument("--output-dir", type=Path, default=Path("data"))
-    parser.add_argument("--train-per-op", type=int, default=200)
-    parser.add_argument("--eval-per-op", type=int, default=50)
+    parser.add_argument("--train-per-op", type=int, default=2500)
+    parser.add_argument("--eval-per-op", type=int, default=500)
     parser.add_argument("--seed", type=int, default=1337)
-    parser.add_argument("--format", choices=("txt", "jsonl", "both"), default="both")
+    parser.add_argument("--eval-seed", type=int)
+    parser.add_argument("--ood-seed", type=int)
+    parser.add_argument("--format", choices=("txt", "jsonl", "both"), default="jsonl")
     parser.add_argument("--eval-dir", type=Path, default=Path("eval"))
     args = parser.parse_args()
     paths = generate_dataset(
@@ -135,6 +140,8 @@ def main():
         args.seed,
         args.format,
         args.eval_dir,
+        args.eval_seed,
+        args.ood_seed,
     )
     for path in paths:
         print(f"Wrote {path}")

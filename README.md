@@ -54,11 +54,14 @@ To create a reproducible synthetic corpus and held-out evaluation sets:
 python generate_data.py --seed 1337
 ```
 
-By default this writes training examples to `data/synthetic_train.txt` and
+By default this writes JSONL training examples to
 `data/train_json/synthetic_train.jsonl`, and held-out sets to
 `eval/eval_id.jsonl` and `eval/eval_ood.jsonl`. Use `--format txt` or
-`--format jsonl` to choose one training format. Evaluation files are kept in
-`eval/` and are never training input.
+`--format both` for opt-in text output. The trainer loads JSONL by default and
+canonical-deduplicates commutative questions. Evaluation files are kept in
+`eval/` and are never training input. Defaults generate 2,500 training
+examples per operation and 500 per operation in each evaluation split; training,
+ID evaluation and OOD evaluation use distinct seeds.
 
 ## Train and chat
 
@@ -69,8 +72,26 @@ python chat.py
 
 Training starts from random initialization and saves the model and character
 vocabulary in `checkpoints/`. Each run also saves its full configuration as a
-JSON file beside the checkpoint. The training script does not resume from an
-existing checkpoint.
+JSON file beside the checkpoint. Use `--resume` to continue a matching saved
+checkpoint, including optimizer and RNG state.
+Training batches contain complete padded examples and mask padding targets.
+The resume-compatible schedule warms up and then holds the configured learning
+rate constant.
+
+The training target format can be selected with `--data-format plain`,
+`--data-format reversed`, or `--data-format scratchpad`. The latter two formats
+are experimental encodings, not established improvements.
+
+To run the pre-registered three-format, three-seed comparison:
+
+```bash
+python run_experiments.py
+```
+
+This trains each configuration, reports ID/OOD metrics with Wilson intervals,
+compares lookup-table and character 5-gram baselines, and records a training
+memorisation probe in `runs/ablation/experiment_results.json`. This experiment
+is evidence about this fixed setup only; consult `RESULTS.md`.
 
 ## Tests
 
@@ -79,6 +100,8 @@ Install pytest in the project environment and run:
 ```bash
 python -m pip install pytest
 python -m pytest
+python -m pip install ruff
+python -m ruff check .
 ```
 
 The CPU smoke test runs 50 training steps on a small generated corpus. The same
@@ -120,10 +143,9 @@ every message, scrape history, or retain conversations.
 
 ## Limitations and roadmap
 
-The initial model is intentionally small and is not expected to demonstrate
-meaningful mathematical reasoning. A model does not automatically gain
-reliable reasoning just by predicting the next character; evaluation and
-verification are essential.
+The initial model is intentionally small. No mathematical generalisation
+capability is implied by next-character training; evaluation and independent
+answer checking are essential.
 
 Possible next steps:
 
@@ -131,5 +153,5 @@ Possible next steps:
 2. Expand the corpus with legally sourced mathematical material.
 3. Add mathematical evaluation benchmarks and a held-out evaluation set.
 4. Add a symbolic verifier (for example, SymPy) for algebra checks.
-5. Add checkpoint resumption and study continual-learning methods.
+5. Study continual-learning methods after baseline measurements.
 6. Only use Discord-derived training data if Discord expressly authorizes it.

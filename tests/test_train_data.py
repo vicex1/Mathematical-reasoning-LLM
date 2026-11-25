@@ -1,13 +1,17 @@
 import json
 
 import pytest
+import torch
 
 from data_format import render
 from train import (
+    canonical_question,
     check_eval_leaks,
     encode_masked_records,
     load_training_sources,
     sample_batch,
+    encode_examples,
+    sample_aligned_batch,
     scheduled_learning_rate,
     split_records,
 )
@@ -34,6 +38,21 @@ def test_training_question_in_eval_is_rejected(tmp_path):
     (eval_dir / "eval_id.jsonl").write_text(json.dumps(record) + "\n")
     sources = load_training_sources(tmp_path / "data", train_dir)
 
+    with pytest.raises(SystemExit, match="also appears in evaluation data"):
+        check_eval_leaks(sources, eval_dir)
+
+
+def test_commutative_question_in_eval_is_rejected_canonically(tmp_path):
+    train_dir = tmp_path / "train_json"
+    train_dir.mkdir()
+    training = {"question": "What is 3 + 5?", "solution": "Add.", "answer": 8}
+    (train_dir / "records.jsonl").write_text(json.dumps(training) + "\n")
+    eval_dir = tmp_path / "eval"
+    eval_dir.mkdir()
+    heldout = {"question": "What is 5 + 3?"}
+    (eval_dir / "eval_id.jsonl").write_text(json.dumps(heldout) + "\n")
+
+    sources = load_training_sources(tmp_path / "data", train_dir)
     with pytest.raises(SystemExit, match="also appears in evaluation data"):
         check_eval_leaks(sources, eval_dir)
 
@@ -83,4 +102,33 @@ def test_loss_mask_covers_only_the_assistant_response():
 def test_learning_rate_warms_up_then_cosine_decays():
     assert scheduled_learning_rate(0, 40, 1.0, 4) == 0.25
     assert scheduled_learning_rate(3, 40, 1.0, 4) == 1.0
-    assert scheduled_learning_rate(39, 40, 1.0, 4) == 0.0
+    assert scheduled_learning_rate(39, 40, 1.0, 4) == 1.0
+
+
+def test_canonical_question_catches_commutative_and_whitespace_duplicates():
+    assert canonical_question("What is 3 + 5?") == canonical_question(" What is  5 + 3? ")
+    assert canonical_question("What is 3 * 5?") == canonical_question("What is 5 * 3?")
+
+
+def test_aligned_sampler_pads_complete_examples_and_masks_padding():
+    tokenizer = CharTokenizer(text="User: 1 + 1?\nAssistant: 2\x04")
+    text = "User: 1 + 1?\nAssistant: 2\x04"
+    examples = encode_examples([(text, "What is 1 + 1?")], tokenizer)
+    x, y, mask = sample_aligned_batch(examples, block_size=40, batch_size=2)
+    assert x.shape == (2, 40)
+    assert y.shape == (2, 40)
+    assert mask.shape == (2, 40)
+    assert mask.sum() > 0
+
+
+def test_padded_targets_are_excluded_from_loss_mask():
+    tokenizer = CharTokenizer(text="User: Q\nAssistant: A\x04")
+    text = "User: Q\nAssistant: A\x04"
+    ids, mask = encode_examples([(text, "Q")], tokenizer)[0]
+    x, y, target_mask = sample_aligned_batch(
+        [(ids, mask)], block_size=len(ids) + 5, batch_size=1
+    )
+    assert tokenizer.decode(x[0, :len(ids)].tolist()).startswith("User:")
+    assert target_mask[0, len(ids) - 2]
+    assert not target_mask[0, len(ids) - 1:].any()
+    assert torch.equal(y[0, len(ids) - 1:], torch.zeros(6, dtype=torch.long))

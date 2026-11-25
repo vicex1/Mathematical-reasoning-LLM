@@ -1,10 +1,11 @@
 import argparse
 import json
+import math
 from pathlib import Path
 
 from data_format import parse_answer
 from generate_data import OPS
-from model import complete, format_prompt, load_checkpoint
+from model import complete_batch, format_prompt, load_checkpoint
 from train import _read_jsonl_records
 
 
@@ -12,17 +13,55 @@ def _rate(numerator, denominator):
     return numerator / denominator if denominator else 0.0
 
 
-def evaluate_records(model, tokenizer, device, records, max_new_tokens=300):
-    metrics = {}
-    for op in OPS:
-        metrics[op] = {
-            "count": 0,
-            "correct": 0,
-            "well_formed": 0,
-            "failures": [],
-        }
+def wilson_interval(correct, total, z=1.96):
+    if total == 0:
+        return (0.0, 0.0)
+    proportion = correct / total
+    denominator = 1 + z * z / total
+    centre = (proportion + z * z / (2 * total)) / denominator
+    margin = z * math.sqrt(
+        proportion * (1 - proportion) / total + z * z / (4 * total * total)
+    ) / denominator
+    return (max(0.0, centre - margin), min(1.0, centre + margin))
 
-    for record in records:
+
+def evaluate_records(
+    model, tokenizer, device, records, max_new_tokens=300, batch_size=16
+):
+    if batch_size < 1:
+        raise ValueError("batch_size must be positive")
+    prompts = [format_prompt(record["question"]) for record in records]
+    grouped = {}
+    for index, prompt in enumerate(prompts):
+        grouped.setdefault(len(prompt), []).append(index)
+    outputs = [None] * len(records)
+    for indices in grouped.values():
+        for offset in range(0, len(indices), batch_size):
+            batch_indices = indices[offset:offset + batch_size]
+            batch_prompts = [prompts[index] for index in batch_indices]
+            batch_outputs = complete_batch(
+                model,
+                tokenizer,
+                device,
+                batch_prompts,
+                max_new_tokens=max_new_tokens,
+                temperature=0,
+            )
+            for index, output in zip(batch_indices, batch_outputs):
+                outputs[index] = output
+
+    predictions = [parse_answer(output) for output in outputs]
+    return summarize_predictions(records, predictions, outputs)
+
+
+def summarize_predictions(records, predictions, outputs=None):
+    metrics = {
+        op: {"count": 0, "correct": 0, "well_formed": 0, "failures": []}
+        for op in OPS
+    }
+    if outputs is None:
+        outputs = ["" if predicted is None else str(predicted) for predicted in predictions]
+    for record, predicted, output in zip(records, predictions, outputs):
         op = record["op"]
         if op not in metrics:
             metrics[op] = {
@@ -31,15 +70,6 @@ def evaluate_records(model, tokenizer, device, records, max_new_tokens=300):
                 "well_formed": 0,
                 "failures": [],
             }
-        output = complete(
-            model,
-            tokenizer,
-            device,
-            format_prompt(record["question"]),
-            max_new_tokens=max_new_tokens,
-            temperature=0,
-        )
-        predicted = parse_answer(output)
         expected = int(record["answer"])
         result = metrics[op]
         result["count"] += 1
@@ -65,12 +95,22 @@ def evaluate_records(model, tokenizer, device, records, max_new_tokens=300):
         result["well_formed_rate"] = _rate(
             result["well_formed"], result["count"]
         )
+        result["exact_match_ci95"] = wilson_interval(
+            result["correct"], result["count"]
+        )
+        result["well_formed_ci95"] = wilson_interval(
+            result["well_formed"], result["count"]
+        )
+    overall_accuracy_ci = wilson_interval(correct, total)
+    overall_well_formed_ci = wilson_interval(well_formed, total)
     return {
         "count": total,
         "correct": correct,
         "exact_match_accuracy": _rate(correct, total),
         "well_formed": well_formed,
         "well_formed_rate": _rate(well_formed, total),
+        "exact_match_ci95": overall_accuracy_ci,
+        "well_formed_ci95": overall_well_formed_ci,
         "per_op": metrics,
     }
 
@@ -80,6 +120,7 @@ def evaluate_checkpoint(
     eval_dir=Path("eval"),
     limit=None,
     max_new_tokens=300,
+    batch_size=16,
 ):
     model, tokenizer, device = load_checkpoint(checkpoint)
     sets = {}
@@ -89,11 +130,12 @@ def evaluate_checkpoint(
         if limit is not None:
             records = records[:limit]
         sets[set_name] = evaluate_records(
-            model, tokenizer, device, records, max_new_tokens
+            model, tokenizer, device, records, max_new_tokens, batch_size
         )
     return {
         "checkpoint": str(checkpoint),
         "max_new_tokens": max_new_tokens,
+        "batch_size": batch_size,
         "sets": sets,
     }
 
@@ -104,6 +146,7 @@ def _print_results(results):
             f"{set_name}: exact-match accuracy "
             f"{metrics['correct']}/{metrics['count']} "
             f"({metrics['exact_match_accuracy']:.3f}); "
+            f"95% Wilson CI {metrics['exact_match_ci95']}; "
             f"well-formed {metrics['well_formed']}/{metrics['count']} "
             f"({metrics['well_formed_rate']:.3f})"
         )
@@ -111,6 +154,7 @@ def _print_results(results):
             print(
                 f"  {op}: {result['correct']}/{result['count']} "
                 f"({result['exact_match_accuracy']:.3f})"
+                f" CI {result['exact_match_ci95']}"
             )
             for failure in result["failures"]:
                 print(
@@ -131,17 +175,21 @@ def main():
     parser.add_argument("--eval-dir", type=Path, default=Path("eval"))
     parser.add_argument("--limit", type=int)
     parser.add_argument("--max-new-tokens", type=int, default=300)
+    parser.add_argument("--batch-size", type=int, default=16)
     args = parser.parse_args()
     if args.limit is not None and args.limit < 1:
         raise SystemExit("limit must be positive")
     if args.max_new_tokens < 1:
         raise SystemExit("max-new-tokens must be positive")
+    if args.batch_size < 1:
+        raise SystemExit("batch-size must be positive")
 
     results = evaluate_checkpoint(
         args.checkpoint,
         eval_dir=args.eval_dir,
         limit=args.limit,
         max_new_tokens=args.max_new_tokens,
+        batch_size=args.batch_size,
     )
     _print_results(results)
     results_path = args.checkpoint.parent / "eval_results.json"

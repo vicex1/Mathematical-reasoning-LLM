@@ -1,5 +1,7 @@
+import asyncio
 import os
 from pathlib import Path
+import threading
 
 import discord
 from discord import app_commands
@@ -15,15 +17,17 @@ def load_model():
     return load_checkpoint(CHECKPOINT)
 
 model = tokenizer = device = None
+_inference_lock = threading.Lock()
 
 def answer(prompt):
+    unknown = sorted(set(ch for ch in prompt if ch not in tokenizer.stoi))
+    if unknown:
+        return "Unsupported character(s): " + ", ".join(repr(ch) for ch in unknown)
     prompt = format_prompt(prompt)
-    prompt = "".join(ch for ch in prompt if ch in tokenizer.stoi)
-    if not prompt:
-        return "My current vocabulary cannot represent that message yet."
-    return complete(
-        model, tokenizer, device, prompt, max_new_tokens=220, temperature=0.7
-    ).strip() or "(no output)"
+    with _inference_lock:
+        return complete(
+            model, tokenizer, device, prompt, max_new_tokens=220, temperature=0.0
+        ).strip() or "(no output)"
 
 class MathBot(discord.Client):
     def __init__(self):
@@ -45,7 +49,7 @@ async def on_ready():
 async def ask(interaction: discord.Interaction, question: str):
     await interaction.response.defer(thinking=True)
     # Deliberately no conversation logging or training-data collection.
-    response = answer(question)
+    response = await asyncio.to_thread(answer, question)
     await interaction.followup.send(response[:1900])
 
 @client.event
@@ -56,7 +60,8 @@ async def on_message(message):
     prompt = prompt.replace(f"<@!{client.user.id}>", "").strip()
     if not prompt:
         return
-    await message.reply(answer(prompt)[:1900], mention_author=False)
+    response = await asyncio.to_thread(answer, prompt)
+    await message.reply(response[:1900], mention_author=False)
 
 if __name__ == "__main__":
     if not TOKEN:

@@ -15,14 +15,17 @@ def main():
         prompt = input("\nYou: ")
         if prompt.strip() == "/quit":
             break
-        prompt = format_prompt(prompt)
-        # Unknown characters are omitted in this minimal demo.
-        prompt = "".join(ch for ch in prompt if ch in tok.stoi)
-        if not prompt:
-            print("Model: I cannot represent that input with this tiny vocabulary.")
+        question = prompt.strip()
+        unknown = sorted(set(ch for ch in question if ch not in tok.stoi))
+        if unknown:
+            print(
+                "Model: unsupported character(s): "
+                + ", ".join(repr(ch) for ch in unknown)
+            )
             continue
+        prompt = format_prompt(question)
         print("Model:" + complete(
-            model, tok, device, prompt, max_new_tokens=250, temperature=0.7
+            model, tok, device, prompt, max_new_tokens=250, temperature=0.0
         ))
 
 if __name__ == "__main__":

@@ -3,13 +3,12 @@
 | Experiment | Hypothesis | Baselines | Pre-registered criterion | Seeds | Result (mean, 95% CI) |
 |---|---|---|---|---|---|
 | Phase 0 — hygiene | Verify test/CI plumbing only | None | No mathematical-capability claim | 7 | CPU smoke run: 50 steps; held-out math accuracy not measured. |
-| Phase 1 — pipeline correctness | Whole-example sampling, resumability and measurement code are testable | Unit tests and deterministic CPU rerun | All focused and full tests pass; no capability claim | 11 | Pending final full-suite run; no model performance result. |
+| Phase 1 — pipeline correctness | Whole-example sampling, resumability and measurement code are testable | Unit tests and deterministic CPU rerun | All focused and full tests pass; no capability claim | 11 | 26 tests passed before the registered ablation; no model performance result. |
 
 ## Phase 1.3 format-ablation pre-registration
 
 **Registered before looking at any ablation results.** The registration is
-committed separately before the first ablation run; its commit hash will be
-added here after that commit.
+committed separately before the first ablation run: `3c8231ca4b8c3b1bf0e73a3893b38d29c7be32a3`.
 
 - **Hypothesis:** Reversed-digit targets or explicit column-wise carry
   scratchpads may improve arithmetic accuracy over the plain target format.

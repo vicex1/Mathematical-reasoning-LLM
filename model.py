@@ -1,4 +1,3 @@
-import math
 from pathlib import Path
 
 import torch
@@ -62,12 +61,29 @@ def load_checkpoint(path, device=None):
 
 @torch.no_grad()
 def complete(model, tok, device, prompt, max_new_tokens=300, temperature=0.0):
-    prompt_ids = tok.encode(prompt)
-    if not prompt_ids:
-        raise ValueError("Prompt must contain at least one token")
+    return complete_batch(
+        model, tok, device, [prompt], max_new_tokens, temperature
+    )[0]
 
-    idx = torch.tensor([prompt_ids], dtype=torch.long, device=device)
+
+@torch.no_grad()
+def complete_batch(
+    model, tok, device, prompts, max_new_tokens=300, temperature=0.0
+):
+    if not prompts:
+        return []
+    encoded = [tok.encode(prompt) for prompt in prompts]
+    if any(not ids for ids in encoded):
+        raise ValueError("Prompts must contain at least one token")
+    lengths = {len(ids) for ids in encoded}
+    if len(lengths) != 1:
+        raise ValueError("Batched prompts must have equal lengths")
+    prompt_length = lengths.pop()
+    idx = torch.tensor(encoded, dtype=torch.long, device=device)
     eos_id = tok.stoi.get(EOS)
+    if eos_id is None:
+        raise ValueError("Tokenizer vocabulary must contain EOS")
+    finished = torch.zeros(len(prompts), dtype=torch.bool, device=device)
     was_training = model.training
     model.eval()
     try:
@@ -81,13 +97,20 @@ def complete(model, tok, device, prompt, max_new_tokens=300, temperature=0.0):
                 )
             else:
                 next_id = torch.argmax(next_logits, dim=-1, keepdim=True)
+            next_id[finished] = eos_id
             idx = torch.cat((idx, next_id), dim=1)
-            if eos_id is not None and next_id.item() == eos_id:
+            finished |= next_id[:, 0] == eos_id
+            if finished.all():
                 break
     finally:
         model.train(was_training)
 
-    return tok.decode(idx[0, len(prompt_ids):].tolist()).removesuffix(EOS)
+    outputs = []
+    for row in idx[:, prompt_length:].tolist():
+        if eos_id in row:
+            row = row[:row.index(eos_id)]
+        outputs.append(tok.decode(row))
+    return outputs
 
 
 class Head(nn.Module):
@@ -206,18 +229,3 @@ class MathTransformer(nn.Module):
                     raise ValueError("Loss mask must include at least one target")
                 loss = (losses * flat_mask).sum() / mask_count
         return logits, loss
-
-    @torch.no_grad()
-    def generate(self, idx, max_new_tokens=300, temperature=0.8, top_k=40):
-        self.eval()
-        for _ in range(max_new_tokens):
-            idx_cond = idx[:, -self.block_size:]
-            logits, _ = self(idx_cond)
-            logits = logits[:, -1, :] / max(temperature, 1e-5)
-            if top_k:
-                values, _ = torch.topk(logits, min(top_k, logits.size(-1)))
-                logits[logits < values[:, [-1]]] = -float("inf")
-            probs = F.softmax(logits, dim=-1)
-            next_id = torch.multinomial(probs, num_samples=1)
-            idx = torch.cat((idx, next_id), dim=1)
-        return idx
