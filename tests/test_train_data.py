@@ -180,3 +180,6 @@ def test_training_run_persists_train_and_validation_loss_curve(tmp_path, monkeyp
         point["train"] > 0 and point["val"] > 0
         for point in config["loss_curve"]
     )
+    best_curve_point = min(config["loss_curve"], key=lambda point: point["val"])
+    assert config["best_step"] == best_curve_point["step"]
+    assert config["best_validation_loss"] == best_curve_point["val"]

@@ -469,7 +469,8 @@ def main():
         if step % args.eval_interval == 0:
             print(f"Evaluating at step {step}/{args.steps}", flush=True)
             metrics = estimate()
-            loss_curve.append({"step": step, **metrics})
+            if not loss_curve or loss_curve[-1]["step"] != step:
+                loss_curve.append({"step": step, **metrics})
             print(
                 f"step {step}: train={metrics['train']:.3f}, "
                 f"val={metrics['val']:.3f}, lr={learning_rate:.6g}"
@@ -520,6 +521,17 @@ def main():
     if not loss_curve or loss_curve[-1]["step"] != args.steps:
         final_metrics = estimate()
         loss_curve.append({"step": args.steps, **final_metrics})
+        if final_metrics["val"] < best_val_loss:
+            best_val_loss = final_metrics["val"]
+            best_step = args.steps
+            checkpoint_payload.update({
+                "model": {
+                    key: value.detach().clone()
+                    for key, value in model.state_dict().items()
+                },
+                "best_validation_loss": best_val_loss,
+                "best_step": best_step,
+            })
         checkpoint_payload["training_state"]["loss_curve"] = list(loss_curve)
         torch.save(checkpoint_payload, args.checkpoint)
 

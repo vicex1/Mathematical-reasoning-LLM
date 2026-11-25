@@ -170,7 +170,7 @@ def test_cpu_training_smoke_saves_checkpoint_and_full_config(tmp_path):
     assert config["seed"] == 7
     assert config["steps"] == 50
     assert config["best_validation_loss"] > 0
-    assert 0 <= config["best_step"] < 50
+    assert 0 <= config["best_step"] <= 50
     model, tokenizer, device = load_checkpoint(checkpoint, device="cpu")
     assert device == "cpu"
     assert tokenizer.vocab_size > 0
