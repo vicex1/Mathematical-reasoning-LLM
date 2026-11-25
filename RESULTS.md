@@ -237,8 +237,54 @@ reversed, and 56/64 scratchpad. The low-loss optimization gate passed, but
 generation was not exact on every reversed/scratchpad example; treat this as
 a partial sanity signal, not proof that every generation path is correct.
 
-The plain-only 3k/10k/30k × 128/256 × three-seed sweep is running separately
-on MPS; evaluation uses CPU. Its reports will be added when complete.
+## Diagnostic plain-format scale sweep
+
+The scale sweep is complete: 128/256 embedding dimensions × 3k/10k/30k
+optimizer steps × seeds 11, 23, and 37 (18 runs total). Every run used 10,000
+training examples (2,500 per operation), the same 2,000-example ID set and
+2,000-example four-digit OOD set (500 per operation), and the same 4-head,
+1-layer model with dropout 0.1. Training ran on Apple MPS and evaluation on
+CPU. The training, ID, and OOD sets were generated with distinct seeds
+1337/1338/1339. SHA-256 hashes in the JSON artifacts confirm identical data
+across configurations. The repeated evaluations use the same fixed examples;
+confidence intervals below are therefore not pooled across seeds or model
+configurations.
+
+Each cell gives the mean accuracy across the three model seeds ± the sample
+standard deviation in percentage points, followed by the envelope of their
+individual 95% Wilson intervals. The envelope is descriptive, not a pooled
+confidence interval. The memorisation gap is training-probe exact match minus
+ID exact match; its bracketed range is the envelope of per-seed Newcombe-Wilson
+intervals. Each training probe contains 400 examples (100 per operation).
+
+| Embedding | Steps | ID exact match % | OOD exact match % | Train probe % | Memorisation gap, pp |
+|---:|---:|---:|---:|---:|---:|
+| 128 | 3,000 | 5.83 ± 0.62 [4.26, 7.50] | 0.00 ± 0.00 [0.00, 0.19] | 5.42 ± 1.13 | −0.42 ± 1.73 [−4.06, 4.34] |
+| 128 | 10,000 | 27.32 ± 2.98 [22.08, 31.43] | 0.07 ± 0.12 [0.00, 0.51] | 28.00 ± 2.75 | 0.68 ± 1.15 [−5.29, 6.43] |
+| 128 | 30,000 | 43.48 ± 4.47 [36.69, 49.89] | 0.00 ± 0.00 [0.00, 0.19] | 54.17 ± 5.67 | 10.68 ± 1.68 [3.64, 17.55] |
+| 256 | 3,000 | 5.53 ± 0.26 [4.36, 6.86] | 0.00 ± 0.00 [0.00, 0.19] | 4.42 ± 1.13 | −1.12 ± 0.96 [−3.71, 2.74] |
+| 256 | 10,000 | 24.78 ± 10.47 [11.31, 33.26] | 0.02 ± 0.03 [0.00, 0.28] | 25.75 ± 10.18 | 0.97 ± 0.58 [−4.52, 6.41] |
+| 256 | 30,000 | 44.90 ± 4.38 [37.87, 50.64] | 0.13 ± 0.23 [0.00, 0.79] | 57.58 ± 5.34 | 12.68 ± 1.05 [6.15, 18.67] |
+
+| Embedding | Steps | ID well-formed % | OOD well-formed % |
+|---:|---:|---:|---:|
+| 128 | 3,000 | 100.00 ± 0.00 [99.81, 100.00] | 85.55 ± 4.06 [79.43, 90.53] |
+| 128 | 10,000 | 100.00 ± 0.00 [99.81, 100.00] | 73.23 ± 10.64 [59.15, 83.38] |
+| 128 | 30,000 | 100.00 ± 0.00 [99.81, 100.00] | 73.00 ± 17.55 [51.76, 89.82] |
+| 256 | 3,000 | 99.88 ± 0.16 [99.35, 100.00] | 71.35 ± 6.72 [61.47, 77.43] |
+| 256 | 10,000 | 100.00 ± 0.00 [99.81, 100.00] | 68.28 ± 15.69 [54.57, 87.59] |
+| 256 | 30,000 | 100.00 ± 0.00 [99.81, 100.00] | 89.08 ± 8.14 [78.24, 96.64] |
+
+The lookup-table and character 5-gram baselines each scored 0/2,000 exact
+matches on both ID and OOD for every configuration. Although ID accuracy
+increased with longer training in this grid, four-digit OOD exact match
+remained 0–0.13% and training-probe accuracy exceeded ID accuracy at 30k steps.
+These results show poor generalisation to the OOD split; they do not establish
+reliable arithmetic performance or reasoning. This was a diagnostic
+plain-format scale sweep, not a registered comparison of model sizes or a
+format-ablation result. Full per-seed metrics, operation-level CIs, curves,
+baselines, and hashes are in the six
+[`scale_sweep`](./runs/ablation/scale_sweep/) JSON reports.
 
 ## Validation
 
@@ -254,9 +300,10 @@ on MPS; evaluation uses CPU. Its reports will be added when complete.
 ## Dataset and implementation notes
 
 - `SECURITY.md` was not present locally at the time of this work.
-- Before this follow-up, the repository branch matched its configured origin
-  (`0` commits ahead and `0` behind); no upstream divergence required a rebase
-  or merge. Follow-up commits remain local and unpushed.
+- Before finalizing the scale-sweep report, the repository branch matched its
+  configured origin (`0` commits ahead and `0` behind); no upstream divergence
+  required a rebase or merge. The final sweep-report commit hash will be
+  recorded here after it is created.
 - The diagnosis and corrected-run report were committed as
   `ae33c55d1feadf5e78973657a8cf0f15b05d94b3`.
 - Expanded corrected-run confidence intervals and diagnosis details were

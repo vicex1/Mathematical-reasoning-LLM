@@ -172,11 +172,12 @@ criteria are recorded in [RESULTS.md](./RESULTS.md).
   final training step. That checkpoint-selection bug is fixed and the rerun is
   complete. Exact-match accuracy remains near zero, no format met the
   preregistered criterion, and no format winner is claimed.
-- **Diagnostic scale sweep — in progress:** Plain format only, 3k/10k/30k
-  steps, embedding sizes 128/256, and seeds 11/23/37. Training uses Apple MPS;
-  final evaluation uses CPU. The 128-size 3k and 10k configurations have
-  completed; 128-size 30k is running, with 256-size configurations queued.
-  Findings will be added to `RESULTS.md` after the sweep completes.
+- **Diagnostic scale sweep — complete:** Plain format only, 3k/10k/30k steps,
+  embedding sizes 128/256, and seeds 11/23/37 (18 runs). Training used Apple
+  MPS and final evaluation used CPU. ID exact-match accuracy reached about
+  43–45% at 30k steps, but four-digit OOD accuracy remained at or below 0.13%.
+  See `RESULTS.md` for confidence intervals, baselines, and limitations; these
+  results do not demonstrate reliable arithmetic generalisation.
 
 The small model's results do not demonstrate mathematical reasoning or
 reliable arithmetic generalisation. Further architecture work is deferred

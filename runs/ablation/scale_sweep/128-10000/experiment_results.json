@@ -1,0 +1,6105 @@
+{
+  "protocol": {
+    "runner_commit": "33dba7575de86ad8ee1c4c48c459dabce229ecbc",
+    "formats": [
+      "plain"
+    ],
+    "seeds": [
+      11,
+      23,
+      37
+    ],
+    "steps": 10000,
+    "device": "mps",
+    "evaluation_device": "cpu",
+    "cpu_threads": 1,
+    "torch_version": "2.13.0",
+    "batch_size": 16,
+    "block_size": 256,
+    "checkpoint_interval": 500,
+    "eval_interval": 100,
+    "eval_iters": 5,
+    "model": {
+      "n_embd": 128,
+      "n_head": 4,
+      "n_layer": 1,
+      "dropout": 0.1
+    },
+    "eval_batch_size": 16,
+    "max_new_tokens": 180,
+    "probe_per_operation": 100,
+    "dataset_generation_seeds": [
+      1337,
+      1338,
+      1339
+    ],
+    "data_sha256": {
+      "training": "1c33858015d2aa0177d335036b8458fa1eba6fd1d488c6412090184780bc1c65",
+      "eval_id": "7675c0d8a778c4b27c27235aff85e90c9cb7be629576ed457659f7615e85bb0a",
+      "eval_ood": "8e60cb4e2769fa58f74e8b1d52c182ffadc8f75645b14873d3717b391344e4ca"
+    },
+    "training_examples": 10000,
+    "id_examples": 2000,
+    "ood_examples": 2000
+  },
+  "runs": [
+    {
+      "format": "plain",
+      "seed": 11,
+      "checkpoint": "/tmp/math-llm-sweep/128-10000/checkpoints/plain-11.pt",
+      "eval_id": {
+        "count": 2000,
+        "correct": 573,
+        "exact_match_accuracy": 0.2865,
+        "well_formed": 2000,
+        "well_formed_rate": 1.0,
+        "exact_match_ci95": [
+          0.2671087895476373,
+          0.30670981966778166
+        ],
+        "well_formed_ci95": [
+          0.9980828823994873,
+          1.0
+        ],
+        "per_op": {
+          "add": {
+            "count": 500,
+            "correct": 22,
+            "well_formed": 500,
+            "failures": [
+              {
+                "question": "What is 887 + 797?",
+                "expected": 1684,
+                "predicted": 1694,
+                "output": " Add the two numbers. Answer: 1694"
+              },
+              {
+                "question": "What is 277 + 880?",
+                "expected": 1157,
+                "predicted": 1197,
+                "output": " Add the two numbers. Answer: 1197"
+              },
+              {
+                "question": "What is 686 + 966?",
+                "expected": 1652,
+                "predicted": 1612,
+                "output": " Add the two numbers. Answer: 1612"
+              },
+              {
+                "question": "What is 483 + 448?",
+                "expected": 931,
+                "predicted": 991,
+                "output": " Add the two numbers. Answer: 991"
+              },
+              {
+                "question": "What is 533 + 547?",
+                "expected": 1080,
+                "predicted": 1020,
+                "output": " Add the two numbers. Answer: 1020"
+              }
+            ],
+            "exact_match_accuracy": 0.044,
+            "well_formed_rate": 1.0,
+            "exact_match_ci95": [
+              0.029233737680341678,
+              0.06571991441984218
+            ],
+            "well_formed_ci95": [
+              0.9923753814690964,
+              0.9999999999999999
+            ]
+          },
+          "sub": {
+            "count": 500,
+            "correct": 14,
+            "well_formed": 500,
+            "failures": [
+              {
+                "question": "What is 850 - 579?",
+                "expected": 271,
+                "predicted": 319,
+                "output": " Subtract the second number. Answer: 319"
+              },
+              {
+                "question": "What is 612 - 161?",
+                "expected": 451,
+                "predicted": 493,
+                "output": " Subtract the second number. Answer: 493"
+              },
+              {
+                "question": "What is 836 - 186?",
+                "expected": 650,
+                "predicted": 600,
+                "output": " Subtract the second number. Answer: 600"
+              },
+              {
+                "question": "What is 50 - 47?",
+                "expected": 3,
+                "predicted": 15,
+                "output": " Subtract the second number. Answer: 15"
+              },
+              {
+                "question": "What is 696 - 456?",
+                "expected": 240,
+                "predicted": 100,
+                "output": " Subtract the second number. Answer: 100"
+              }
+            ],
+            "exact_match_accuracy": 0.028,
+            "well_formed_rate": 1.0,
+            "exact_match_ci95": [
+              0.01675081930862122,
+              0.04644682058455155
+            ],
+            "well_formed_ci95": [
+              0.9923753814690964,
+              0.9999999999999999
+            ]
+          },
+          "mul_digit": {
+            "count": 500,
+            "correct": 114,
+            "well_formed": 500,
+            "failures": [
+              {
+                "question": "What is 549 * 9?",
+                "expected": 4941,
+                "predicted": 5799,
+                "output": " Multiply the numbers. Answer: 5799"
+              },
+              {
+                "question": "What is 675 * 9?",
+                "expected": 6075,
+                "predicted": 6395,
+                "output": " Multiply the numbers. Answer: 6395"
+              },
+              {
+                "question": "What is 91 * 2?",
+                "expected": 182,
+                "predicted": 128,
+                "output": " Multiply the numbers. Answer: 128"
+              },
+              {
+                "question": "What is 55 * 8?",
+                "expected": 440,
+                "predicted": 450,
+                "output": " Multiply the numbers. Answer: 450"
+              },
+              {
+                "question": "What is 949 * 8?",
+                "expected": 7592,
+                "predicted": 7792,
+                "output": " Multiply the numbers. Answer: 7792"
+              }
+            ],
+            "exact_match_accuracy": 0.228,
+            "well_formed_rate": 1.0,
+            "exact_match_ci95": [
+              0.19338117351570927,
+              0.2667666189651022
+            ],
+            "well_formed_ci95": [
+              0.9923753814690964,
+              0.9999999999999999
+            ]
+          },
+          "equation": {
+            "count": 500,
+            "correct": 423,
+            "well_formed": 500,
+            "failures": [
+              {
+                "question": "Solve for x: x + 6 = 96.",
+                "expected": 90,
+                "predicted": 99,
+                "output": " Subtract 6 from both sides. Answer: 99"
+              },
+              {
+                "question": "Solve for x: x + 4 = 93.",
+                "expected": 89,
+                "predicted": 99,
+                "output": " Subtract 4 from both sides. Answer: 99"
+              },
+              {
+                "question": "Solve for x: x + 8 = 16.",
+                "expected": 8,
+                "predicted": 7,
+                "output": " Subtract 8 from both sides. Answer: 7"
+              },
+              {
+                "question": "Solve for x: x + 7 = 306.",
+                "expected": 299,
+                "predicted": 399,
+                "output": " Subtract 7 from both sides. Answer: 399"
+              },
+              {
+                "question": "Solve for x: x + 8 = 408.",
+                "expected": 400,
+                "predicted": 300,
+                "output": " Subtract 8 from both sides. Answer: 300"
+              }
+            ],
+            "exact_match_accuracy": 0.846,
+            "well_formed_rate": 1.0,
+            "exact_match_ci95": [
+              0.8117339597150403,
+              0.8749898042615746
+            ],
+            "well_formed_ci95": [
+              0.9923753814690964,
+              0.9999999999999999
+            ]
+          }
+        }
+      },
+      "eval_ood": {
+        "count": 2000,
+        "correct": 4,
+        "exact_match_accuracy": 0.002,
+        "well_formed": 1533,
+        "well_formed_rate": 0.7665,
+        "exact_match_ci95": [
+          0.0007780147254709095,
+          0.005131434404639974
+        ],
+        "well_formed_ci95": [
+          0.7474585073392622,
+          0.7845196689796644
+        ],
+        "per_op": {
+          "add": {
+            "count": 500,
+            "correct": 0,
+            "well_formed": 285,
+            "failures": [
+              {
+                "question": "What is 4382 + 5511?",
+                "expected": 9893,
+                "predicted": null,
+                "output": " 8"
+              },
+              {
+                "question": "What is 1738 + 1644?",
+                "expected": 3382,
+                "predicted": null,
+                "output": " 49"
+              },
+              {
+                "question": "What is 6775 + 4496?",
+                "expected": 11271,
+                "predicted": 67,
+                "output": " the two numbers. Answer: 67"
+              },
+              {
+                "question": "What is 4261 + 7903?",
+                "expected": 12164,
+                "predicted": null,
+                "output": " 0"
+              },
+              {
+                "question": "What is 4390 + 9268?",
+                "expected": 13658,
+                "predicted": 43,
+                "output": " the two numbers. Answer: 43"
+              }
+            ],
+            "exact_match_accuracy": 0.0,
+            "well_formed_rate": 0.57,
+            "exact_match_ci95": [
+              0.0,
+              0.007624618530903363
+            ],
+            "well_formed_ci95": [
+              0.5262334319840081,
+              0.6126991214216653
+            ]
+          },
+          "sub": {
+            "count": 500,
+            "correct": 0,
+            "well_formed": 409,
+            "failures": [
+              {
+                "question": "What is 6910 - 1162?",
+                "expected": 5748,
+                "predicted": null,
+                "output": " 6"
+              },
+              {
+                "question": "What is 8295 - 4794?",
+                "expected": 3501,
+                "predicted": 5,
+                "output": " Subtracthe second number. Answer: 5"
+              },
+              {
+                "question": "What is 8409 - 1491?",
+                "expected": 6918,
+                "predicted": null,
+                "output": " Subtracthe 9"
+              },
+              {
+                "question": "What is 6337 - 2406?",
+                "expected": 3931,
+                "predicted": 130,
+                "output": " Subtracthe second number. Answer: 130"
+              },
+              {
+                "question": "What is 2364 - 1957?",
+                "expected": 407,
+                "predicted": 13,
+                "output": " Subtracthe second number. Answer: 13"
+              }
+            ],
+            "exact_match_accuracy": 0.0,
+            "well_formed_rate": 0.818,
+            "exact_match_ci95": [
+              0.0,
+              0.007624618530903363
+            ],
+            "well_formed_ci95": [
+              0.7817966571116197,
+              0.8493540855027257
+            ]
+          },
+          "mul_digit": {
+            "count": 500,
+            "correct": 4,
+            "well_formed": 458,
+            "failures": [
+              {
+                "question": "What is 9553 * 5?",
+                "expected": 47765,
+                "predicted": 1,
+                "output": " Mubtract the nd Mumber. Answer: 1"
+              },
+              {
+                "question": "What is 9816 * 6?",
+                "expected": 58896,
+                "predicted": 8,
+                "output": " Mubtract the nd Mumber. Answer: 8"
+              },
+              {
+                "question": "What is 2751 * 2?",
+                "expected": 5502,
+                "predicted": 3,
+                "output": " Mubtract the nd Mumber. Answer: 3"
+              },
+              {
+                "question": "What is 7540 * 6?",
+                "expected": 45240,
+                "predicted": 60,
+                "output": " Mubtract the nd nd number. Answer: 60"
+              },
+              {
+                "question": "What is 1381 * 0?",
+                "expected": 0,
+                "predicted": null,
+                "output": " 80"
+              }
+            ],
+            "exact_match_accuracy": 0.008,
+            "well_formed_rate": 0.916,
+            "exact_match_ci95": [
+              0.0031152647975077885,
+              0.020387359836901122
+            ],
+            "well_formed_ci95": [
+              0.8884001169044927,
+              0.9372562004777957
+            ]
+          },
+          "equation": {
+            "count": 500,
+            "correct": 0,
+            "well_formed": 381,
+            "failures": [
+              {
+                "question": "Solve for x: x + 9 = 2857.",
+                "expected": 2848,
+                "predicted": 785,
+                "output": " Subtract 9 from both sides. Answer: 785"
+              },
+              {
+                "question": "Solve for x: x + 2 = 1251.",
+                "expected": 1249,
+                "predicted": 239,
+                "output": " Subtract 2 from both sides. Answer: 239"
+              },
+              {
+                "question": "Solve for x: x + 9 = 3925.",
+                "expected": 3916,
+                "predicted": null,
+                "output": " Subtract 9 from both sides. Answer13"
+              },
+              {
+                "question": "Solve for x: x + 7 = 3636.",
+                "expected": 3629,
+                "predicted": 583,
+                "output": " Subtract 7 from both sides. Answer: 583"
+              },
+              {
+                "question": "Solve for x: x + 3 = 2353.",
+                "expected": 2350,
+                "predicted": 323,
+                "output": " Subtract 3 from both sides. Answer: 323"
+              }
+            ],
+            "exact_match_accuracy": 0.0,
+            "well_formed_rate": 0.762,
+            "exact_match_ci95": [
+              0.0,
+              0.007624618530903363
+            ],
+            "well_formed_ci95": [
+              0.7227631109081946,
+              0.7972415889816121
+            ]
+          }
+        }
+      },
+      "memorisation_sample": {
+        "count": 400,
+        "correct": 112,
+        "exact_match_accuracy": 0.28,
+        "well_formed": 400,
+        "well_formed_rate": 1.0,
+        "exact_match_ci95": [
+          0.23825069981202085,
+          0.32593486205183864
+        ],
+        "well_formed_ci95": [
+          0.9904873594003194,
+          1.0
+        ],
+        "per_op": {
+          "add": {
+            "count": 100,
+            "correct": 3,
+            "well_formed": 100,
+            "failures": [
+              {
+                "question": "What is 40 + 542?",
+                "expected": 582,
+                "predicted": 501,
+                "output": " Add the two numbers. Answer: 501"
+              },
+              {
+                "question": "What is 453 + 375?",
+                "expected": 828,
+                "predicted": 708,
+                "output": " Add the two numbers. Answer: 708"
+              },
+              {
+                "question": "What is 39 + 123?",
+                "expected": 162,
+                "predicted": 299,
+                "output": " Add the two numbers. Answer: 299"
+              },
+              {
+                "question": "What is 290 + 388?",
+                "expected": 678,
+                "predicted": 698,
+                "output": " Add the two numbers. Answer: 698"
+              },
+              {
+                "question": "What is 281 + 185?",
+                "expected": 466,
+                "predicted": 486,
+                "output": " Add the two numbers. Answer: 486"
+              }
+            ],
+            "exact_match_accuracy": 0.03,
+            "well_formed_rate": 1.0,
+            "exact_match_ci95": [
+              0.010254338223414816,
+              0.08452078080402699
+            ],
+            "well_formed_ci95": [
+              0.9630051925239981,
+              0.9999999999999999
+            ]
+          },
+          "sub": {
+            "count": 100,
+            "correct": 7,
+            "well_formed": 100,
+            "failures": [
+              {
+                "question": "What is 567 - 484?",
+                "expected": 83,
+                "predicted": 113,
+                "output": " Subtract the second number. Answer: 113"
+              },
+              {
+                "question": "What is 487 - 122?",
+                "expected": 365,
+                "predicted": 315,
+                "output": " Subtract the second number. Answer: 315"
+              },
+              {
+                "question": "What is 662 - 455?",
+                "expected": 207,
+                "predicted": 117,
+                "output": " Subtract the second number. Answer: 117"
+              },
+              {
+                "question": "What is 432 - 16?",
+                "expected": 416,
+                "predicted": 412,
+                "output": " Subtract the second number. Answer: 412"
+              },
+              {
+                "question": "What is 456 - 342?",
+                "expected": 114,
+                "predicted": 124,
+                "output": " Subtract the second number. Answer: 124"
+              }
+            ],
+            "exact_match_accuracy": 0.07,
+            "well_formed_rate": 1.0,
+            "exact_match_ci95": [
+              0.034318824364064096,
+              0.13749671006529757
+            ],
+            "well_formed_ci95": [
+              0.9630051925239981,
+              0.9999999999999999
+            ]
+          },
+          "mul_digit": {
+            "count": 100,
+            "correct": 21,
+            "well_formed": 100,
+            "failures": [
+              {
+                "question": "What is 138 * 1?",
+                "expected": 138,
+                "predicted": 118,
+                "output": " Multiply the numbers. Answer: 118"
+              },
+              {
+                "question": "What is 461 * 8?",
+                "expected": 3688,
+                "predicted": 3988,
+                "output": " Multiply the numbers. Answer: 3988"
+              },
+              {
+                "question": "What is 588 * 2?",
+                "expected": 1176,
+                "predicted": 1166,
+                "output": " Multiply the numbers. Answer: 1166"
+              },
+              {
+                "question": "What is 368 * 4?",
+                "expected": 1472,
+                "predicted": 1082,
+                "output": " Multiply the numbers. Answer: 1082"
+              },
+              {
+                "question": "What is 116 * 7?",
+                "expected": 812,
+                "predicted": 876,
+                "output": " Multiply the numbers. Answer: 876"
+              }
+            ],
+            "exact_match_accuracy": 0.21,
+            "well_formed_rate": 1.0,
+            "exact_match_ci95": [
+              0.14165549531645788,
+              0.2998014930196232
+            ],
+            "well_formed_ci95": [
+              0.9630051925239981,
+              0.9999999999999999
+            ]
+          },
+          "equation": {
+            "count": 100,
+            "correct": 81,
+            "well_formed": 100,
+            "failures": [
+              {
+                "question": "Solve for x: x + 8 = 38.",
+                "expected": 30,
+                "predicted": 39,
+                "output": " Subtract 8 from both sides. Answer: 39"
+              },
+              {
+                "question": "Solve for x: x + 8 = 705.",
+                "expected": 697,
+                "predicted": 797,
+                "output": " Subtract 8 from both sides. Answer: 797"
+              },
+              {
+                "question": "Solve for x: x + 7 = 107.",
+                "expected": 100,
+                "predicted": 900,
+                "output": " Subtract 7 from both sides. Answer: 900"
+              },
+              {
+                "question": "Solve for x: x + 1 = 405.",
+                "expected": 404,
+                "predicted": 304,
+                "output": " Subtract 1 from both sides. Answer: 304"
+              },
+              {
+                "question": "Solve for x: x + 9 = 13.",
+                "expected": 4,
+                "predicted": 19,
+                "output": " Subtract 9 from both sides. Answer: 19"
+              }
+            ],
+            "exact_match_accuracy": 0.81,
+            "well_formed_rate": 1.0,
+            "exact_match_ci95": [
+              0.7222097592919214,
+              0.8748534600729574
+            ],
+            "well_formed_ci95": [
+              0.9630051925239981,
+              0.9999999999999999
+            ]
+          }
+        }
+      },
+      "memorisation_gap": {
+        "value": -0.00649999999999995,
+        "ci95": [
+          -0.05288362725348513,
+          0.043360110253881985
+        ],
+        "train_sample": 0.28,
+        "heldout": 0.2865
+      },
+      "training_curve": [
+        {
+          "step": 0,
+          "train": 3.941848802566528,
+          "val": 3.9427734375
+        },
+        {
+          "step": 100,
+          "train": 1.1116180658340453,
+          "val": 1.0804887771606446
+        },
+        {
+          "step": 200,
+          "train": 0.2841583788394928,
+          "val": 0.29511123299598696
+        },
+        {
+          "step": 300,
+          "train": 0.23492046892642976,
+          "val": 0.2311295062303543
+        },
+        {
+          "step": 400,
+          "train": 0.2196568340063095,
+          "val": 0.23252793550491332
+        },
+        {
+          "step": 500,
+          "train": 0.21384933292865754,
+          "val": 0.21479926109313965
+        },
+        {
+          "step": 600,
+          "train": 0.1959074467420578,
+          "val": 0.20944244265556336
+        },
+        {
+          "step": 700,
+          "train": 0.19582437872886657,
+          "val": 0.20277683734893798
+        },
+        {
+          "step": 800,
+          "train": 0.19674308896064757,
+          "val": 0.18549448549747466
+        },
+        {
+          "step": 900,
+          "train": 0.17943091690540314,
+          "val": 0.18144035935401917
+        },
+        {
+          "step": 1000,
+          "train": 0.16712095439434052,
+          "val": 0.1628209173679352
+        },
+        {
+          "step": 1100,
+          "train": 0.15950382351875306,
+          "val": 0.16614271998405455
+        },
+        {
+          "step": 1200,
+          "train": 0.17318446934223175,
+          "val": 0.16907963156700134
+        },
+        {
+          "step": 1300,
+          "train": 0.15720784962177276,
+          "val": 0.17903613150119782
+        },
+        {
+          "step": 1400,
+          "train": 0.16667446494102478,
+          "val": 0.16591139137744904
+        },
+        {
+          "step": 1500,
+          "train": 0.14568451941013336,
+          "val": 0.15761516690254213
+        },
+        {
+          "step": 1600,
+          "train": 0.15382092893123628,
+          "val": 0.15534445643424988
+        },
+        {
+          "step": 1700,
+          "train": 0.15177748203277588,
+          "val": 0.16371113061904907
+        },
+        {
+          "step": 1800,
+          "train": 0.14641199707984925,
+          "val": 0.1607458084821701
+        },
+        {
+          "step": 1900,
+          "train": 0.14465878009796143,
+          "val": 0.14753643721342086
+        },
+        {
+          "step": 2000,
+          "train": 0.1471431612968445,
+          "val": 0.14399299323558806
+        },
+        {
+          "step": 2100,
+          "train": 0.13767792284488678,
+          "val": 0.14706451892852784
+        },
+        {
+          "step": 2200,
+          "train": 0.13229981511831285,
+          "val": 0.14646224975585936
+        },
+        {
+          "step": 2300,
+          "train": 0.14419019222259521,
+          "val": 0.1395442008972168
+        },
+        {
+          "step": 2400,
+          "train": 0.13189943134784698,
+          "val": 0.14238591194152833
+        },
+        {
+          "step": 2500,
+          "train": 0.15146887749433519,
+          "val": 0.12808945327997207
+        },
+        {
+          "step": 2600,
+          "train": 0.13447494059801102,
+          "val": 0.1382366493344307
+        },
+        {
+          "step": 2700,
+          "train": 0.13519236147403718,
+          "val": 0.136772421002388
+        },
+        {
+          "step": 2800,
+          "train": 0.1220279023051262,
+          "val": 0.13417133539915085
+        },
+        {
+          "step": 2900,
+          "train": 0.14050703942775727,
+          "val": 0.13389683961868287
+        },
+        {
+          "step": 3000,
+          "train": 0.13831931352615356,
+          "val": 0.1312941715121269
+        },
+        {
+          "step": 3100,
+          "train": 0.12396514564752578,
+          "val": 0.12850455194711685
+        },
+        {
+          "step": 3200,
+          "train": 0.14223214089870453,
+          "val": 0.12262047529220581
+        },
+        {
+          "step": 3300,
+          "train": 0.11828815042972565,
+          "val": 0.13103076815605164
+        },
+        {
+          "step": 3400,
+          "train": 0.12882677018642424,
+          "val": 0.14119491577148438
+        },
+        {
+          "step": 3500,
+          "train": 0.12106867134571075,
+          "val": 0.13695165365934373
+        },
+        {
+          "step": 3600,
+          "train": 0.12798889428377153,
+          "val": 0.1248975321650505
+        },
+        {
+          "step": 3700,
+          "train": 0.1160347431898117,
+          "val": 0.12773565500974654
+        },
+        {
+          "step": 3800,
+          "train": 0.12927926629781722,
+          "val": 0.12406618744134904
+        },
+        {
+          "step": 3900,
+          "train": 0.11720556914806365,
+          "val": 0.12110723853111267
+        },
+        {
+          "step": 4000,
+          "train": 0.12540936172008516,
+          "val": 0.11417938321828842
+        },
+        {
+          "step": 4100,
+          "train": 0.11786524504423142,
+          "val": 0.12076919078826905
+        },
+        {
+          "step": 4200,
+          "train": 0.11939111351966858,
+          "val": 0.12161223292350769
+        },
+        {
+          "step": 4300,
+          "train": 0.12334624975919724,
+          "val": 0.12690472453832627
+        },
+        {
+          "step": 4400,
+          "train": 0.10515495240688325,
+          "val": 0.12886289954185487
+        },
+        {
+          "step": 4500,
+          "train": 0.10917640775442124,
+          "val": 0.12900325953960418
+        },
+        {
+          "step": 4600,
+          "train": 0.12954840660095215,
+          "val": 0.11048493683338165
+        },
+        {
+          "step": 4700,
+          "train": 0.10442331880331039,
+          "val": 0.11293836534023285
+        },
+        {
+          "step": 4800,
+          "train": 0.12226838767528533,
+          "val": 0.11428079307079315
+        },
+        {
+          "step": 4900,
+          "train": 0.117837455868721,
+          "val": 0.1049289733171463
+        },
+        {
+          "step": 5000,
+          "train": 0.11448055654764175,
+          "val": 0.11026720255613327
+        },
+        {
+          "step": 5100,
+          "train": 0.1120524451136589,
+          "val": 0.11194093525409698
+        },
+        {
+          "step": 5200,
+          "train": 0.11718092560768127,
+          "val": 0.10538039654493332
+        },
+        {
+          "step": 5300,
+          "train": 0.12913667112588884,
+          "val": 0.11723601520061493
+        },
+        {
+          "step": 5400,
+          "train": 0.10639282613992691,
+          "val": 0.11582448929548264
+        },
+        {
+          "step": 5500,
+          "train": 0.09962593168020248,
+          "val": 0.09415479004383087
+        },
+        {
+          "step": 5600,
+          "train": 0.11931511014699936,
+          "val": 0.1181175708770752
+        },
+        {
+          "step": 5700,
+          "train": 0.10653890371322632,
+          "val": 0.1069131389260292
+        },
+        {
+          "step": 5800,
+          "train": 0.10444439947605133,
+          "val": 0.0928029716014862
+        },
+        {
+          "step": 5900,
+          "train": 0.1061190202832222,
+          "val": 0.11833829879760742
+        },
+        {
+          "step": 6000,
+          "train": 0.11017230898141861,
+          "val": 0.10083067715168
+        },
+        {
+          "step": 6100,
+          "train": 0.10526824742555618,
+          "val": 0.10910752713680268
+        },
+        {
+          "step": 6200,
+          "train": 0.10487108677625656,
+          "val": 0.11209615468978881
+        },
+        {
+          "step": 6300,
+          "train": 0.11448716223239899,
+          "val": 0.11077886372804642
+        },
+        {
+          "step": 6400,
+          "train": 0.10192596167325974,
+          "val": 0.1045390710234642
+        },
+        {
+          "step": 6500,
+          "train": 0.1116974636912346,
+          "val": 0.1091546356678009
+        },
+        {
+          "step": 6600,
+          "train": 0.09083739221096039,
+          "val": 0.10208081156015396
+        },
+        {
+          "step": 6700,
+          "train": 0.09849641919136047,
+          "val": 0.096518974006176
+        },
+        {
+          "step": 6800,
+          "train": 0.1013901025056839,
+          "val": 0.09730570912361144
+        },
+        {
+          "step": 6900,
+          "train": 0.1053917020559311,
+          "val": 0.11368173509836196
+        },
+        {
+          "step": 7000,
+          "train": 0.09666177779436111,
+          "val": 0.10494727194309235
+        },
+        {
+          "step": 7100,
+          "train": 0.10891030430793762,
+          "val": 0.10238220542669296
+        },
+        {
+          "step": 7200,
+          "train": 0.10125853568315506,
+          "val": 0.10225052386522293
+        },
+        {
+          "step": 7300,
+          "train": 0.09644692093133926,
+          "val": 0.0987498015165329
+        },
+        {
+          "step": 7400,
+          "train": 0.08993436098098755,
+          "val": 0.09876680821180343
+        },
+        {
+          "step": 7500,
+          "train": 0.0989957869052887,
+          "val": 0.09230503439903259
+        },
+        {
+          "step": 7600,
+          "train": 0.09512934535741806,
+          "val": 0.09821449667215347
+        },
+        {
+          "step": 7700,
+          "train": 0.09172915816307067,
+          "val": 0.08597408831119538
+        },
+        {
+          "step": 7800,
+          "train": 0.10248042196035385,
+          "val": 0.08877895027399063
+        },
+        {
+          "step": 7900,
+          "train": 0.08591933846473694,
+          "val": 0.09139075428247452
+        },
+        {
+          "step": 8000,
+          "train": 0.0950607880949974,
+          "val": 0.10428122282028199
+        },
+        {
+          "step": 8100,
+          "train": 0.09366319328546524,
+          "val": 0.08528385311365128
+        },
+        {
+          "step": 8200,
+          "train": 0.08565566688776016,
+          "val": 0.10230961740016938
+        },
+        {
+          "step": 8300,
+          "train": 0.090952467918396,
+          "val": 0.08658857494592667
+        },
+        {
+          "step": 8400,
+          "train": 0.09237935841083526,
+          "val": 0.10614427775144578
+        },
+        {
+          "step": 8500,
+          "train": 0.08723205029964447,
+          "val": 0.08981977105140686
+        },
+        {
+          "step": 8600,
+          "train": 0.0788406178355217,
+          "val": 0.09468828737735749
+        },
+        {
+          "step": 8700,
+          "train": 0.08566946685314178,
+          "val": 0.08709701299667358
+        },
+        {
+          "step": 8800,
+          "train": 0.08400020152330398,
+          "val": 0.09817373305559159
+        },
+        {
+          "step": 8900,
+          "train": 0.08059155941009521,
+          "val": 0.0754821129143238
+        },
+        {
+          "step": 9000,
+          "train": 0.07743112370371819,
+          "val": 0.08158457502722741
+        },
+        {
+          "step": 9100,
+          "train": 0.06717916280031204,
+          "val": 0.07609324306249618
+        },
+        {
+          "step": 9200,
+          "train": 0.08324120193719864,
+          "val": 0.07954856678843499
+        },
+        {
+          "step": 9300,
+          "train": 0.07125789523124695,
+          "val": 0.07888664156198502
+        },
+        {
+          "step": 9400,
+          "train": 0.0849488064646721,
+          "val": 0.07585574686527252
+        },
+        {
+          "step": 9500,
+          "train": 0.075332260876894,
+          "val": 0.0670437440276146
+        },
+        {
+          "step": 9600,
+          "train": 0.08110259473323822,
+          "val": 0.08343713581562043
+        },
+        {
+          "step": 9700,
+          "train": 0.0822055920958519,
+          "val": 0.09421137124300002
+        },
+        {
+          "step": 9800,
+          "train": 0.0664567343890667,
+          "val": 0.07744572684168816
+        },
+        {
+          "step": 9900,
+          "train": 0.07670391723513603,
+          "val": 0.08499605506658554
+        },
+        {
+          "step": 10000,
+          "train": 0.0771450124680996,
+          "val": 0.07931321114301682
+        }
+      ],
+      "teacher_forced_answer_digit_accuracy": {
+        "train": {
+          "correct": 18492,
+          "count": 27799,
+          "accuracy": 0.6652037843087881
+        },
+        "eval_id": {
+          "correct": 3999,
+          "count": 6171,
+          "accuracy": 0.648031113271755
+        }
+      },
+      "baselines": {
+        "eval_id": {
+          "lookup_table": {
+            "count": 2000,
+            "correct": 0,
+            "exact_match_accuracy": 0.0,
+            "well_formed": 0,
+            "well_formed_rate": 0.0,
+            "exact_match_ci95": [
+              0.0,
+              0.0019171176005129348
+            ],
+            "well_formed_ci95": [
+              0.0,
+              0.0019171176005129348
+            ],
+            "per_op": {
+              "add": {
+                "count": 500,
+                "correct": 0,
+                "well_formed": 0,
+                "failures": [
+                  {
+                    "question": "What is 887 + 797?",
+                    "expected": 1684,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 711 + 355?",
+                    "expected": 1066,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 277 + 880?",
+                    "expected": 1157,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 686 + 966?",
+                    "expected": 1652,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 483 + 448?",
+                    "expected": 931,
+                    "predicted": null,
+                    "output": ""
+                  }
+                ],
+                "exact_match_accuracy": 0.0,
+                "well_formed_rate": 0.0,
+                "exact_match_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ],
+                "well_formed_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ]
+              },
+              "sub": {
+                "count": 500,
+                "correct": 0,
+                "well_formed": 0,
+                "failures": [
+                  {
+                    "question": "What is 850 - 579?",
+                    "expected": 271,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 612 - 161?",
+                    "expected": 451,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 836 - 186?",
+                    "expected": 650,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 50 - 47?",
+                    "expected": 3,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 696 - 456?",
+                    "expected": 240,
+                    "predicted": null,
+                    "output": ""
+                  }
+                ],
+                "exact_match_accuracy": 0.0,
+                "well_formed_rate": 0.0,
+                "exact_match_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ],
+                "well_formed_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ]
+              },
+              "mul_digit": {
+                "count": 500,
+                "correct": 0,
+                "well_formed": 0,
+                "failures": [
+                  {
+                    "question": "What is 236 * 1?",
+                    "expected": 236,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 549 * 9?",
+                    "expected": 4941,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 691 * 0?",
+                    "expected": 0,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 675 * 9?",
+                    "expected": 6075,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 800 * 0?",
+                    "expected": 0,
+                    "predicted": null,
+                    "output": ""
+                  }
+                ],
+                "exact_match_accuracy": 0.0,
+                "well_formed_rate": 0.0,
+                "exact_match_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ],
+                "well_formed_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ]
+              },
+              "equation": {
+                "count": 500,
+                "correct": 0,
+                "well_formed": 0,
+                "failures": [
+                  {
+                    "question": "Solve for x: x + 6 = 96.",
+                    "expected": 90,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "Solve for x: x + 4 = 266.",
+                    "expected": 262,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "Solve for x: x + 4 = 424.",
+                    "expected": 420,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "Solve for x: x + 7 = 118.",
+                    "expected": 111,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "Solve for x: x + 4 = 93.",
+                    "expected": 89,
+                    "predicted": null,
+                    "output": ""
+                  }
+                ],
+                "exact_match_accuracy": 0.0,
+                "well_formed_rate": 0.0,
+                "exact_match_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ],
+                "well_formed_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ]
+              }
+            }
+          },
+          "character_5gram": {
+            "count": 2000,
+            "correct": 0,
+            "exact_match_accuracy": 0.0,
+            "well_formed": 0,
+            "well_formed_rate": 0.0,
+            "exact_match_ci95": [
+              0.0,
+              0.0019171176005129348
+            ],
+            "well_formed_ci95": [
+              0.0,
+              0.0019171176005129348
+            ],
+            "per_op": {
+              "add": {
+                "count": 500,
+                "correct": 0,
+                "well_formed": 0,
+                "failures": [
+                  {
+                    "question": "What is 887 + 797?",
+                    "expected": 1684,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 711 + 355?",
+                    "expected": 1066,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 277 + 880?",
+                    "expected": 1157,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 686 + 966?",
+                    "expected": 1652,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 483 + 448?",
+                    "expected": 931,
+                    "predicted": null,
+                    "output": ""
+                  }
+                ],
+                "exact_match_accuracy": 0.0,
+                "well_formed_rate": 0.0,
+                "exact_match_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ],
+                "well_formed_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ]
+              },
+              "sub": {
+                "count": 500,
+                "correct": 0,
+                "well_formed": 0,
+                "failures": [
+                  {
+                    "question": "What is 850 - 579?",
+                    "expected": 271,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 612 - 161?",
+                    "expected": 451,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 836 - 186?",
+                    "expected": 650,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 50 - 47?",
+                    "expected": 3,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 696 - 456?",
+                    "expected": 240,
+                    "predicted": null,
+                    "output": ""
+                  }
+                ],
+                "exact_match_accuracy": 0.0,
+                "well_formed_rate": 0.0,
+                "exact_match_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ],
+                "well_formed_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ]
+              },
+              "mul_digit": {
+                "count": 500,
+                "correct": 0,
+                "well_formed": 0,
+                "failures": [
+                  {
+                    "question": "What is 236 * 1?",
+                    "expected": 236,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 549 * 9?",
+                    "expected": 4941,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 691 * 0?",
+                    "expected": 0,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 675 * 9?",
+                    "expected": 6075,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 800 * 0?",
+                    "expected": 0,
+                    "predicted": null,
+                    "output": ""
+                  }
+                ],
+                "exact_match_accuracy": 0.0,
+                "well_formed_rate": 0.0,
+                "exact_match_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ],
+                "well_formed_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ]
+              },
+              "equation": {
+                "count": 500,
+                "correct": 0,
+                "well_formed": 0,
+                "failures": [
+                  {
+                    "question": "Solve for x: x + 6 = 96.",
+                    "expected": 90,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "Solve for x: x + 4 = 266.",
+                    "expected": 262,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "Solve for x: x + 4 = 424.",
+                    "expected": 420,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "Solve for x: x + 7 = 118.",
+                    "expected": 111,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "Solve for x: x + 4 = 93.",
+                    "expected": 89,
+                    "predicted": null,
+                    "output": ""
+                  }
+                ],
+                "exact_match_accuracy": 0.0,
+                "well_formed_rate": 0.0,
+                "exact_match_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ],
+                "well_formed_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ]
+              }
+            }
+          }
+        },
+        "eval_ood": {
+          "lookup_table": {
+            "count": 2000,
+            "correct": 0,
+            "exact_match_accuracy": 0.0,
+            "well_formed": 0,
+            "well_formed_rate": 0.0,
+            "exact_match_ci95": [
+              0.0,
+              0.0019171176005129348
+            ],
+            "well_formed_ci95": [
+              0.0,
+              0.0019171176005129348
+            ],
+            "per_op": {
+              "add": {
+                "count": 500,
+                "correct": 0,
+                "well_formed": 0,
+                "failures": [
+                  {
+                    "question": "What is 4382 + 5511?",
+                    "expected": 9893,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 1738 + 1644?",
+                    "expected": 3382,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 6775 + 4496?",
+                    "expected": 11271,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 4261 + 7903?",
+                    "expected": 12164,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 4390 + 9268?",
+                    "expected": 13658,
+                    "predicted": null,
+                    "output": ""
+                  }
+                ],
+                "exact_match_accuracy": 0.0,
+                "well_formed_rate": 0.0,
+                "exact_match_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ],
+                "well_formed_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ]
+              },
+              "sub": {
+                "count": 500,
+                "correct": 0,
+                "well_formed": 0,
+                "failures": [
+                  {
+                    "question": "What is 6910 - 1162?",
+                    "expected": 5748,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 8295 - 4794?",
+                    "expected": 3501,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 8409 - 1491?",
+                    "expected": 6918,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 6337 - 2406?",
+                    "expected": 3931,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 2364 - 1957?",
+                    "expected": 407,
+                    "predicted": null,
+                    "output": ""
+                  }
+                ],
+                "exact_match_accuracy": 0.0,
+                "well_formed_rate": 0.0,
+                "exact_match_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ],
+                "well_formed_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ]
+              },
+              "mul_digit": {
+                "count": 500,
+                "correct": 0,
+                "well_formed": 0,
+                "failures": [
+                  {
+                    "question": "What is 9553 * 5?",
+                    "expected": 47765,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 9816 * 6?",
+                    "expected": 58896,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 2751 * 2?",
+                    "expected": 5502,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 7540 * 6?",
+                    "expected": 45240,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 1381 * 0?",
+                    "expected": 0,
+                    "predicted": null,
+                    "output": ""
+                  }
+                ],
+                "exact_match_accuracy": 0.0,
+                "well_formed_rate": 0.0,
+                "exact_match_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ],
+                "well_formed_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ]
+              },
+              "equation": {
+                "count": 500,
+                "correct": 0,
+                "well_formed": 0,
+                "failures": [
+                  {
+                    "question": "Solve for x: x + 9 = 2857.",
+                    "expected": 2848,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "Solve for x: x + 2 = 1251.",
+                    "expected": 1249,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "Solve for x: x + 9 = 3925.",
+                    "expected": 3916,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "Solve for x: x + 7 = 3636.",
+                    "expected": 3629,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "Solve for x: x + 3 = 2353.",
+                    "expected": 2350,
+                    "predicted": null,
+                    "output": ""
+                  }
+                ],
+                "exact_match_accuracy": 0.0,
+                "well_formed_rate": 0.0,
+                "exact_match_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ],
+                "well_formed_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ]
+              }
+            }
+          },
+          "character_5gram": {
+            "count": 2000,
+            "correct": 0,
+            "exact_match_accuracy": 0.0,
+            "well_formed": 0,
+            "well_formed_rate": 0.0,
+            "exact_match_ci95": [
+              0.0,
+              0.0019171176005129348
+            ],
+            "well_formed_ci95": [
+              0.0,
+              0.0019171176005129348
+            ],
+            "per_op": {
+              "add": {
+                "count": 500,
+                "correct": 0,
+                "well_formed": 0,
+                "failures": [
+                  {
+                    "question": "What is 4382 + 5511?",
+                    "expected": 9893,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 1738 + 1644?",
+                    "expected": 3382,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 6775 + 4496?",
+                    "expected": 11271,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 4261 + 7903?",
+                    "expected": 12164,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 4390 + 9268?",
+                    "expected": 13658,
+                    "predicted": null,
+                    "output": ""
+                  }
+                ],
+                "exact_match_accuracy": 0.0,
+                "well_formed_rate": 0.0,
+                "exact_match_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ],
+                "well_formed_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ]
+              },
+              "sub": {
+                "count": 500,
+                "correct": 0,
+                "well_formed": 0,
+                "failures": [
+                  {
+                    "question": "What is 6910 - 1162?",
+                    "expected": 5748,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 8295 - 4794?",
+                    "expected": 3501,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 8409 - 1491?",
+                    "expected": 6918,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 6337 - 2406?",
+                    "expected": 3931,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 2364 - 1957?",
+                    "expected": 407,
+                    "predicted": null,
+                    "output": ""
+                  }
+                ],
+                "exact_match_accuracy": 0.0,
+                "well_formed_rate": 0.0,
+                "exact_match_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ],
+                "well_formed_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ]
+              },
+              "mul_digit": {
+                "count": 500,
+                "correct": 0,
+                "well_formed": 0,
+                "failures": [
+                  {
+                    "question": "What is 9553 * 5?",
+                    "expected": 47765,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 9816 * 6?",
+                    "expected": 58896,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 2751 * 2?",
+                    "expected": 5502,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 7540 * 6?",
+                    "expected": 45240,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 1381 * 0?",
+                    "expected": 0,
+                    "predicted": null,
+                    "output": ""
+                  }
+                ],
+                "exact_match_accuracy": 0.0,
+                "well_formed_rate": 0.0,
+                "exact_match_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ],
+                "well_formed_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ]
+              },
+              "equation": {
+                "count": 500,
+                "correct": 0,
+                "well_formed": 0,
+                "failures": [
+                  {
+                    "question": "Solve for x: x + 9 = 2857.",
+                    "expected": 2848,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "Solve for x: x + 2 = 1251.",
+                    "expected": 1249,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "Solve for x: x + 9 = 3925.",
+                    "expected": 3916,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "Solve for x: x + 7 = 3636.",
+                    "expected": 3629,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "Solve for x: x + 3 = 2353.",
+                    "expected": 2350,
+                    "predicted": null,
+                    "output": ""
+                  }
+                ],
+                "exact_match_accuracy": 0.0,
+                "well_formed_rate": 0.0,
+                "exact_match_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ],
+                "well_formed_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ]
+              }
+            }
+          }
+        }
+      },
+      "raw_id_samples": [
+        {
+          "question": "What is 887 + 797?",
+          "prompt": "User: What is 887 + 797?\nAssistant:",
+          "output": " Add the two numbers. Answer: 1694",
+          "prompt_tokens": 35,
+          "output_tokens": 34,
+          "total_tokens": 69,
+          "exceeds_block_size": false,
+          "exceeds_max_new_tokens": false,
+          "generation_limit_reached": false
+        },
+        {
+          "question": "What is 711 + 355?",
+          "prompt": "User: What is 711 + 355?\nAssistant:",
+          "output": " Add the two numbers. Answer: 1066",
+          "prompt_tokens": 35,
+          "output_tokens": 34,
+          "total_tokens": 69,
+          "exceeds_block_size": false,
+          "exceeds_max_new_tokens": false,
+          "generation_limit_reached": false
+        },
+        {
+          "question": "What is 277 + 880?",
+          "prompt": "User: What is 277 + 880?\nAssistant:",
+          "output": " Add the two numbers. Answer: 1197",
+          "prompt_tokens": 35,
+          "output_tokens": 34,
+          "total_tokens": 69,
+          "exceeds_block_size": false,
+          "exceeds_max_new_tokens": false,
+          "generation_limit_reached": false
+        },
+        {
+          "question": "What is 686 + 966?",
+          "prompt": "User: What is 686 + 966?\nAssistant:",
+          "output": " Add the two numbers. Answer: 1612",
+          "prompt_tokens": 35,
+          "output_tokens": 34,
+          "total_tokens": 69,
+          "exceeds_block_size": false,
+          "exceeds_max_new_tokens": false,
+          "generation_limit_reached": false
+        },
+        {
+          "question": "What is 483 + 448?",
+          "prompt": "User: What is 483 + 448?\nAssistant:",
+          "output": " Add the two numbers. Answer: 991",
+          "prompt_tokens": 35,
+          "output_tokens": 33,
+          "total_tokens": 68,
+          "exceeds_block_size": false,
+          "exceeds_max_new_tokens": false,
+          "generation_limit_reached": false
+        }
+      ]
+    },
+    {
+      "format": "plain",
+      "seed": 23,
+      "checkpoint": "/tmp/math-llm-sweep/128-10000/checkpoints/plain-23.pt",
+      "eval_id": {
+        "count": 2000,
+        "correct": 588,
+        "exact_match_accuracy": 0.294,
+        "well_formed": 2000,
+        "well_formed_rate": 1.0,
+        "exact_match_ci95": [
+          0.27444296982146754,
+          0.3143468826299437
+        ],
+        "well_formed_ci95": [
+          0.9980828823994873,
+          1.0
+        ],
+        "per_op": {
+          "add": {
+            "count": 500,
+            "correct": 5,
+            "well_formed": 500,
+            "failures": [
+              {
+                "question": "What is 887 + 797?",
+                "expected": 1684,
+                "predicted": 1650,
+                "output": " Add the two numbers. Answer: 1650"
+              },
+              {
+                "question": "What is 711 + 355?",
+                "expected": 1066,
+                "predicted": 1180,
+                "output": " Add the two numbers. Answer: 1180"
+              },
+              {
+                "question": "What is 277 + 880?",
+                "expected": 1157,
+                "predicted": 1150,
+                "output": " Add the two numbers. Answer: 1150"
+              },
+              {
+                "question": "What is 686 + 966?",
+                "expected": 1652,
+                "predicted": 1650,
+                "output": " Add the two numbers. Answer: 1650"
+              },
+              {
+                "question": "What is 483 + 448?",
+                "expected": 931,
+                "predicted": 855,
+                "output": " Add the two numbers. Answer: 855"
+              }
+            ],
+            "exact_match_accuracy": 0.01,
+            "well_formed_rate": 1.0,
+            "exact_match_ci95": [
+              0.004278690781520357,
+              0.023193435378764938
+            ],
+            "well_formed_ci95": [
+              0.9923753814690964,
+              0.9999999999999999
+            ]
+          },
+          "sub": {
+            "count": 500,
+            "correct": 11,
+            "well_formed": 500,
+            "failures": [
+              {
+                "question": "What is 850 - 579?",
+                "expected": 271,
+                "predicted": 305,
+                "output": " Subtract the second number. Answer: 305"
+              },
+              {
+                "question": "What is 612 - 161?",
+                "expected": 451,
+                "predicted": 523,
+                "output": " Subtract the second number. Answer: 523"
+              },
+              {
+                "question": "What is 836 - 186?",
+                "expected": 650,
+                "predicted": 755,
+                "output": " Subtract the second number. Answer: 755"
+              },
+              {
+                "question": "What is 50 - 47?",
+                "expected": 3,
+                "predicted": 16,
+                "output": " Subtract the second number. Answer: 16"
+              },
+              {
+                "question": "What is 696 - 456?",
+                "expected": 240,
+                "predicted": 135,
+                "output": " Subtract the second number. Answer: 135"
+              }
+            ],
+            "exact_match_accuracy": 0.022,
+            "well_formed_rate": 1.0,
+            "exact_match_ci95": [
+              0.01232788016714588,
+              0.03896125514839773
+            ],
+            "well_formed_ci95": [
+              0.9923753814690964,
+              0.9999999999999999
+            ]
+          },
+          "mul_digit": {
+            "count": 500,
+            "correct": 125,
+            "well_formed": 500,
+            "failures": [
+              {
+                "question": "What is 549 * 9?",
+                "expected": 4941,
+                "predicted": 5741,
+                "output": " Multiply the numbers. Answer: 5741"
+              },
+              {
+                "question": "What is 675 * 9?",
+                "expected": 6075,
+                "predicted": 6875,
+                "output": " Multiply the numbers. Answer: 6875"
+              },
+              {
+                "question": "What is 91 * 2?",
+                "expected": 182,
+                "predicted": 192,
+                "output": " Multiply the numbers. Answer: 192"
+              },
+              {
+                "question": "What is 93 * 9?",
+                "expected": 837,
+                "predicted": 877,
+                "output": " Multiply the numbers. Answer: 877"
+              },
+              {
+                "question": "What is 55 * 8?",
+                "expected": 440,
+                "predicted": 405,
+                "output": " Multiply the numbers. Answer: 405"
+              }
+            ],
+            "exact_match_accuracy": 0.25,
+            "well_formed_rate": 1.0,
+            "exact_match_ci95": [
+              0.21404787416427032,
+              0.28976443510118144
+            ],
+            "well_formed_ci95": [
+              0.9923753814690964,
+              0.9999999999999999
+            ]
+          },
+          "equation": {
+            "count": 500,
+            "correct": 447,
+            "well_formed": 500,
+            "failures": [
+              {
+                "question": "Solve for x: x + 6 = 96.",
+                "expected": 90,
+                "predicted": 80,
+                "output": " Subtract 6 from both sides. Answer: 80"
+              },
+              {
+                "question": "Solve for x: x + 4 = 93.",
+                "expected": 89,
+                "predicted": 85,
+                "output": " Subtract 4 from both sides. Answer: 85"
+              },
+              {
+                "question": "Solve for x: x + 8 = 16.",
+                "expected": 8,
+                "predicted": 7,
+                "output": " Subtract 8 from both sides. Answer: 7"
+              },
+              {
+                "question": "Solve for x: x + 7 = 306.",
+                "expected": 299,
+                "predicted": 399,
+                "output": " Subtract 7 from both sides. Answer: 399"
+              },
+              {
+                "question": "Solve for x: x + 8 = 408.",
+                "expected": 400,
+                "predicted": 300,
+                "output": " Subtract 8 from both sides. Answer: 300"
+              }
+            ],
+            "exact_match_accuracy": 0.894,
+            "well_formed_rate": 1.0,
+            "exact_match_ci95": [
+              0.8639484611321094,
+              0.9180433394655388
+            ],
+            "well_formed_ci95": [
+              0.9923753814690964,
+              0.9999999999999999
+            ]
+          }
+        }
+      },
+      "eval_ood": {
+        "count": 2000,
+        "correct": 0,
+        "exact_match_accuracy": 0.0,
+        "well_formed": 1226,
+        "well_formed_rate": 0.613,
+        "exact_match_ci95": [
+          0.0,
+          0.0019171176005129348
+        ],
+        "well_formed_ci95": [
+          0.5914562314474301,
+          0.6341104999748539
+        ],
+        "per_op": {
+          "add": {
+            "count": 500,
+            "correct": 0,
+            "well_formed": 456,
+            "failures": [
+              {
+                "question": "What is 4382 + 5511?",
+                "expected": 9893,
+                "predicted": 213,
+                "output": " the two numbers. Answer: 213"
+              },
+              {
+                "question": "What is 1738 + 1644?",
+                "expected": 3382,
+                "predicted": 857,
+                "output": " the two numbers. Answer: 857"
+              },
+              {
+                "question": "What is 6775 + 4496?",
+                "expected": 11271,
+                "predicted": 622,
+                "output": " the two numbers. Answer: 622"
+              },
+              {
+                "question": "What is 4261 + 7903?",
+                "expected": 12164,
+                "predicted": 126,
+                "output": " the two numbers. Answer: 126"
+              },
+              {
+                "question": "What is 4390 + 9268?",
+                "expected": 13658,
+                "predicted": null,
+                "output": " the two numbers. Answer: swer"
+              }
+            ],
+            "exact_match_accuracy": 0.0,
+            "well_formed_rate": 0.912,
+            "exact_match_ci95": [
+              0.0,
+              0.007624618530903363
+            ],
+            "well_formed_ci95": [
+              0.8839229514479334,
+              0.9337943628826022
+            ]
+          },
+          "sub": {
+            "count": 500,
+            "correct": 0,
+            "well_formed": 488,
+            "failures": [
+              {
+                "question": "What is 6910 - 1162?",
+                "expected": 5748,
+                "predicted": 60,
+                "output": " Subtracthe second number. Answer: 60"
+              },
+              {
+                "question": "What is 8295 - 4794?",
+                "expected": 3501,
+                "predicted": 3,
+                "output": " Subtracthe second number. Answer: 3"
+              },
+              {
+                "question": "What is 8409 - 1491?",
+                "expected": 6918,
+                "predicted": 3,
+                "output": " Subtracthe second number. Answer: 3"
+              },
+              {
+                "question": "What is 6337 - 2406?",
+                "expected": 3931,
+                "predicted": 1,
+                "output": " Subtracthe second number. Answer: 1"
+              },
+              {
+                "question": "What is 2364 - 1957?",
+                "expected": 407,
+                "predicted": 1,
+                "output": " Subtracthe second number. Answer: 1"
+              }
+            ],
+            "exact_match_accuracy": 0.0,
+            "well_formed_rate": 0.976,
+            "exact_match_ci95": [
+              0.0,
+              0.007624618530903363
+            ],
+            "well_formed_ci95": [
+              0.9585225403081018,
+              0.9862188228504781
+            ]
+          },
+          "mul_digit": {
+            "count": 500,
+            "correct": 0,
+            "well_formed": 90,
+            "failures": [
+              {
+                "question": "What is 9553 * 5?",
+                "expected": 47765,
+                "predicted": null,
+                "output": " 35"
+              },
+              {
+                "question": "What is 9816 * 6?",
+                "expected": 58896,
+                "predicted": null,
+                "output": " 68"
+              },
+              {
+                "question": "What is 2751 * 2?",
+                "expected": 5502,
+                "predicted": null,
+                "output": " 2"
+              },
+              {
+                "question": "What is 7540 * 6?",
+                "expected": 45240,
+                "predicted": null,
+                "output": " 0"
+              },
+              {
+                "question": "What is 1381 * 0?",
+                "expected": 0,
+                "predicted": null,
+                "output": " 1"
+              }
+            ],
+            "exact_match_accuracy": 0.0,
+            "well_formed_rate": 0.18,
+            "exact_match_ci95": [
+              0.0,
+              0.007624618530903363
+            ],
+            "well_formed_ci95": [
+              0.14880438031986262,
+              0.21607537553991554
+            ]
+          },
+          "equation": {
+            "count": 500,
+            "correct": 0,
+            "well_formed": 192,
+            "failures": [
+              {
+                "question": "Solve for x: x + 9 = 2857.",
+                "expected": 2848,
+                "predicted": 789,
+                "output": " Subtract 9 from both sides. Answer: 789"
+              },
+              {
+                "question": "Solve for x: x + 2 = 1251.",
+                "expected": 1249,
+                "predicted": 199,
+                "output": " Subtract 8 from both sides. Answer: 199"
+              },
+              {
+                "question": "Solve for x: x + 9 = 3925.",
+                "expected": 3916,
+                "predicted": null,
+                "output": " Subtract 9 from both sides. Answer27899"
+              },
+              {
+                "question": "Solve for x: x + 7 = 3636.",
+                "expected": 3629,
+                "predicted": 599,
+                "output": " Subtract 7 from both sides. Answer: 599"
+              },
+              {
+                "question": "Solve for x: x + 3 = 2353.",
+                "expected": 2350,
+                "predicted": 299,
+                "output": " Subtract 8 from both sides. Answer: 299"
+              }
+            ],
+            "exact_match_accuracy": 0.0,
+            "well_formed_rate": 0.384,
+            "exact_match_ci95": [
+              0.0,
+              0.007624618530903363
+            ],
+            "well_formed_ci95": [
+              0.34240693195467675,
+              0.42736197954449284
+            ]
+          }
+        }
+      },
+      "memorisation_sample": {
+        "count": 400,
+        "correct": 123,
+        "exact_match_accuracy": 0.3075,
+        "well_formed": 400,
+        "well_formed_rate": 1.0,
+        "exact_match_ci95": [
+          0.2642866432019798,
+          0.3543757234288972
+        ],
+        "well_formed_ci95": [
+          0.9904873594003194,
+          1.0
+        ],
+        "per_op": {
+          "add": {
+            "count": 100,
+            "correct": 3,
+            "well_formed": 100,
+            "failures": [
+              {
+                "question": "What is 33 + 270?",
+                "expected": 303,
+                "predicted": 305,
+                "output": " Add the two numbers. Answer: 305"
+              },
+              {
+                "question": "What is 444 + 564?",
+                "expected": 1008,
+                "predicted": 955,
+                "output": " Add the two numbers. Answer: 955"
+              },
+              {
+                "question": "What is 133 + 970?",
+                "expected": 1103,
+                "predicted": 1150,
+                "output": " Add the two numbers. Answer: 1150"
+              },
+              {
+                "question": "What is 263 + 600?",
+                "expected": 863,
+                "predicted": 805,
+                "output": " Add the two numbers. Answer: 805"
+              },
+              {
+                "question": "What is 209 + 140?",
+                "expected": 349,
+                "predicted": 348,
+                "output": " Add the two numbers. Answer: 348"
+              }
+            ],
+            "exact_match_accuracy": 0.03,
+            "well_formed_rate": 1.0,
+            "exact_match_ci95": [
+              0.010254338223414816,
+              0.08452078080402699
+            ],
+            "well_formed_ci95": [
+              0.9630051925239981,
+              0.9999999999999999
+            ]
+          },
+          "sub": {
+            "count": 100,
+            "correct": 2,
+            "well_formed": 100,
+            "failures": [
+              {
+                "question": "What is 981 - 442?",
+                "expected": 539,
+                "predicted": 451,
+                "output": " Subtract the second number. Answer: 451"
+              },
+              {
+                "question": "What is 881 - 807?",
+                "expected": 74,
+                "predicted": 25,
+                "output": " Subtract the second number. Answer: 25"
+              },
+              {
+                "question": "What is 908 - 159?",
+                "expected": 749,
+                "predicted": 851,
+                "output": " Subtract the second number. Answer: 851"
+              },
+              {
+                "question": "What is 595 - 565?",
+                "expected": 30,
+                "predicted": 16,
+                "output": " Subtract the second number. Answer: 16"
+              },
+              {
+                "question": "What is 77 - 16?",
+                "expected": 61,
+                "predicted": 51,
+                "output": " Subtract the second number. Answer: 51"
+              }
+            ],
+            "exact_match_accuracy": 0.02,
+            "well_formed_rate": 1.0,
+            "exact_match_ci95": [
+              0.005501852234968185,
+              0.07001316294199365
+            ],
+            "well_formed_ci95": [
+              0.9630051925239981,
+              0.9999999999999999
+            ]
+          },
+          "mul_digit": {
+            "count": 100,
+            "correct": 29,
+            "well_formed": 100,
+            "failures": [
+              {
+                "question": "What is 503 * 7?",
+                "expected": 3521,
+                "predicted": 3501,
+                "output": " Multiply the numbers. Answer: 3501"
+              },
+              {
+                "question": "What is 913 * 4?",
+                "expected": 3652,
+                "predicted": 3632,
+                "output": " Multiply the numbers. Answer: 3632"
+              },
+              {
+                "question": "What is 500 * 5?",
+                "expected": 2500,
+                "predicted": 2000,
+                "output": " Multiply the numbers. Answer: 2000"
+              },
+              {
+                "question": "What is 384 * 3?",
+                "expected": 1152,
+                "predicted": 1512,
+                "output": " Multiply the numbers. Answer: 1512"
+              },
+              {
+                "question": "What is 855 * 8?",
+                "expected": 6840,
+                "predicted": 6000,
+                "output": " Multiply the numbers. Answer: 6000"
+              }
+            ],
+            "exact_match_accuracy": 0.29,
+            "well_formed_rate": 1.0,
+            "exact_match_ci95": [
+              0.21014706973984146,
+              0.38539074940007934
+            ],
+            "well_formed_ci95": [
+              0.9630051925239981,
+              0.9999999999999999
+            ]
+          },
+          "equation": {
+            "count": 100,
+            "correct": 89,
+            "well_formed": 100,
+            "failures": [
+              {
+                "question": "Solve for x: x + 5 = 303.",
+                "expected": 298,
+                "predicted": 398,
+                "output": " Subtract 5 from both sides. Answer: 398"
+              },
+              {
+                "question": "Solve for x: x + 3 = 709.",
+                "expected": 706,
+                "predicted": 606,
+                "output": " Subtract 3 from both sides. Answer: 606"
+              },
+              {
+                "question": "Solve for x: x + 6 = 61.",
+                "expected": 55,
+                "predicted": 52,
+                "output": " Subtract 6 from both sides. Answer: 52"
+              },
+              {
+                "question": "Solve for x: x + 9 = 70.",
+                "expected": 61,
+                "predicted": 65,
+                "output": " Subtract 9 from both sides. Answer: 65"
+              },
+              {
+                "question": "Solve for x: x + 7 = 26.",
+                "expected": 19,
+                "predicted": 13,
+                "output": " Subtract 7 from both sides. Answer: 13"
+              }
+            ],
+            "exact_match_accuracy": 0.89,
+            "well_formed_rate": 1.0,
+            "exact_match_ci95": [
+              0.8136853697209698,
+              0.9374586804477487
+            ],
+            "well_formed_ci95": [
+              0.9630051925239981,
+              0.9999999999999999
+            ]
+          }
+        }
+      },
+      "memorisation_gap": {
+        "value": 0.013500000000000012,
+        "ci95": [
+          -0.03426389681034936,
+          0.06429183867893044
+        ],
+        "train_sample": 0.3075,
+        "heldout": 0.294
+      },
+      "training_curve": [
+        {
+          "step": 0,
+          "train": 3.9384669780731203,
+          "val": 3.9356385707855224
+        },
+        {
+          "step": 100,
+          "train": 1.0746129274368286,
+          "val": 1.0710102558135985
+        },
+        {
+          "step": 200,
+          "train": 0.28551384806632996,
+          "val": 0.2860853374004364
+        },
+        {
+          "step": 300,
+          "train": 0.24308198392391206,
+          "val": 0.23780424296855926
+        },
+        {
+          "step": 400,
+          "train": 0.2270255893468857,
+          "val": 0.22016396820545198
+        },
+        {
+          "step": 500,
+          "train": 0.2151779919862747,
+          "val": 0.21132883429527283
+        },
+        {
+          "step": 600,
+          "train": 0.19983178973197938,
+          "val": 0.20757961869239808
+        },
+        {
+          "step": 700,
+          "train": 0.18485912680625916,
+          "val": 0.19558877348899842
+        },
+        {
+          "step": 800,
+          "train": 0.17778692841529847,
+          "val": 0.18222277760505676
+        },
+        {
+          "step": 900,
+          "train": 0.17700696587562562,
+          "val": 0.1856522411108017
+        },
+        {
+          "step": 1000,
+          "train": 0.17404281795024873,
+          "val": 0.17238667607307434
+        },
+        {
+          "step": 1100,
+          "train": 0.1620829463005066,
+          "val": 0.1807313084602356
+        },
+        {
+          "step": 1200,
+          "train": 0.16840232014656067,
+          "val": 0.16756180822849273
+        },
+        {
+          "step": 1300,
+          "train": 0.1605057805776596,
+          "val": 0.16864323019981384
+        },
+        {
+          "step": 1400,
+          "train": 0.15392687022686005,
+          "val": 0.15765780210494995
+        },
+        {
+          "step": 1500,
+          "train": 0.1629203200340271,
+          "val": 0.16520538926124573
+        },
+        {
+          "step": 1600,
+          "train": 0.16127121150493623,
+          "val": 0.1556093782186508
+        },
+        {
+          "step": 1700,
+          "train": 0.1376746788620949,
+          "val": 0.14971644878387452
+        },
+        {
+          "step": 1800,
+          "train": 0.14530090093612671,
+          "val": 0.16740664541721345
+        },
+        {
+          "step": 1900,
+          "train": 0.13453117609024048,
+          "val": 0.15143260955810547
+        },
+        {
+          "step": 2000,
+          "train": 0.14141859114170074,
+          "val": 0.14622096717357635
+        },
+        {
+          "step": 2100,
+          "train": 0.1589649051427841,
+          "val": 0.13733185678720475
+        },
+        {
+          "step": 2200,
+          "train": 0.13939470052719116,
+          "val": 0.13976870179176332
+        },
+        {
+          "step": 2300,
+          "train": 0.14234044402837753,
+          "val": 0.13033692091703414
+        },
+        {
+          "step": 2400,
+          "train": 0.12937676459550856,
+          "val": 0.13563545793294907
+        },
+        {
+          "step": 2500,
+          "train": 0.13350740373134612,
+          "val": 0.1320787250995636
+        },
+        {
+          "step": 2600,
+          "train": 0.13271974623203278,
+          "val": 0.1415056109428406
+        },
+        {
+          "step": 2700,
+          "train": 0.13007184863090515,
+          "val": 0.14717205464839936
+        },
+        {
+          "step": 2800,
+          "train": 0.13654125183820726,
+          "val": 0.1451077789068222
+        },
+        {
+          "step": 2900,
+          "train": 0.127856482565403,
+          "val": 0.13532777428627013
+        },
+        {
+          "step": 3000,
+          "train": 0.1250072404742241,
+          "val": 0.13203639686107635
+        },
+        {
+          "step": 3100,
+          "train": 0.12212567180395126,
+          "val": 0.1328086957335472
+        },
+        {
+          "step": 3200,
+          "train": 0.12328007221221923,
+          "val": 0.13225709944963454
+        },
+        {
+          "step": 3300,
+          "train": 0.13031055778265,
+          "val": 0.12645484358072281
+        },
+        {
+          "step": 3400,
+          "train": 0.12046622484922409,
+          "val": 0.12664644569158554
+        },
+        {
+          "step": 3500,
+          "train": 0.11759834289550782,
+          "val": 0.13515622764825821
+        },
+        {
+          "step": 3600,
+          "train": 0.12125864326953888,
+          "val": 0.13586952686309814
+        },
+        {
+          "step": 3700,
+          "train": 0.12738416939973832,
+          "val": 0.11347638666629792
+        },
+        {
+          "step": 3800,
+          "train": 0.12112443298101425,
+          "val": 0.12713084518909454
+        },
+        {
+          "step": 3900,
+          "train": 0.12490765303373337,
+          "val": 0.1324227884411812
+        },
+        {
+          "step": 4000,
+          "train": 0.11605248898267746,
+          "val": 0.10816712230443955
+        },
+        {
+          "step": 4100,
+          "train": 0.10935988575220108,
+          "val": 0.12812157422304155
+        },
+        {
+          "step": 4200,
+          "train": 0.12162497043609619,
+          "val": 0.11644442230463029
+        },
+        {
+          "step": 4300,
+          "train": 0.10924856811761856,
+          "val": 0.12053993046283722
+        },
+        {
+          "step": 4400,
+          "train": 0.12272803783416748,
+          "val": 0.11102424412965775
+        },
+        {
+          "step": 4500,
+          "train": 0.11396006643772125,
+          "val": 0.11124773025512695
+        },
+        {
+          "step": 4600,
+          "train": 0.11792488247156144,
+          "val": 0.12574516385793685
+        },
+        {
+          "step": 4700,
+          "train": 0.11398122310638428,
+          "val": 0.11891707479953766
+        },
+        {
+          "step": 4800,
+          "train": 0.12156203836202621,
+          "val": 0.11732718944549561
+        },
+        {
+          "step": 4900,
+          "train": 0.11161623448133469,
+          "val": 0.11151589006185532
+        },
+        {
+          "step": 5000,
+          "train": 0.11825761198997498,
+          "val": 0.1336530089378357
+        },
+        {
+          "step": 5100,
+          "train": 0.11149817705154419,
+          "val": 0.11542066931724548
+        },
+        {
+          "step": 5200,
+          "train": 0.10110911577939988,
+          "val": 0.11032519191503525
+        },
+        {
+          "step": 5300,
+          "train": 0.10834059417247772,
+          "val": 0.11746358573436737
+        },
+        {
+          "step": 5400,
+          "train": 0.10243749320507049,
+          "val": 0.10280038118362426
+        },
+        {
+          "step": 5500,
+          "train": 0.1067305788397789,
+          "val": 0.12116086930036545
+        },
+        {
+          "step": 5600,
+          "train": 0.1128926545381546,
+          "val": 0.11434258818626404
+        },
+        {
+          "step": 5700,
+          "train": 0.11441914737224579,
+          "val": 0.1017054870724678
+        },
+        {
+          "step": 5800,
+          "train": 0.11454509943723679,
+          "val": 0.11459112465381623
+        },
+        {
+          "step": 5900,
+          "train": 0.10332520157098771,
+          "val": 0.11669574677944183
+        },
+        {
+          "step": 6000,
+          "train": 0.10073301941156387,
+          "val": 0.10846368670463562
+        },
+        {
+          "step": 6100,
+          "train": 0.10281910598278046,
+          "val": 0.1095578521490097
+        },
+        {
+          "step": 6200,
+          "train": 0.11057178974151612,
+          "val": 0.11594995558261871
+        },
+        {
+          "step": 6300,
+          "train": 0.10321325808763504,
+          "val": 0.10632656812667847
+        },
+        {
+          "step": 6400,
+          "train": 0.10768280327320098,
+          "val": 0.09357095062732697
+        },
+        {
+          "step": 6500,
+          "train": 0.0995195135474205,
+          "val": 0.12110295742750168
+        },
+        {
+          "step": 6600,
+          "train": 0.09222567528486252,
+          "val": 0.10735267251729966
+        },
+        {
+          "step": 6700,
+          "train": 0.10506272464990615,
+          "val": 0.1041950210928917
+        },
+        {
+          "step": 6800,
+          "train": 0.10603090077638626,
+          "val": 0.0964898258447647
+        },
+        {
+          "step": 6900,
+          "train": 0.11464265435934066,
+          "val": 0.10177478194236755
+        },
+        {
+          "step": 7000,
+          "train": 0.09731160402297974,
+          "val": 0.11849023103713989
+        },
+        {
+          "step": 7100,
+          "train": 0.11078066229820252,
+          "val": 0.09754934161901474
+        },
+        {
+          "step": 7200,
+          "train": 0.10236790776252747,
+          "val": 0.10370461046695709
+        },
+        {
+          "step": 7300,
+          "train": 0.10745801329612732,
+          "val": 0.10455268174409867
+        },
+        {
+          "step": 7400,
+          "train": 0.0881828397512436,
+          "val": 0.10664096623659133
+        },
+        {
+          "step": 7500,
+          "train": 0.09938728213310241,
+          "val": 0.11330513209104538
+        },
+        {
+          "step": 7600,
+          "train": 0.08758541494607926,
+          "val": 0.10186218917369842
+        },
+        {
+          "step": 7700,
+          "train": 0.08936440944671631,
+          "val": 0.09878652542829514
+        },
+        {
+          "step": 7800,
+          "train": 0.1081454798579216,
+          "val": 0.09847198575735092
+        },
+        {
+          "step": 7900,
+          "train": 0.09209574311971665,
+          "val": 0.11683279126882554
+        },
+        {
+          "step": 8000,
+          "train": 0.09419845193624496,
+          "val": 0.10558426678180695
+        },
+        {
+          "step": 8100,
+          "train": 0.09345525354146958,
+          "val": 0.09827261865139007
+        },
+        {
+          "step": 8200,
+          "train": 0.0976649358868599,
+          "val": 0.10673456788063049
+        },
+        {
+          "step": 8300,
+          "train": 0.09161407500505447,
+          "val": 0.10919239521026611
+        },
+        {
+          "step": 8400,
+          "train": 0.08331100791692733,
+          "val": 0.08845399469137191
+        },
+        {
+          "step": 8500,
+          "train": 0.09086809605360031,
+          "val": 0.11151559948921204
+        },
+        {
+          "step": 8600,
+          "train": 0.10245576351881028,
+          "val": 0.09625823199748992
+        },
+        {
+          "step": 8700,
+          "train": 0.09076800048351288,
+          "val": 0.10274935960769653
+        },
+        {
+          "step": 8800,
+          "train": 0.09147736132144928,
+          "val": 0.11588512361049652
+        },
+        {
+          "step": 8900,
+          "train": 0.11141266822814941,
+          "val": 0.11414936780929566
+        },
+        {
+          "step": 9000,
+          "train": 0.09946692734956741,
+          "val": 0.09819640070199967
+        },
+        {
+          "step": 9100,
+          "train": 0.08792080581188202,
+          "val": 0.09567979276180268
+        },
+        {
+          "step": 9200,
+          "train": 0.08335993438959122,
+          "val": 0.11032728403806687
+        },
+        {
+          "step": 9300,
+          "train": 0.09202544987201691,
+          "val": 0.10290784537792205
+        },
+        {
+          "step": 9400,
+          "train": 0.08433586508035659,
+          "val": 0.10660960525274277
+        },
+        {
+          "step": 9500,
+          "train": 0.09650181606411934,
+          "val": 0.09828227460384369
+        },
+        {
+          "step": 9600,
+          "train": 0.10047302544116973,
+          "val": 0.09085319638252258
+        },
+        {
+          "step": 9700,
+          "train": 0.0884597972035408,
+          "val": 0.09837245643138885
+        },
+        {
+          "step": 9800,
+          "train": 0.09861620217561722,
+          "val": 0.10119374990463256
+        },
+        {
+          "step": 9900,
+          "train": 0.09262457340955735,
+          "val": 0.08811340183019638
+        },
+        {
+          "step": 10000,
+          "train": 0.08519819527864456,
+          "val": 0.10152826309204102
+        }
+      ],
+      "teacher_forced_answer_digit_accuracy": {
+        "train": {
+          "correct": 16123,
+          "count": 27792,
+          "accuracy": 0.5801309729418538
+        },
+        "eval_id": {
+          "correct": 3439,
+          "count": 6171,
+          "accuracy": 0.5572840706530546
+        }
+      },
+      "baselines": {
+        "eval_id": {
+          "lookup_table": {
+            "count": 2000,
+            "correct": 0,
+            "exact_match_accuracy": 0.0,
+            "well_formed": 0,
+            "well_formed_rate": 0.0,
+            "exact_match_ci95": [
+              0.0,
+              0.0019171176005129348
+            ],
+            "well_formed_ci95": [
+              0.0,
+              0.0019171176005129348
+            ],
+            "per_op": {
+              "add": {
+                "count": 500,
+                "correct": 0,
+                "well_formed": 0,
+                "failures": [
+                  {
+                    "question": "What is 887 + 797?",
+                    "expected": 1684,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 711 + 355?",
+                    "expected": 1066,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 277 + 880?",
+                    "expected": 1157,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 686 + 966?",
+                    "expected": 1652,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 483 + 448?",
+                    "expected": 931,
+                    "predicted": null,
+                    "output": ""
+                  }
+                ],
+                "exact_match_accuracy": 0.0,
+                "well_formed_rate": 0.0,
+                "exact_match_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ],
+                "well_formed_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ]
+              },
+              "sub": {
+                "count": 500,
+                "correct": 0,
+                "well_formed": 0,
+                "failures": [
+                  {
+                    "question": "What is 850 - 579?",
+                    "expected": 271,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 612 - 161?",
+                    "expected": 451,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 836 - 186?",
+                    "expected": 650,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 50 - 47?",
+                    "expected": 3,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 696 - 456?",
+                    "expected": 240,
+                    "predicted": null,
+                    "output": ""
+                  }
+                ],
+                "exact_match_accuracy": 0.0,
+                "well_formed_rate": 0.0,
+                "exact_match_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ],
+                "well_formed_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ]
+              },
+              "mul_digit": {
+                "count": 500,
+                "correct": 0,
+                "well_formed": 0,
+                "failures": [
+                  {
+                    "question": "What is 236 * 1?",
+                    "expected": 236,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 549 * 9?",
+                    "expected": 4941,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 691 * 0?",
+                    "expected": 0,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 675 * 9?",
+                    "expected": 6075,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 800 * 0?",
+                    "expected": 0,
+                    "predicted": null,
+                    "output": ""
+                  }
+                ],
+                "exact_match_accuracy": 0.0,
+                "well_formed_rate": 0.0,
+                "exact_match_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ],
+                "well_formed_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ]
+              },
+              "equation": {
+                "count": 500,
+                "correct": 0,
+                "well_formed": 0,
+                "failures": [
+                  {
+                    "question": "Solve for x: x + 6 = 96.",
+                    "expected": 90,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "Solve for x: x + 4 = 266.",
+                    "expected": 262,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "Solve for x: x + 4 = 424.",
+                    "expected": 420,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "Solve for x: x + 7 = 118.",
+                    "expected": 111,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "Solve for x: x + 4 = 93.",
+                    "expected": 89,
+                    "predicted": null,
+                    "output": ""
+                  }
+                ],
+                "exact_match_accuracy": 0.0,
+                "well_formed_rate": 0.0,
+                "exact_match_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ],
+                "well_formed_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ]
+              }
+            }
+          },
+          "character_5gram": {
+            "count": 2000,
+            "correct": 0,
+            "exact_match_accuracy": 0.0,
+            "well_formed": 0,
+            "well_formed_rate": 0.0,
+            "exact_match_ci95": [
+              0.0,
+              0.0019171176005129348
+            ],
+            "well_formed_ci95": [
+              0.0,
+              0.0019171176005129348
+            ],
+            "per_op": {
+              "add": {
+                "count": 500,
+                "correct": 0,
+                "well_formed": 0,
+                "failures": [
+                  {
+                    "question": "What is 887 + 797?",
+                    "expected": 1684,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 711 + 355?",
+                    "expected": 1066,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 277 + 880?",
+                    "expected": 1157,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 686 + 966?",
+                    "expected": 1652,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 483 + 448?",
+                    "expected": 931,
+                    "predicted": null,
+                    "output": ""
+                  }
+                ],
+                "exact_match_accuracy": 0.0,
+                "well_formed_rate": 0.0,
+                "exact_match_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ],
+                "well_formed_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ]
+              },
+              "sub": {
+                "count": 500,
+                "correct": 0,
+                "well_formed": 0,
+                "failures": [
+                  {
+                    "question": "What is 850 - 579?",
+                    "expected": 271,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 612 - 161?",
+                    "expected": 451,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 836 - 186?",
+                    "expected": 650,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 50 - 47?",
+                    "expected": 3,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 696 - 456?",
+                    "expected": 240,
+                    "predicted": null,
+                    "output": ""
+                  }
+                ],
+                "exact_match_accuracy": 0.0,
+                "well_formed_rate": 0.0,
+                "exact_match_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ],
+                "well_formed_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ]
+              },
+              "mul_digit": {
+                "count": 500,
+                "correct": 0,
+                "well_formed": 0,
+                "failures": [
+                  {
+                    "question": "What is 236 * 1?",
+                    "expected": 236,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 549 * 9?",
+                    "expected": 4941,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 691 * 0?",
+                    "expected": 0,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 675 * 9?",
+                    "expected": 6075,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 800 * 0?",
+                    "expected": 0,
+                    "predicted": null,
+                    "output": ""
+                  }
+                ],
+                "exact_match_accuracy": 0.0,
+                "well_formed_rate": 0.0,
+                "exact_match_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ],
+                "well_formed_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ]
+              },
+              "equation": {
+                "count": 500,
+                "correct": 0,
+                "well_formed": 0,
+                "failures": [
+                  {
+                    "question": "Solve for x: x + 6 = 96.",
+                    "expected": 90,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "Solve for x: x + 4 = 266.",
+                    "expected": 262,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "Solve for x: x + 4 = 424.",
+                    "expected": 420,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "Solve for x: x + 7 = 118.",
+                    "expected": 111,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "Solve for x: x + 4 = 93.",
+                    "expected": 89,
+                    "predicted": null,
+                    "output": ""
+                  }
+                ],
+                "exact_match_accuracy": 0.0,
+                "well_formed_rate": 0.0,
+                "exact_match_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ],
+                "well_formed_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ]
+              }
+            }
+          }
+        },
+        "eval_ood": {
+          "lookup_table": {
+            "count": 2000,
+            "correct": 0,
+            "exact_match_accuracy": 0.0,
+            "well_formed": 0,
+            "well_formed_rate": 0.0,
+            "exact_match_ci95": [
+              0.0,
+              0.0019171176005129348
+            ],
+            "well_formed_ci95": [
+              0.0,
+              0.0019171176005129348
+            ],
+            "per_op": {
+              "add": {
+                "count": 500,
+                "correct": 0,
+                "well_formed": 0,
+                "failures": [
+                  {
+                    "question": "What is 4382 + 5511?",
+                    "expected": 9893,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 1738 + 1644?",
+                    "expected": 3382,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 6775 + 4496?",
+                    "expected": 11271,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 4261 + 7903?",
+                    "expected": 12164,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 4390 + 9268?",
+                    "expected": 13658,
+                    "predicted": null,
+                    "output": ""
+                  }
+                ],
+                "exact_match_accuracy": 0.0,
+                "well_formed_rate": 0.0,
+                "exact_match_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ],
+                "well_formed_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ]
+              },
+              "sub": {
+                "count": 500,
+                "correct": 0,
+                "well_formed": 0,
+                "failures": [
+                  {
+                    "question": "What is 6910 - 1162?",
+                    "expected": 5748,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 8295 - 4794?",
+                    "expected": 3501,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 8409 - 1491?",
+                    "expected": 6918,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 6337 - 2406?",
+                    "expected": 3931,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 2364 - 1957?",
+                    "expected": 407,
+                    "predicted": null,
+                    "output": ""
+                  }
+                ],
+                "exact_match_accuracy": 0.0,
+                "well_formed_rate": 0.0,
+                "exact_match_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ],
+                "well_formed_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ]
+              },
+              "mul_digit": {
+                "count": 500,
+                "correct": 0,
+                "well_formed": 0,
+                "failures": [
+                  {
+                    "question": "What is 9553 * 5?",
+                    "expected": 47765,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 9816 * 6?",
+                    "expected": 58896,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 2751 * 2?",
+                    "expected": 5502,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 7540 * 6?",
+                    "expected": 45240,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 1381 * 0?",
+                    "expected": 0,
+                    "predicted": null,
+                    "output": ""
+                  }
+                ],
+                "exact_match_accuracy": 0.0,
+                "well_formed_rate": 0.0,
+                "exact_match_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ],
+                "well_formed_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ]
+              },
+              "equation": {
+                "count": 500,
+                "correct": 0,
+                "well_formed": 0,
+                "failures": [
+                  {
+                    "question": "Solve for x: x + 9 = 2857.",
+                    "expected": 2848,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "Solve for x: x + 2 = 1251.",
+                    "expected": 1249,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "Solve for x: x + 9 = 3925.",
+                    "expected": 3916,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "Solve for x: x + 7 = 3636.",
+                    "expected": 3629,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "Solve for x: x + 3 = 2353.",
+                    "expected": 2350,
+                    "predicted": null,
+                    "output": ""
+                  }
+                ],
+                "exact_match_accuracy": 0.0,
+                "well_formed_rate": 0.0,
+                "exact_match_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ],
+                "well_formed_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ]
+              }
+            }
+          },
+          "character_5gram": {
+            "count": 2000,
+            "correct": 0,
+            "exact_match_accuracy": 0.0,
+            "well_formed": 0,
+            "well_formed_rate": 0.0,
+            "exact_match_ci95": [
+              0.0,
+              0.0019171176005129348
+            ],
+            "well_formed_ci95": [
+              0.0,
+              0.0019171176005129348
+            ],
+            "per_op": {
+              "add": {
+                "count": 500,
+                "correct": 0,
+                "well_formed": 0,
+                "failures": [
+                  {
+                    "question": "What is 4382 + 5511?",
+                    "expected": 9893,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 1738 + 1644?",
+                    "expected": 3382,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 6775 + 4496?",
+                    "expected": 11271,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 4261 + 7903?",
+                    "expected": 12164,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 4390 + 9268?",
+                    "expected": 13658,
+                    "predicted": null,
+                    "output": ""
+                  }
+                ],
+                "exact_match_accuracy": 0.0,
+                "well_formed_rate": 0.0,
+                "exact_match_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ],
+                "well_formed_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ]
+              },
+              "sub": {
+                "count": 500,
+                "correct": 0,
+                "well_formed": 0,
+                "failures": [
+                  {
+                    "question": "What is 6910 - 1162?",
+                    "expected": 5748,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 8295 - 4794?",
+                    "expected": 3501,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 8409 - 1491?",
+                    "expected": 6918,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 6337 - 2406?",
+                    "expected": 3931,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 2364 - 1957?",
+                    "expected": 407,
+                    "predicted": null,
+                    "output": ""
+                  }
+                ],
+                "exact_match_accuracy": 0.0,
+                "well_formed_rate": 0.0,
+                "exact_match_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ],
+                "well_formed_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ]
+              },
+              "mul_digit": {
+                "count": 500,
+                "correct": 0,
+                "well_formed": 0,
+                "failures": [
+                  {
+                    "question": "What is 9553 * 5?",
+                    "expected": 47765,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 9816 * 6?",
+                    "expected": 58896,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 2751 * 2?",
+                    "expected": 5502,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 7540 * 6?",
+                    "expected": 45240,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 1381 * 0?",
+                    "expected": 0,
+                    "predicted": null,
+                    "output": ""
+                  }
+                ],
+                "exact_match_accuracy": 0.0,
+                "well_formed_rate": 0.0,
+                "exact_match_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ],
+                "well_formed_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ]
+              },
+              "equation": {
+                "count": 500,
+                "correct": 0,
+                "well_formed": 0,
+                "failures": [
+                  {
+                    "question": "Solve for x: x + 9 = 2857.",
+                    "expected": 2848,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "Solve for x: x + 2 = 1251.",
+                    "expected": 1249,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "Solve for x: x + 9 = 3925.",
+                    "expected": 3916,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "Solve for x: x + 7 = 3636.",
+                    "expected": 3629,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "Solve for x: x + 3 = 2353.",
+                    "expected": 2350,
+                    "predicted": null,
+                    "output": ""
+                  }
+                ],
+                "exact_match_accuracy": 0.0,
+                "well_formed_rate": 0.0,
+                "exact_match_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ],
+                "well_formed_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "format": "plain",
+      "seed": 37,
+      "checkpoint": "/tmp/math-llm-sweep/128-10000/checkpoints/plain-37.pt",
+      "eval_id": {
+        "count": 2000,
+        "correct": 478,
+        "exact_match_accuracy": 0.239,
+        "well_formed": 2000,
+        "well_formed_rate": 1.0,
+        "exact_match_ci95": [
+          0.22082059789074582,
+          0.2581801374967219
+        ],
+        "well_formed_ci95": [
+          0.9980828823994873,
+          1.0
+        ],
+        "per_op": {
+          "add": {
+            "count": 500,
+            "correct": 3,
+            "well_formed": 500,
+            "failures": [
+              {
+                "question": "What is 887 + 797?",
+                "expected": 1684,
+                "predicted": 1651,
+                "output": " Add the two numbers. Answer: 1651"
+              },
+              {
+                "question": "What is 711 + 355?",
+                "expected": 1066,
+                "predicted": 1151,
+                "output": " Add the two numbers. Answer: 1151"
+              },
+              {
+                "question": "What is 277 + 880?",
+                "expected": 1157,
+                "predicted": 1151,
+                "output": " Add the two numbers. Answer: 1151"
+              },
+              {
+                "question": "What is 686 + 966?",
+                "expected": 1652,
+                "predicted": 1651,
+                "output": " Add the two numbers. Answer: 1651"
+              },
+              {
+                "question": "What is 483 + 448?",
+                "expected": 931,
+                "predicted": 950,
+                "output": " Add the two numbers. Answer: 950"
+              }
+            ],
+            "exact_match_accuracy": 0.006,
+            "well_formed_rate": 1.0,
+            "exact_match_ci95": [
+              0.002042559297638913,
+              0.017490563810893606
+            ],
+            "well_formed_ci95": [
+              0.9923753814690964,
+              0.9999999999999999
+            ]
+          },
+          "sub": {
+            "count": 500,
+            "correct": 2,
+            "well_formed": 500,
+            "failures": [
+              {
+                "question": "What is 850 - 579?",
+                "expected": 271,
+                "predicted": 355,
+                "output": " Subtract the second number. Answer: 355"
+              },
+              {
+                "question": "What is 612 - 161?",
+                "expected": 451,
+                "predicted": 455,
+                "output": " Subtract the second number. Answer: 455"
+              },
+              {
+                "question": "What is 836 - 186?",
+                "expected": 650,
+                "predicted": 655,
+                "output": " Subtract the second number. Answer: 655"
+              },
+              {
+                "question": "What is 50 - 47?",
+                "expected": 3,
+                "predicted": 2,
+                "output": " Subtract the second number. Answer: 2"
+              },
+              {
+                "question": "What is 696 - 456?",
+                "expected": 240,
+                "predicted": 255,
+                "output": " Subtract the second number. Answer: 255"
+              }
+            ],
+            "exact_match_accuracy": 0.004,
+            "well_formed_rate": 1.0,
+            "exact_match_ci95": [
+              0.0010976075412372681,
+              0.014466014041418871
+            ],
+            "well_formed_ci95": [
+              0.9923753814690964,
+              0.9999999999999999
+            ]
+          },
+          "mul_digit": {
+            "count": 500,
+            "correct": 136,
+            "well_formed": 500,
+            "failures": [
+              {
+                "question": "What is 549 * 9?",
+                "expected": 4941,
+                "predicted": 5751,
+                "output": " Multiply the numbers. Answer: 5751"
+              },
+              {
+                "question": "What is 675 * 9?",
+                "expected": 6075,
+                "predicted": 5175,
+                "output": " Multiply the numbers. Answer: 5175"
+              },
+              {
+                "question": "What is 91 * 2?",
+                "expected": 182,
+                "predicted": 128,
+                "output": " Multiply the numbers. Answer: 128"
+              },
+              {
+                "question": "What is 93 * 9?",
+                "expected": 837,
+                "predicted": 877,
+                "output": " Multiply the numbers. Answer: 877"
+              },
+              {
+                "question": "What is 55 * 8?",
+                "expected": 440,
+                "predicted": 400,
+                "output": " Multiply the numbers. Answer: 400"
+              }
+            ],
+            "exact_match_accuracy": 0.272,
+            "well_formed_rate": 1.0,
+            "exact_match_ci95": [
+              0.2348434449332605,
+              0.3126333811168315
+            ],
+            "well_formed_ci95": [
+              0.9923753814690964,
+              0.9999999999999999
+            ]
+          },
+          "equation": {
+            "count": 500,
+            "correct": 337,
+            "well_formed": 500,
+            "failures": [
+              {
+                "question": "Solve for x: x + 6 = 96.",
+                "expected": 90,
+                "predicted": 95,
+                "output": " Subtract 6 from both sides. Answer: 95"
+              },
+              {
+                "question": "Solve for x: x + 4 = 424.",
+                "expected": 420,
+                "predicted": 411,
+                "output": " Subtract 4 from both sides. Answer: 411"
+              },
+              {
+                "question": "Solve for x: x + 4 = 93.",
+                "expected": 89,
+                "predicted": 85,
+                "output": " Subtract 4 from both sides. Answer: 85"
+              },
+              {
+                "question": "Solve for x: x + 8 = 16.",
+                "expected": 8,
+                "predicted": 7,
+                "output": " Subtract 8 from both sides. Answer: 7"
+              },
+              {
+                "question": "Solve for x: x + 8 = 408.",
+                "expected": 400,
+                "predicted": 401,
+                "output": " Subtract 8 from both sides. Answer: 401"
+              }
+            ],
+            "exact_match_accuracy": 0.674,
+            "well_formed_rate": 1.0,
+            "exact_match_ci95": [
+              0.6317212496204101,
+              0.7136253831308357
+            ],
+            "well_formed_ci95": [
+              0.9923753814690964,
+              0.9999999999999999
+            ]
+          }
+        }
+      },
+      "eval_ood": {
+        "count": 2000,
+        "correct": 0,
+        "exact_match_accuracy": 0.0,
+        "well_formed": 1635,
+        "well_formed_rate": 0.8175,
+        "exact_match_ci95": [
+          0.0,
+          0.0019171176005129348
+        ],
+        "well_formed_ci95": [
+          0.799968181254557,
+          0.8338144490691174
+        ],
+        "per_op": {
+          "add": {
+            "count": 500,
+            "correct": 0,
+            "well_formed": 318,
+            "failures": [
+              {
+                "question": "What is 4382 + 5511?",
+                "expected": 9893,
+                "predicted": 330,
+                "output": " A the Anumbers. Answer: Answer: 330"
+              },
+              {
+                "question": "What is 1738 + 1644?",
+                "expected": 3382,
+                "predicted": 1105,
+                "output": " A the two numbers. Answer: 1105"
+              },
+              {
+                "question": "What is 6775 + 4496?",
+                "expected": 11271,
+                "predicted": 68,
+                "output": " the two numbers. Answer: 68"
+              },
+              {
+                "question": "What is 4261 + 7903?",
+                "expected": 12164,
+                "predicted": 700,
+                "output": " A the two numbers. Answer: 700"
+              },
+              {
+                "question": "What is 4390 + 9268?",
+                "expected": 13658,
+                "predicted": 857,
+                "output": " A the two numbers. Answer: 857"
+              }
+            ],
+            "exact_match_accuracy": 0.0,
+            "well_formed_rate": 0.636,
+            "exact_match_ci95": [
+              0.0,
+              0.007624618530903363
+            ],
+            "well_formed_ci95": [
+              0.5929368106752564,
+              0.676989293084338
+            ]
+          },
+          "sub": {
+            "count": 500,
+            "correct": 0,
+            "well_formed": 374,
+            "failures": [
+              {
+                "question": "What is 6910 - 1162?",
+                "expected": 5748,
+                "predicted": 55,
+                "output": " Subtracthe second number. Answer: 55"
+              },
+              {
+                "question": "What is 8295 - 4794?",
+                "expected": 3501,
+                "predicted": 830,
+                "output": " tract the second number. Answer: 830"
+              },
+              {
+                "question": "What is 8409 - 1491?",
+                "expected": 6918,
+                "predicted": null,
+                "output": " trac Sumberseconswer. Answ30"
+              },
+              {
+                "question": "What is 6337 - 2406?",
+                "expected": 3931,
+                "predicted": 500,
+                "output": " Subthe sweracond number. Answer: 500"
+              },
+              {
+                "question": "What is 2364 - 1957?",
+                "expected": 407,
+                "predicted": 117,
+                "output": " Subthe sweracond number. Answer: 117"
+              }
+            ],
+            "exact_match_accuracy": 0.0,
+            "well_formed_rate": 0.748,
+            "exact_match_ci95": [
+              0.0,
+              0.007624618530903363
+            ],
+            "well_formed_ci95": [
+              0.7081514126701541,
+              0.7840667765385178
+            ]
+          },
+          "mul_digit": {
+            "count": 500,
+            "correct": 0,
+            "well_formed": 500,
+            "failures": [
+              {
+                "question": "What is 9553 * 5?",
+                "expected": 47765,
+                "predicted": 1500,
+                "output": " Multiply the numbers. Answer: 1500"
+              },
+              {
+                "question": "What is 9816 * 6?",
+                "expected": 58896,
+                "predicted": 1955,
+                "output": " Multiply the numbers. Answer: 1955"
+              },
+              {
+                "question": "What is 2751 * 2?",
+                "expected": 5502,
+                "predicted": 451,
+                "output": " Multiply the numbers. Answer: 451"
+              },
+              {
+                "question": "What is 7540 * 6?",
+                "expected": 45240,
+                "predicted": 1451,
+                "output": " Multiply the numbers. Answer: 1451"
+              },
+              {
+                "question": "What is 1381 * 0?",
+                "expected": 0,
+                "predicted": 35,
+                "output": " Multiply the numbers. Answer: 35"
+              }
+            ],
+            "exact_match_accuracy": 0.0,
+            "well_formed_rate": 1.0,
+            "exact_match_ci95": [
+              0.0,
+              0.007624618530903363
+            ],
+            "well_formed_ci95": [
+              0.9923753814690964,
+              0.9999999999999999
+            ]
+          },
+          "equation": {
+            "count": 500,
+            "correct": 0,
+            "well_formed": 443,
+            "failures": [
+              {
+                "question": "Solve for x: x + 9 = 2857.",
+                "expected": 2848,
+                "predicted": 889,
+                "output": " Subtract 9 from both sides. Answer: 889"
+              },
+              {
+                "question": "Solve for x: x + 2 = 1251.",
+                "expected": 1249,
+                "predicted": 139,
+                "output": " Subtract 2 from both sides. Answer: 139"
+              },
+              {
+                "question": "Solve for x: x + 9 = 3925.",
+                "expected": 3916,
+                "predicted": 996,
+                "output": " Subtract 9 from both sides. Answer: 996"
+              },
+              {
+                "question": "Solve for x: x + 7 = 3636.",
+                "expected": 3629,
+                "predicted": 565,
+                "output": " Subtract 7 from both sides. Answer: 565"
+              },
+              {
+                "question": "Solve for x: x + 3 = 2353.",
+                "expected": 2350,
+                "predicted": 226,
+                "output": " Subtract 3 from both sides. Answer: 226"
+              }
+            ],
+            "exact_match_accuracy": 0.0,
+            "well_formed_rate": 0.886,
+            "exact_match_ci95": [
+              0.0,
+              0.007624618530903363
+            ],
+            "well_formed_ci95": [
+              0.8551502882823536,
+              0.9109635062117889
+            ]
+          }
+        }
+      },
+      "memorisation_sample": {
+        "count": 400,
+        "correct": 101,
+        "exact_match_accuracy": 0.2525,
+        "well_formed": 400,
+        "well_formed_rate": 1.0,
+        "exact_match_ci95": [
+          0.21241625232287653,
+          0.2972925047739654
+        ],
+        "well_formed_ci95": [
+          0.9904873594003194,
+          1.0
+        ],
+        "per_op": {
+          "add": {
+            "count": 100,
+            "correct": 3,
+            "well_formed": 100,
+            "failures": [
+              {
+                "question": "What is 727 + 310?",
+                "expected": 1037,
+                "predicted": 1051,
+                "output": " Add the two numbers. Answer: 1051"
+              },
+              {
+                "question": "What is 274 + 168?",
+                "expected": 442,
+                "predicted": 455,
+                "output": " Add the two numbers. Answer: 455"
+              },
+              {
+                "question": "What is 508 + 303?",
+                "expected": 811,
+                "predicted": 810,
+                "output": " Add the two numbers. Answer: 810"
+              },
+              {
+                "question": "What is 488 + 264?",
+                "expected": 752,
+                "predicted": 755,
+                "output": " Add the two numbers. Answer: 755"
+              },
+              {
+                "question": "What is 897 + 650?",
+                "expected": 1547,
+                "predicted": 1505,
+                "output": " Add the two numbers. Answer: 1505"
+              }
+            ],
+            "exact_match_accuracy": 0.03,
+            "well_formed_rate": 1.0,
+            "exact_match_ci95": [
+              0.010254338223414816,
+              0.08452078080402699
+            ],
+            "well_formed_ci95": [
+              0.9630051925239981,
+              0.9999999999999999
+            ]
+          },
+          "sub": {
+            "count": 100,
+            "correct": 1,
+            "well_formed": 100,
+            "failures": [
+              {
+                "question": "What is 8 - 4?",
+                "expected": 4,
+                "predicted": 3,
+                "output": " Subtract the second number. Answer: 3"
+              },
+              {
+                "question": "What is 934 - 526?",
+                "expected": 408,
+                "predicted": 355,
+                "output": " Subtract the second number. Answer: 355"
+              },
+              {
+                "question": "What is 806 - 161?",
+                "expected": 645,
+                "predicted": 655,
+                "output": " Subtract the second number. Answer: 655"
+              },
+              {
+                "question": "What is 611 - 323?",
+                "expected": 288,
+                "predicted": 455,
+                "output": " Subtract the second number. Answer: 455"
+              },
+              {
+                "question": "What is 512 - 204?",
+                "expected": 308,
+                "predicted": 317,
+                "output": " Subtract the second number. Answer: 317"
+              }
+            ],
+            "exact_match_accuracy": 0.01,
+            "well_formed_rate": 1.0,
+            "exact_match_ci95": [
+              0.0017673865655472645,
+              0.0544875247609346
+            ],
+            "well_formed_ci95": [
+              0.9630051925239981,
+              0.9999999999999999
+            ]
+          },
+          "mul_digit": {
+            "count": 100,
+            "correct": 23,
+            "well_formed": 100,
+            "failures": [
+              {
+                "question": "What is 678 * 9?",
+                "expected": 6102,
+                "predicted": 5152,
+                "output": " Multiply the numbers. Answer: 5152"
+              },
+              {
+                "question": "What is 855 * 4?",
+                "expected": 3420,
+                "predicted": 3000,
+                "output": " Multiply the numbers. Answer: 3000"
+              },
+              {
+                "question": "What is 845 * 2?",
+                "expected": 1690,
+                "predicted": 1600,
+                "output": " Multiply the numbers. Answer: 1600"
+              },
+              {
+                "question": "What is 915 * 3?",
+                "expected": 2745,
+                "predicted": 2755,
+                "output": " Multiply the numbers. Answer: 2755"
+              },
+              {
+                "question": "What is 458 * 2?",
+                "expected": 916,
+                "predicted": 806,
+                "output": " Multiply the numbers. Answer: 806"
+              }
+            ],
+            "exact_match_accuracy": 0.23,
+            "well_formed_rate": 1.0,
+            "exact_match_ci95": [
+              0.15843154746876406,
+              0.32154564856827694
+            ],
+            "well_formed_ci95": [
+              0.9630051925239981,
+              0.9999999999999999
+            ]
+          },
+          "equation": {
+            "count": 100,
+            "correct": 74,
+            "well_formed": 100,
+            "failures": [
+              {
+                "question": "Solve for x: x + 4 = 975.",
+                "expected": 971,
+                "predicted": 961,
+                "output": " Subtract 4 from both sides. Answer: 961"
+              },
+              {
+                "question": "Solve for x: x + 1 = 211.",
+                "expected": 210,
+                "predicted": 209,
+                "output": " Subtract 1 from both sides. Answer: 209"
+              },
+              {
+                "question": "Solve for x: x + 1 = 102.",
+                "expected": 101,
+                "predicted": 191,
+                "output": " Subtract 1 from both sides. Answer: 191"
+              },
+              {
+                "question": "Solve for x: x + 3 = 674.",
+                "expected": 671,
+                "predicted": 661,
+                "output": " Subtract 3 from both sides. Answer: 661"
+              },
+              {
+                "question": "Solve for x: x + 2 = 54.",
+                "expected": 52,
+                "predicted": 50,
+                "output": " Subtract 2 from both sides. Answer: 50"
+              }
+            ],
+            "exact_match_accuracy": 0.74,
+            "well_formed_rate": 1.0,
+            "exact_match_ci95": [
+              0.6462882736813838,
+              0.8159542187301354
+            ],
+            "well_formed_ci95": [
+              0.9630051925239981,
+              0.9999999999999999
+            ]
+          }
+        }
+      },
+      "memorisation_gap": {
+        "value": 0.013500000000000012,
+        "ci95": [
+          -0.030936297125620835,
+          0.061841070995331385
+        ],
+        "train_sample": 0.2525,
+        "heldout": 0.239
+      },
+      "training_curve": [
+        {
+          "step": 0,
+          "train": 3.946898078918457,
+          "val": 3.948113298416138
+        },
+        {
+          "step": 100,
+          "train": 1.1469671249389648,
+          "val": 1.1787533283233642
+        },
+        {
+          "step": 200,
+          "train": 0.282641077041626,
+          "val": 0.30111111998558043
+        },
+        {
+          "step": 300,
+          "train": 0.23651085495948793,
+          "val": 0.23553832471370698
+        },
+        {
+          "step": 400,
+          "train": 0.22749606370925904,
+          "val": 0.22022474110126494
+        },
+        {
+          "step": 500,
+          "train": 0.21109035909175872,
+          "val": 0.21685997843742372
+        },
+        {
+          "step": 600,
+          "train": 0.20117709934711456,
+          "val": 0.1956361323595047
+        },
+        {
+          "step": 700,
+          "train": 0.20421434044837952,
+          "val": 0.20945380628108978
+        },
+        {
+          "step": 800,
+          "train": 0.21669677495956421,
+          "val": 0.21183219254016877
+        },
+        {
+          "step": 900,
+          "train": 0.1913389027118683,
+          "val": 0.1934278726577759
+        },
+        {
+          "step": 1000,
+          "train": 0.18460498750209808,
+          "val": 0.1681853085756302
+        },
+        {
+          "step": 1100,
+          "train": 0.17140797078609465,
+          "val": 0.1679346054792404
+        },
+        {
+          "step": 1200,
+          "train": 0.16460552513599397,
+          "val": 0.17847071290016175
+        },
+        {
+          "step": 1300,
+          "train": 0.16957406401634217,
+          "val": 0.17162640988826752
+        },
+        {
+          "step": 1400,
+          "train": 0.1619769424200058,
+          "val": 0.15968364477157593
+        },
+        {
+          "step": 1500,
+          "train": 0.15053897500038146,
+          "val": 0.15411947071552276
+        },
+        {
+          "step": 1600,
+          "train": 0.15050747990608215,
+          "val": 0.14219335317611695
+        },
+        {
+          "step": 1700,
+          "train": 0.16184357702732086,
+          "val": 0.15294338762760162
+        },
+        {
+          "step": 1800,
+          "train": 0.15389969944953918,
+          "val": 0.1396230399608612
+        },
+        {
+          "step": 1900,
+          "train": 0.14074055403470992,
+          "val": 0.15066115856170653
+        },
+        {
+          "step": 2000,
+          "train": 0.14664363861083984,
+          "val": 0.13328600376844407
+        },
+        {
+          "step": 2100,
+          "train": 0.14650397300720214,
+          "val": 0.1455930784344673
+        },
+        {
+          "step": 2200,
+          "train": 0.1415284276008606,
+          "val": 0.14086540937423705
+        },
+        {
+          "step": 2300,
+          "train": 0.13421425968408585,
+          "val": 0.1506184697151184
+        },
+        {
+          "step": 2400,
+          "train": 0.13555239886045456,
+          "val": 0.14856943488121033
+        },
+        {
+          "step": 2500,
+          "train": 0.1344560354948044,
+          "val": 0.1461087942123413
+        },
+        {
+          "step": 2600,
+          "train": 0.1436029016971588,
+          "val": 0.13644411265850068
+        },
+        {
+          "step": 2700,
+          "train": 0.13764818608760834,
+          "val": 0.12880301475524902
+        },
+        {
+          "step": 2800,
+          "train": 0.12937431633472443,
+          "val": 0.14999504387378693
+        },
+        {
+          "step": 2900,
+          "train": 0.12212923765182496,
+          "val": 0.13759993463754655
+        },
+        {
+          "step": 3000,
+          "train": 0.1328050449490547,
+          "val": 0.13456076979637147
+        },
+        {
+          "step": 3100,
+          "train": 0.12007946521043777,
+          "val": 0.14480050951242446
+        },
+        {
+          "step": 3200,
+          "train": 0.12921343743801117,
+          "val": 0.1442354530096054
+        },
+        {
+          "step": 3300,
+          "train": 0.1354066848754883,
+          "val": 0.13273989409208298
+        },
+        {
+          "step": 3400,
+          "train": 0.1387335628271103,
+          "val": 0.1249042958021164
+        },
+        {
+          "step": 3500,
+          "train": 0.1324673369526863,
+          "val": 0.13674695938825607
+        },
+        {
+          "step": 3600,
+          "train": 0.12180916219949722,
+          "val": 0.13031532913446425
+        },
+        {
+          "step": 3700,
+          "train": 0.12120521515607834,
+          "val": 0.12928915172815322
+        },
+        {
+          "step": 3800,
+          "train": 0.1126402422785759,
+          "val": 0.12650467604398727
+        },
+        {
+          "step": 3900,
+          "train": 0.13344833105802537,
+          "val": 0.13603443056344985
+        },
+        {
+          "step": 4000,
+          "train": 0.12435503304004669,
+          "val": 0.13002035915851592
+        },
+        {
+          "step": 4100,
+          "train": 0.11009514778852462,
+          "val": 0.13160751461982728
+        },
+        {
+          "step": 4200,
+          "train": 0.1228207752108574,
+          "val": 0.13376208692789077
+        },
+        {
+          "step": 4300,
+          "train": 0.13231509923934937,
+          "val": 0.12979175001382828
+        },
+        {
+          "step": 4400,
+          "train": 0.12931694686412812,
+          "val": 0.11724297106266021
+        },
+        {
+          "step": 4500,
+          "train": 0.12764739543199538,
+          "val": 0.12418095916509628
+        },
+        {
+          "step": 4600,
+          "train": 0.12662926763296128,
+          "val": 0.12273367643356323
+        },
+        {
+          "step": 4700,
+          "train": 0.1157830536365509,
+          "val": 0.12361688613891601
+        },
+        {
+          "step": 4800,
+          "train": 0.10358727872371673,
+          "val": 0.12504284530878068
+        },
+        {
+          "step": 4900,
+          "train": 0.11127837598323823,
+          "val": 0.12048614919185638
+        },
+        {
+          "step": 5000,
+          "train": 0.11744322627782822,
+          "val": 0.10217482447624207
+        },
+        {
+          "step": 5100,
+          "train": 0.11682390570640563,
+          "val": 0.10509809702634812
+        },
+        {
+          "step": 5200,
+          "train": 0.1017243281006813,
+          "val": 0.11326254457235337
+        },
+        {
+          "step": 5300,
+          "train": 0.11953258365392685,
+          "val": 0.11968366205692291
+        },
+        {
+          "step": 5400,
+          "train": 0.11886700242757797,
+          "val": 0.10293266624212265
+        },
+        {
+          "step": 5500,
+          "train": 0.11410453617572784,
+          "val": 0.11903115659952164
+        },
+        {
+          "step": 5600,
+          "train": 0.10993502140045167,
+          "val": 0.11644108146429062
+        },
+        {
+          "step": 5700,
+          "train": 0.11683783084154128,
+          "val": 0.11818020045757294
+        },
+        {
+          "step": 5800,
+          "train": 0.10780001431703568,
+          "val": 0.1025729387998581
+        },
+        {
+          "step": 5900,
+          "train": 0.11760203689336776,
+          "val": 0.10801944732666016
+        },
+        {
+          "step": 6000,
+          "train": 0.11442814022302628,
+          "val": 0.11401938199996949
+        },
+        {
+          "step": 6100,
+          "train": 0.10450548678636551,
+          "val": 0.11114220321178436
+        },
+        {
+          "step": 6200,
+          "train": 0.1045844465494156,
+          "val": 0.11725065708160401
+        },
+        {
+          "step": 6300,
+          "train": 0.10715254843235016,
+          "val": 0.11700376123189926
+        },
+        {
+          "step": 6400,
+          "train": 0.10505416542291642,
+          "val": 0.0979865923523903
+        },
+        {
+          "step": 6500,
+          "train": 0.10387138426303863,
+          "val": 0.12149166464805602
+        },
+        {
+          "step": 6600,
+          "train": 0.10953459590673446,
+          "val": 0.11352050006389618
+        },
+        {
+          "step": 6700,
+          "train": 0.1085149422287941,
+          "val": 0.10956749469041824
+        },
+        {
+          "step": 6800,
+          "train": 0.10417609065771102,
+          "val": 0.11302999407052994
+        },
+        {
+          "step": 6900,
+          "train": 0.09486949890851974,
+          "val": 0.10636153817176819
+        },
+        {
+          "step": 7000,
+          "train": 0.10844234079122543,
+          "val": 0.10352823436260224
+        },
+        {
+          "step": 7100,
+          "train": 0.0920797973871231,
+          "val": 0.1038509726524353
+        },
+        {
+          "step": 7200,
+          "train": 0.11573898941278457,
+          "val": 0.10589870065450668
+        },
+        {
+          "step": 7300,
+          "train": 0.09619610607624055,
+          "val": 0.1059458777308464
+        },
+        {
+          "step": 7400,
+          "train": 0.09583216309547424,
+          "val": 0.10209279209375381
+        },
+        {
+          "step": 7500,
+          "train": 0.10126922130584717,
+          "val": 0.10123441964387894
+        },
+        {
+          "step": 7600,
+          "train": 0.11002680510282517,
+          "val": 0.10389969944953918
+        },
+        {
+          "step": 7700,
+          "train": 0.08895598500967025,
+          "val": 0.08357338681817054
+        },
+        {
+          "step": 7800,
+          "train": 0.09875454902648925,
+          "val": 0.09636820554733276
+        },
+        {
+          "step": 7900,
+          "train": 0.08579122573137284,
+          "val": 0.10712322741746902
+        },
+        {
+          "step": 8000,
+          "train": 0.09511331766843796,
+          "val": 0.09984740614891052
+        },
+        {
+          "step": 8100,
+          "train": 0.11158899664878845,
+          "val": 0.11441887766122819
+        },
+        {
+          "step": 8200,
+          "train": 0.09182726591825485,
+          "val": 0.09303811341524124
+        },
+        {
+          "step": 8300,
+          "train": 0.0994652658700943,
+          "val": 0.1036432221531868
+        },
+        {
+          "step": 8400,
+          "train": 0.10195191353559493,
+          "val": 0.09693697839975357
+        },
+        {
+          "step": 8500,
+          "train": 0.0955895483493805,
+          "val": 0.08926477581262589
+        },
+        {
+          "step": 8600,
+          "train": 0.10308046042919158,
+          "val": 0.11096362322568894
+        },
+        {
+          "step": 8700,
+          "train": 0.08373499438166618,
+          "val": 0.10066187679767609
+        },
+        {
+          "step": 8800,
+          "train": 0.09635859131813049,
+          "val": 0.10067508518695831
+        },
+        {
+          "step": 8900,
+          "train": 0.08933178186416627,
+          "val": 0.09597696959972382
+        },
+        {
+          "step": 9000,
+          "train": 0.08803644329309464,
+          "val": 0.10881640315055847
+        },
+        {
+          "step": 9100,
+          "train": 0.10120915919542313,
+          "val": 0.09837620258331299
+        },
+        {
+          "step": 9200,
+          "train": 0.09249941557645798,
+          "val": 0.08981590867042541
+        },
+        {
+          "step": 9300,
+          "train": 0.09705569446086884,
+          "val": 0.1029090017080307
+        },
+        {
+          "step": 9400,
+          "train": 0.08331473171710968,
+          "val": 0.09025123119354247
+        },
+        {
+          "step": 9500,
+          "train": 0.08533076345920562,
+          "val": 0.09477342814207076
+        },
+        {
+          "step": 9600,
+          "train": 0.0919069454073906,
+          "val": 0.10740089416503906
+        },
+        {
+          "step": 9700,
+          "train": 0.09364629983901977,
+          "val": 0.09826104491949081
+        },
+        {
+          "step": 9800,
+          "train": 0.0993258774280548,
+          "val": 0.09905829578638077
+        },
+        {
+          "step": 9900,
+          "train": 0.08955946713685989,
+          "val": 0.12166662961244583
+        },
+        {
+          "step": 10000,
+          "train": 0.09777191877365113,
+          "val": 0.10031039863824845
+        }
+      ],
+      "teacher_forced_answer_digit_accuracy": {
+        "train": {
+          "correct": 15389,
+          "count": 27847,
+          "accuracy": 0.5526268538801307
+        },
+        "eval_id": {
+          "correct": 3295,
+          "count": 6171,
+          "accuracy": 0.5339491168368173
+        }
+      },
+      "baselines": {
+        "eval_id": {
+          "lookup_table": {
+            "count": 2000,
+            "correct": 0,
+            "exact_match_accuracy": 0.0,
+            "well_formed": 0,
+            "well_formed_rate": 0.0,
+            "exact_match_ci95": [
+              0.0,
+              0.0019171176005129348
+            ],
+            "well_formed_ci95": [
+              0.0,
+              0.0019171176005129348
+            ],
+            "per_op": {
+              "add": {
+                "count": 500,
+                "correct": 0,
+                "well_formed": 0,
+                "failures": [
+                  {
+                    "question": "What is 887 + 797?",
+                    "expected": 1684,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 711 + 355?",
+                    "expected": 1066,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 277 + 880?",
+                    "expected": 1157,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 686 + 966?",
+                    "expected": 1652,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 483 + 448?",
+                    "expected": 931,
+                    "predicted": null,
+                    "output": ""
+                  }
+                ],
+                "exact_match_accuracy": 0.0,
+                "well_formed_rate": 0.0,
+                "exact_match_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ],
+                "well_formed_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ]
+              },
+              "sub": {
+                "count": 500,
+                "correct": 0,
+                "well_formed": 0,
+                "failures": [
+                  {
+                    "question": "What is 850 - 579?",
+                    "expected": 271,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 612 - 161?",
+                    "expected": 451,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 836 - 186?",
+                    "expected": 650,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 50 - 47?",
+                    "expected": 3,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 696 - 456?",
+                    "expected": 240,
+                    "predicted": null,
+                    "output": ""
+                  }
+                ],
+                "exact_match_accuracy": 0.0,
+                "well_formed_rate": 0.0,
+                "exact_match_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ],
+                "well_formed_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ]
+              },
+              "mul_digit": {
+                "count": 500,
+                "correct": 0,
+                "well_formed": 0,
+                "failures": [
+                  {
+                    "question": "What is 236 * 1?",
+                    "expected": 236,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 549 * 9?",
+                    "expected": 4941,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 691 * 0?",
+                    "expected": 0,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 675 * 9?",
+                    "expected": 6075,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 800 * 0?",
+                    "expected": 0,
+                    "predicted": null,
+                    "output": ""
+                  }
+                ],
+                "exact_match_accuracy": 0.0,
+                "well_formed_rate": 0.0,
+                "exact_match_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ],
+                "well_formed_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ]
+              },
+              "equation": {
+                "count": 500,
+                "correct": 0,
+                "well_formed": 0,
+                "failures": [
+                  {
+                    "question": "Solve for x: x + 6 = 96.",
+                    "expected": 90,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "Solve for x: x + 4 = 266.",
+                    "expected": 262,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "Solve for x: x + 4 = 424.",
+                    "expected": 420,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "Solve for x: x + 7 = 118.",
+                    "expected": 111,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "Solve for x: x + 4 = 93.",
+                    "expected": 89,
+                    "predicted": null,
+                    "output": ""
+                  }
+                ],
+                "exact_match_accuracy": 0.0,
+                "well_formed_rate": 0.0,
+                "exact_match_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ],
+                "well_formed_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ]
+              }
+            }
+          },
+          "character_5gram": {
+            "count": 2000,
+            "correct": 0,
+            "exact_match_accuracy": 0.0,
+            "well_formed": 0,
+            "well_formed_rate": 0.0,
+            "exact_match_ci95": [
+              0.0,
+              0.0019171176005129348
+            ],
+            "well_formed_ci95": [
+              0.0,
+              0.0019171176005129348
+            ],
+            "per_op": {
+              "add": {
+                "count": 500,
+                "correct": 0,
+                "well_formed": 0,
+                "failures": [
+                  {
+                    "question": "What is 887 + 797?",
+                    "expected": 1684,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 711 + 355?",
+                    "expected": 1066,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 277 + 880?",
+                    "expected": 1157,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 686 + 966?",
+                    "expected": 1652,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 483 + 448?",
+                    "expected": 931,
+                    "predicted": null,
+                    "output": ""
+                  }
+                ],
+                "exact_match_accuracy": 0.0,
+                "well_formed_rate": 0.0,
+                "exact_match_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ],
+                "well_formed_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ]
+              },
+              "sub": {
+                "count": 500,
+                "correct": 0,
+                "well_formed": 0,
+                "failures": [
+                  {
+                    "question": "What is 850 - 579?",
+                    "expected": 271,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 612 - 161?",
+                    "expected": 451,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 836 - 186?",
+                    "expected": 650,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 50 - 47?",
+                    "expected": 3,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 696 - 456?",
+                    "expected": 240,
+                    "predicted": null,
+                    "output": ""
+                  }
+                ],
+                "exact_match_accuracy": 0.0,
+                "well_formed_rate": 0.0,
+                "exact_match_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ],
+                "well_formed_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ]
+              },
+              "mul_digit": {
+                "count": 500,
+                "correct": 0,
+                "well_formed": 0,
+                "failures": [
+                  {
+                    "question": "What is 236 * 1?",
+                    "expected": 236,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 549 * 9?",
+                    "expected": 4941,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 691 * 0?",
+                    "expected": 0,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 675 * 9?",
+                    "expected": 6075,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 800 * 0?",
+                    "expected": 0,
+                    "predicted": null,
+                    "output": ""
+                  }
+                ],
+                "exact_match_accuracy": 0.0,
+                "well_formed_rate": 0.0,
+                "exact_match_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ],
+                "well_formed_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ]
+              },
+              "equation": {
+                "count": 500,
+                "correct": 0,
+                "well_formed": 0,
+                "failures": [
+                  {
+                    "question": "Solve for x: x + 6 = 96.",
+                    "expected": 90,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "Solve for x: x + 4 = 266.",
+                    "expected": 262,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "Solve for x: x + 4 = 424.",
+                    "expected": 420,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "Solve for x: x + 7 = 118.",
+                    "expected": 111,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "Solve for x: x + 4 = 93.",
+                    "expected": 89,
+                    "predicted": null,
+                    "output": ""
+                  }
+                ],
+                "exact_match_accuracy": 0.0,
+                "well_formed_rate": 0.0,
+                "exact_match_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ],
+                "well_formed_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ]
+              }
+            }
+          }
+        },
+        "eval_ood": {
+          "lookup_table": {
+            "count": 2000,
+            "correct": 0,
+            "exact_match_accuracy": 0.0,
+            "well_formed": 0,
+            "well_formed_rate": 0.0,
+            "exact_match_ci95": [
+              0.0,
+              0.0019171176005129348
+            ],
+            "well_formed_ci95": [
+              0.0,
+              0.0019171176005129348
+            ],
+            "per_op": {
+              "add": {
+                "count": 500,
+                "correct": 0,
+                "well_formed": 0,
+                "failures": [
+                  {
+                    "question": "What is 4382 + 5511?",
+                    "expected": 9893,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 1738 + 1644?",
+                    "expected": 3382,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 6775 + 4496?",
+                    "expected": 11271,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 4261 + 7903?",
+                    "expected": 12164,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 4390 + 9268?",
+                    "expected": 13658,
+                    "predicted": null,
+                    "output": ""
+                  }
+                ],
+                "exact_match_accuracy": 0.0,
+                "well_formed_rate": 0.0,
+                "exact_match_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ],
+                "well_formed_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ]
+              },
+              "sub": {
+                "count": 500,
+                "correct": 0,
+                "well_formed": 0,
+                "failures": [
+                  {
+                    "question": "What is 6910 - 1162?",
+                    "expected": 5748,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 8295 - 4794?",
+                    "expected": 3501,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 8409 - 1491?",
+                    "expected": 6918,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 6337 - 2406?",
+                    "expected": 3931,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 2364 - 1957?",
+                    "expected": 407,
+                    "predicted": null,
+                    "output": ""
+                  }
+                ],
+                "exact_match_accuracy": 0.0,
+                "well_formed_rate": 0.0,
+                "exact_match_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ],
+                "well_formed_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ]
+              },
+              "mul_digit": {
+                "count": 500,
+                "correct": 0,
+                "well_formed": 0,
+                "failures": [
+                  {
+                    "question": "What is 9553 * 5?",
+                    "expected": 47765,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 9816 * 6?",
+                    "expected": 58896,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 2751 * 2?",
+                    "expected": 5502,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 7540 * 6?",
+                    "expected": 45240,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 1381 * 0?",
+                    "expected": 0,
+                    "predicted": null,
+                    "output": ""
+                  }
+                ],
+                "exact_match_accuracy": 0.0,
+                "well_formed_rate": 0.0,
+                "exact_match_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ],
+                "well_formed_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ]
+              },
+              "equation": {
+                "count": 500,
+                "correct": 0,
+                "well_formed": 0,
+                "failures": [
+                  {
+                    "question": "Solve for x: x + 9 = 2857.",
+                    "expected": 2848,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "Solve for x: x + 2 = 1251.",
+                    "expected": 1249,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "Solve for x: x + 9 = 3925.",
+                    "expected": 3916,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "Solve for x: x + 7 = 3636.",
+                    "expected": 3629,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "Solve for x: x + 3 = 2353.",
+                    "expected": 2350,
+                    "predicted": null,
+                    "output": ""
+                  }
+                ],
+                "exact_match_accuracy": 0.0,
+                "well_formed_rate": 0.0,
+                "exact_match_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ],
+                "well_formed_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ]
+              }
+            }
+          },
+          "character_5gram": {
+            "count": 2000,
+            "correct": 0,
+            "exact_match_accuracy": 0.0,
+            "well_formed": 0,
+            "well_formed_rate": 0.0,
+            "exact_match_ci95": [
+              0.0,
+              0.0019171176005129348
+            ],
+            "well_formed_ci95": [
+              0.0,
+              0.0019171176005129348
+            ],
+            "per_op": {
+              "add": {
+                "count": 500,
+                "correct": 0,
+                "well_formed": 0,
+                "failures": [
+                  {
+                    "question": "What is 4382 + 5511?",
+                    "expected": 9893,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 1738 + 1644?",
+                    "expected": 3382,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 6775 + 4496?",
+                    "expected": 11271,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 4261 + 7903?",
+                    "expected": 12164,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 4390 + 9268?",
+                    "expected": 13658,
+                    "predicted": null,
+                    "output": ""
+                  }
+                ],
+                "exact_match_accuracy": 0.0,
+                "well_formed_rate": 0.0,
+                "exact_match_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ],
+                "well_formed_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ]
+              },
+              "sub": {
+                "count": 500,
+                "correct": 0,
+                "well_formed": 0,
+                "failures": [
+                  {
+                    "question": "What is 6910 - 1162?",
+                    "expected": 5748,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 8295 - 4794?",
+                    "expected": 3501,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 8409 - 1491?",
+                    "expected": 6918,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 6337 - 2406?",
+                    "expected": 3931,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 2364 - 1957?",
+                    "expected": 407,
+                    "predicted": null,
+                    "output": ""
+                  }
+                ],
+                "exact_match_accuracy": 0.0,
+                "well_formed_rate": 0.0,
+                "exact_match_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ],
+                "well_formed_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ]
+              },
+              "mul_digit": {
+                "count": 500,
+                "correct": 0,
+                "well_formed": 0,
+                "failures": [
+                  {
+                    "question": "What is 9553 * 5?",
+                    "expected": 47765,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 9816 * 6?",
+                    "expected": 58896,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 2751 * 2?",
+                    "expected": 5502,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 7540 * 6?",
+                    "expected": 45240,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "What is 1381 * 0?",
+                    "expected": 0,
+                    "predicted": null,
+                    "output": ""
+                  }
+                ],
+                "exact_match_accuracy": 0.0,
+                "well_formed_rate": 0.0,
+                "exact_match_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ],
+                "well_formed_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ]
+              },
+              "equation": {
+                "count": 500,
+                "correct": 0,
+                "well_formed": 0,
+                "failures": [
+                  {
+                    "question": "Solve for x: x + 9 = 2857.",
+                    "expected": 2848,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "Solve for x: x + 2 = 1251.",
+                    "expected": 1249,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "Solve for x: x + 9 = 3925.",
+                    "expected": 3916,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "Solve for x: x + 7 = 3636.",
+                    "expected": 3629,
+                    "predicted": null,
+                    "output": ""
+                  },
+                  {
+                    "question": "Solve for x: x + 3 = 2353.",
+                    "expected": 2350,
+                    "predicted": null,
+                    "output": ""
+                  }
+                ],
+                "exact_match_accuracy": 0.0,
+                "well_formed_rate": 0.0,
+                "exact_match_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ],
+                "well_formed_ci95": [
+                  0.0,
+                  0.007624618530903363
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "summary": {
+    "plain": {
+      "eval_id_exact_match_accuracy": {
+        "mean": 0.27316666666666667,
+        "seed_sd": 0.02982588361362213,
+        "seeds": 3
+      },
+      "eval_id_well_formed_rate": {
+        "mean": 1.0,
+        "seed_sd": 0.0,
+        "seeds": 3
+      },
+      "eval_ood_exact_match_accuracy": {
+        "mean": 0.0006666666666666666,
+        "seed_sd": 0.0011547005383792516,
+        "seeds": 3
+      },
+      "eval_ood_well_formed_rate": {
+        "mean": 0.7323333333333333,
+        "seed_sd": 0.10644521282487689,
+        "seeds": 3
+      },
+      "memorisation_sample_exact_match_accuracy": {
+        "mean": 0.28,
+        "seed_sd": 0.027499999999999997,
+        "seeds": 3
+      },
+      "memorisation_sample_well_formed_rate": {
+        "mean": 1.0,
+        "seed_sd": 0.0,
+        "seeds": 3
+      },
+      "eval_id_lookup_table_exact_match_accuracy": {
+        "mean": 0.0,
+        "seed_sd": 0.0,
+        "seeds": 3
+      },
+      "eval_id_lookup_table_well_formed_rate": {
+        "mean": 0.0,
+        "seed_sd": 0.0,
+        "seeds": 3
+      },
+      "eval_id_character_5gram_exact_match_accuracy": {
+        "mean": 0.0,
+        "seed_sd": 0.0,
+        "seeds": 3
+      },
+      "eval_id_character_5gram_well_formed_rate": {
+        "mean": 0.0,
+        "seed_sd": 0.0,
+        "seeds": 3
+      },
+      "eval_ood_lookup_table_exact_match_accuracy": {
+        "mean": 0.0,
+        "seed_sd": 0.0,
+        "seeds": 3
+      },
+      "eval_ood_lookup_table_well_formed_rate": {
+        "mean": 0.0,
+        "seed_sd": 0.0,
+        "seeds": 3
+      },
+      "eval_ood_character_5gram_exact_match_accuracy": {
+        "mean": 0.0,
+        "seed_sd": 0.0,
+        "seeds": 3
+      },
+      "eval_ood_character_5gram_well_formed_rate": {
+        "mean": 0.0,
+        "seed_sd": 0.0,
+        "seeds": 3
+      },
+      "memorisation_gap": {
+        "mean": 0.006833333333333358,
+        "seed_sd": 0.011547005383792493,
+        "seeds": 3
+      }
+    }
+  }
+}
