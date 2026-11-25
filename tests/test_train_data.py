@@ -156,6 +156,7 @@ def test_training_run_persists_train_and_validation_loss_curve(tmp_path, monkeyp
         "--steps", "1",
         "--batch-size", "1",
         "--block-size", "128",
+        "--checkpoint-interval", "10",
         "--eval-interval", "1",
         "--eval-iters", "1",
         "--log-interval", "1",

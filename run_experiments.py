@@ -207,6 +207,8 @@ def run(args):
         torch.set_num_threads(args.cpu_threads)
     train_path = Path(args.train_jsonl)
     train_dir = train_path.parent
+    checkpoint_dir = Path(args.checkpoint_dir or args.output_dir)
+    checkpoint_dir.mkdir(parents=True, exist_ok=True)
     eval_dir = Path(args.eval_dir)
     id_records = _read_records(eval_dir / "eval_id.jsonl")
     ood_records = _read_records(eval_dir / "eval_ood.jsonl")
@@ -225,13 +227,14 @@ def run(args):
             train_rows = [by_question[q] for _, q in seeded_train]
             if not train_rows or not seeded_validation:
                 raise RuntimeError("Training and validation splits must be non-empty")
-            checkpoint = Path(args.output_dir) / f"{format_name}-{seed}.pt"
+            checkpoint = checkpoint_dir / f"{format_name}-{seed}.pt"
             print(f"Training {format_name}, seed {seed}", flush=True)
             command = [
                 sys.executable, str(ROOT / "train.py"),
                 "--steps", str(args.steps),
                 "--batch-size", str(args.batch_size),
                 "--block-size", str(args.block_size),
+                "--checkpoint-interval", str(args.checkpoint_interval),
                 "--eval-interval", str(args.eval_interval),
                 "--eval-iters", str(args.eval_iters),
                 "--seed", str(seed),
@@ -351,6 +354,7 @@ def run(args):
             "torch_version": torch.__version__,
             "batch_size": args.batch_size,
             "block_size": args.block_size,
+            "checkpoint_interval": args.checkpoint_interval,
             "eval_interval": args.eval_interval,
             "eval_iters": args.eval_iters,
             "model": {
@@ -389,11 +393,13 @@ def main():
     parser.add_argument("--train-jsonl", type=Path, default=Path("data/train_json/synthetic_train.jsonl"))
     parser.add_argument("--eval-dir", type=Path, default=Path("eval"))
     parser.add_argument("--output-dir", type=Path, default=Path("runs/ablation"))
+    parser.add_argument("--checkpoint-dir", type=Path)
     parser.add_argument("--formats", nargs="+", choices=FORMATS, default=list(FORMATS))
     parser.add_argument("--seeds", nargs="+", type=int, default=[11, 23, 37])
     parser.add_argument("--steps", type=int, default=300)
     parser.add_argument("--batch-size", type=int, default=16)
     parser.add_argument("--block-size", type=int, default=256)
+    parser.add_argument("--checkpoint-interval", type=int, default=1)
     parser.add_argument("--eval-interval", type=int, default=100)
     parser.add_argument("--eval-iters", type=int, default=5)
     parser.add_argument("--n-embd", type=int, default=32)

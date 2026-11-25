@@ -279,6 +279,7 @@ def main():
     parser.add_argument("--steps", type=int, default=3000)
     parser.add_argument("--batch-size", type=int, default=32)
     parser.add_argument("--block-size", type=int, default=128)
+    parser.add_argument("--checkpoint-interval", type=int, default=1)
     parser.add_argument("--lr", type=float, default=3e-4)
     parser.add_argument("--eval-interval", type=int, default=300)
     parser.add_argument("--eval-iters", type=int, default=50)
@@ -313,10 +314,11 @@ def main():
         or args.eval_iters < 1
         or args.log_interval < 1
         or args.warmup_steps < 1
+        or args.checkpoint_interval < 1
     ):
         raise SystemExit(
             "steps, eval-interval, eval-iters, log-interval, "
-            "and warmup-steps must be positive"
+            "warmup-steps, and checkpoint-interval must be positive"
         )
     if args.device == "cuda" and not torch.cuda.is_available():
         raise SystemExit("CUDA was requested but is not available")
@@ -509,7 +511,11 @@ def main():
             "last_loss": loss.detach().cpu(),
             "loss_curve": list(loss_curve),
         }
-        torch.save(checkpoint_payload, args.checkpoint)
+        if (
+            (step + 1) % args.checkpoint_interval == 0
+            or step == args.steps - 1
+        ):
+            torch.save(checkpoint_payload, args.checkpoint)
         if (step + 1) % args.log_interval == 0 or step == args.steps - 1:
             elapsed = time.monotonic() - training_started
             print(
