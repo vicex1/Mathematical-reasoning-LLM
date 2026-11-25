@@ -1,3 +1,5 @@
+import json
+
 from model import CharTokenizer, EOS
 from evaluate import evaluate_records, wilson_interval
 from baselines import CharacterNgram, lookup_predictions
@@ -60,6 +62,8 @@ def test_evaluate_records_counts_correct_wrong_and_malformed_outputs():
     assert len(results["per_op"]["add"]["failures"]) == 2
     assert results["per_op"]["add"]["failures"][1]["predicted"] is None
     assert len(results["exact_match_ci95"]) == 2
+    persisted = json.loads(json.dumps(results))
+    assert len(persisted["per_op"]["add"]["exact_match_ci95"]) == 2
 
 
 def test_batched_and_unbatched_evaluation_match():

@@ -5,7 +5,7 @@ from pathlib import Path
 
 from data_format import parse_answer
 from generate_data import OPS
-from model import complete_batch, format_prompt, load_checkpoint
+from model import complete_batch, default_device, format_prompt, load_checkpoint
 from train import _read_jsonl_records
 
 
@@ -121,8 +121,11 @@ def evaluate_checkpoint(
     limit=None,
     max_new_tokens=300,
     batch_size=16,
+    device="auto",
 ):
-    model, tokenizer, device = load_checkpoint(checkpoint)
+    if device == "auto":
+        device = default_device()
+    model, tokenizer, device = load_checkpoint(checkpoint, device=device)
     sets = {}
     for set_name in ("eval_id", "eval_ood"):
         path = Path(eval_dir) / f"{set_name}.jsonl"
@@ -136,6 +139,7 @@ def evaluate_checkpoint(
         "checkpoint": str(checkpoint),
         "max_new_tokens": max_new_tokens,
         "batch_size": batch_size,
+        "device": device,
         "sets": sets,
     }
 
@@ -176,6 +180,10 @@ def main():
     parser.add_argument("--limit", type=int)
     parser.add_argument("--max-new-tokens", type=int, default=300)
     parser.add_argument("--batch-size", type=int, default=16)
+    parser.add_argument(
+        "--device", choices=("auto", "cpu", "cuda", "mps"), default="auto"
+    )
+    parser.add_argument("--cpu-threads", type=int, default=1)
     args = parser.parse_args()
     if args.limit is not None and args.limit < 1:
         raise SystemExit("limit must be positive")
@@ -183,6 +191,12 @@ def main():
         raise SystemExit("max-new-tokens must be positive")
     if args.batch_size < 1:
         raise SystemExit("batch-size must be positive")
+    if args.cpu_threads < 1:
+        raise SystemExit("cpu-threads must be positive")
+    if args.device == "cpu":
+        import torch
+
+        torch.set_num_threads(args.cpu_threads)
 
     results = evaluate_checkpoint(
         args.checkpoint,
@@ -190,6 +204,7 @@ def main():
         limit=args.limit,
         max_new_tokens=args.max_new_tokens,
         batch_size=args.batch_size,
+        device=args.device,
     )
     _print_results(results)
     results_path = args.checkpoint.parent / "eval_results.json"
