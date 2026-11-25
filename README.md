@@ -155,7 +155,10 @@ every message, scrape history, or retain conversations.
 
 Work is limited to Phase 1 of the development plan. Later AST, symbolic-engine,
 and proof-checker work has **not** started. Results and the pre-registered
-criteria are recorded in [RESULTS.md](./RESULTS.md).
+criteria are recorded in [RESULTS.md](./RESULTS.md). A detailed
+[plain-format scale-sweep handoff report](./reports/phase-1-plain-format-scale-sweep-handoff.md)
+records the full protocol, per-seed outcomes, limitations, and planning
+questions.
 
 ### Phase 1: reliable, measurable baseline
 
