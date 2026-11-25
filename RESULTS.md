@@ -233,6 +233,10 @@ on MPS; evaluation uses CPU. Its reports will be added when complete.
 - `SECURITY.md` was not present locally at the time of this work.
 - The repository branch and its configured origin were identical before work
   began (`0` commits ahead and `0` behind).
+- The diagnosis and corrected-run report were committed as
+  `ae33c55d1feadf5e78973657a8cf0f15b05d94b3`. The current branch is ahead of
+  origin by nine commits and behind by zero; there was no upstream divergence
+  to reconcile, and these local commits have not been pushed.
 - The implementation and runner/reporting changes are recorded in commits
   `6e57c2da960fd83d21de66eba25da2df7ced5909` and
   `5647fc52d02c717e63a58d12b572b7fcd0c2d037`, respectively. The final report
