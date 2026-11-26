@@ -13,6 +13,13 @@ capable general-purpose LLM or a reliable calculator or proof checker.
 - Objective: next-character prediction
 - Optimizer: AdamW
 - Interfaces: local chat and Discord
+- Exact verification for generated answers to integer arithmetic and simple
+  equations of the form `x + n = m` or `x - n = m`.
+
+The experimental model generates the answer first. The verifier then checks
+its final integer answer for supported questions without evaluating
+user-provided code. Unsupported questions still use the model without
+verification; this does not make it a general-purpose solver or proof checker.
 
 ## Important Discord limitation
 
@@ -101,7 +108,8 @@ compares lookup-table and character 5-gram baselines, and records a training
 memorisation probe in `runs/ablation/experiment_results.json`. This experiment
 is evidence about this fixed setup only; consult `RESULTS.md`.
 The runner uses an available accelerator by default; pass `--device cpu` to
-reproduce the registered CPU run.
+reproduce the registered CPU run. Its `--position-encodings` option supports
+the learned-absolute versus rotary comparison documented in `RESULTS.md`.
 
 ## Tests
 
@@ -163,9 +171,10 @@ questions.
 ### Phase 1: reliable, measurable baseline
 
 - **Milestone 1.1 — pipeline:** Complete. Training uses example-aligned,
-  padded batches and masks padding targets; resume equivalence and padding
-  behavior have tests; canonical deduplication and evaluation-leak checks are
-  active; inference input handling and Discord worker locking are covered.
+  padded batches and masks padding targets; resume equivalence, same-seed CPU
+  reproducibility, and padding behavior have tests; canonical deduplication
+  and evaluation-leak checks are active; inference input handling and Discord
+  worker locking are covered.
 - **Milestone 1.2 — measurement:** Complete for the current 10,000-example
   setup. The ID and OOD splits each contain 2,000 examples (500 per operation);
   evaluation reports Wilson intervals, and the runner includes three seeds,
@@ -175,6 +184,9 @@ questions.
   final training step. That checkpoint-selection bug is fixed and the rerun is
   complete. Exact-match accuracy remains near zero, no format met the
   preregistered criterion, and no format winner is claimed.
+  The plan's secondary learned-absolute versus rotary positional-encoding
+  comparison is also complete; it did not meet its preregistered improvement
+  criterion, and no positional-encoding winner is claimed.
 - **Diagnostic scale sweep — complete:** Plain format only, 3k/10k/30k steps,
   embedding sizes 128/256, and seeds 11/23/37 (18 runs). Training used Apple
   MPS and final evaluation used CPU. ID exact-match accuracy reached about

@@ -6,6 +6,7 @@ import threading
 import discord
 from discord import app_commands
 
+from math_solver import verify_math_answer
 from model import complete, format_prompt, load_checkpoint
 
 CHECKPOINT = Path("checkpoints/math_transformer.pt")
@@ -20,14 +21,19 @@ model = tokenizer = device = None
 _inference_lock = threading.Lock()
 
 def answer(prompt):
-    unknown = sorted(set(ch for ch in prompt if ch not in tokenizer.stoi))
+    question = prompt
+    unknown = sorted(set(ch for ch in question if ch not in tokenizer.stoi))
     if unknown:
         return "Unsupported character(s): " + ", ".join(repr(ch) for ch in unknown)
-    prompt = format_prompt(prompt)
+    prompt = format_prompt(question)
     with _inference_lock:
-        return complete(
+        generated_answer = complete(
             model, tokenizer, device, prompt, max_new_tokens=220, temperature=0.0
         ).strip() or "(no output)"
+    verification = verify_math_answer(question, generated_answer)
+    if verification is not None:
+        return f"{generated_answer}\nMath solver: {verification}"
+    return generated_answer
 
 class MathBot(discord.Client):
     def __init__(self):
@@ -44,7 +50,7 @@ client = MathBot()
 async def on_ready():
     print(f"Logged in as {client.user}")
 
-@client.tree.command(name="ask", description="Ask the experimental mathematics model")
+@client.tree.command(name="ask", description="Ask the math assistant")
 @app_commands.describe(question="A mathematical question")
 async def ask(interaction: discord.Interaction, question: str):
     await interaction.response.defer(thinking=True)

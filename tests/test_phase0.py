@@ -5,6 +5,7 @@ import re
 import subprocess
 import sys
 
+import pytest
 import torch
 
 from generate_data import OPS, generate_dataset
@@ -119,7 +120,12 @@ def test_batch_sampler_stays_in_bounds_at_minimum_source_length():
     assert torch.equal(y, source[1:].expand(16, -1))
 
 
-def test_cpu_training_smoke_saves_checkpoint_and_full_config(tmp_path):
+@pytest.mark.parametrize(
+    "position_encoding", ["learned_absolute", "rotary"]
+)
+def test_cpu_training_smoke_saves_checkpoint_and_full_config(
+    tmp_path, position_encoding
+):
     data_dir = tmp_path / "data"
     checkpoint = tmp_path / "checkpoints" / "smoke.pt"
     generate_dataset(
@@ -149,6 +155,7 @@ def test_cpu_training_smoke_saves_checkpoint_and_full_config(tmp_path):
             "--n-embd", "16",
             "--n-head", "2",
             "--n-layer", "1",
+            "--position-encoding", position_encoding,
             "--data-dir", str(data_dir),
             "--train-jsonl-dir", str(data_dir / "train_json"),
             "--checkpoint", str(checkpoint),
@@ -169,6 +176,7 @@ def test_cpu_training_smoke_saves_checkpoint_and_full_config(tmp_path):
     config = json.loads(config_path.read_text(encoding="utf-8"))
     assert config["seed"] == 7
     assert config["steps"] == 50
+    assert config["model"]["position_encoding"] == position_encoding
     assert config["best_validation_loss"] > 0
     assert 0 <= config["best_step"] <= 50
     model, tokenizer, device = load_checkpoint(checkpoint, device="cpu")
@@ -211,15 +219,25 @@ def test_resumed_training_matches_uninterrupted_cpu_run(tmp_path):
 
     resumed_path = tmp_path / "resumed.pt"
     full_path = tmp_path / "full.pt"
+    repeated_path = tmp_path / "repeated.pt"
     run(resumed_path, 6)
     run(resumed_path, 12, resume=True)
     run(full_path, 12)
+    run(repeated_path, 12)
 
     resumed = torch.load(resumed_path, map_location="cpu", weights_only=False)
     full = torch.load(full_path, map_location="cpu", weights_only=False)
+    repeated = torch.load(
+        repeated_path, map_location="cpu", weights_only=False
+    )
     resumed_state = resumed["training_state"]
     full_state = full["training_state"]
+    repeated_state = repeated["training_state"]
     assert resumed_state["next_step"] == full_state["next_step"] == 12
     assert resumed_state["last_loss"].item() == full_state["last_loss"].item()
+    assert repeated["best_validation_loss"] == full["best_validation_loss"]
+    assert repeated_state["loss_curve"] == full_state["loss_curve"]
+    assert repeated_state["last_loss"].item() == full_state["last_loss"].item()
     for key, tensor in full_state["model"].items():
         assert torch.equal(resumed_state["model"][key], tensor), key
+        assert torch.equal(repeated_state["model"][key], tensor), key

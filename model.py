@@ -119,32 +119,80 @@ def complete_batch(
 
 
 class Head(nn.Module):
-    def __init__(self, n_embd, head_size, block_size, dropout):
+    def __init__(
+        self, n_embd, head_size, block_size, dropout,
+        position_encoding="learned_absolute",
+    ):
         super().__init__()
+        if position_encoding not in {"learned_absolute", "rotary"}:
+            raise ValueError(f"Unknown position encoding: {position_encoding}")
+        if position_encoding == "rotary" and head_size % 2:
+            raise ValueError("Rotary position encoding requires an even head size")
+        self.position_encoding = position_encoding
         self.key = nn.Linear(n_embd, head_size, bias=False)
         self.query = nn.Linear(n_embd, head_size, bias=False)
         self.value = nn.Linear(n_embd, head_size, bias=False)
+        if position_encoding == "rotary":
+            inverse_frequency = 1.0 / (
+                10000 ** (
+                    torch.arange(0, head_size, 2, dtype=torch.float32)
+                    / head_size
+                )
+            )
+            self.register_buffer(
+                "rotary_inverse_frequency", inverse_frequency, persistent=False
+            )
         self.register_buffer(
             "tril", torch.tril(torch.ones(block_size, block_size))
         )
         self.dropout = nn.Dropout(dropout)
 
+    def _apply_rotary_embedding(self, tensor):
+        batch, sequence, width = tensor.shape
+        paired = tensor.reshape(batch, sequence, width // 2, 2)
+        positions = torch.arange(
+            sequence,
+            device=tensor.device,
+            dtype=self.rotary_inverse_frequency.dtype,
+        )
+        angles = torch.outer(positions, self.rotary_inverse_frequency)
+        cosine = angles.cos().to(dtype=tensor.dtype).unsqueeze(0)
+        sine = angles.sin().to(dtype=tensor.dtype).unsqueeze(0)
+        first, second = paired.unbind(dim=-1)
+        rotated = torch.stack(
+            (first * cosine - second * sine, first * sine + second * cosine),
+            dim=-1,
+        )
+        return rotated.flatten(start_dim=-2)
+
     def forward(self, x):
-        B, T, C = x.shape
+        _, T, _ = x.shape
         k = self.key(x)
         q = self.query(x)
-        weights = q @ k.transpose(-2, -1) * (k.shape[-1] ** -0.5)
-        weights = weights.masked_fill(self.tril[:T, :T] == 0, float("-inf"))
-        weights = self.dropout(F.softmax(weights, dim=-1))
-        return weights @ self.value(x)
+        v = self.value(x)
+        if self.position_encoding == "rotary":
+            q = self._apply_rotary_embedding(q)
+            k = self._apply_rotary_embedding(k)
+        return F.scaled_dot_product_attention(
+            q.unsqueeze(1),
+            k.unsqueeze(1),
+            v.unsqueeze(1),
+            attn_mask=self.tril[:T, :T].bool(),
+            dropout_p=self.dropout.p if self.training else 0.0,
+        ).squeeze(1)
 
 
 class MultiHeadAttention(nn.Module):
-    def __init__(self, n_embd, n_head, block_size, dropout):
+    def __init__(
+        self, n_embd, n_head, block_size, dropout,
+        position_encoding="learned_absolute",
+    ):
         super().__init__()
         head_size = n_embd // n_head
         self.heads = nn.ModuleList([
-            Head(n_embd, head_size, block_size, dropout)
+            Head(
+                n_embd, head_size, block_size, dropout, position_encoding
+            )
             for _ in range(n_head)
         ])
         self.proj = nn.Linear(n_embd, n_embd)
@@ -169,10 +217,15 @@ class FeedForward(nn.Module):
 
 
 class Block(nn.Module):
-    def __init__(self, n_embd, n_head, block_size, dropout):
+    def __init__(
+        self, n_embd, n_head, block_size, dropout,
+        position_encoding="learned_absolute",
+    ):
         super().__init__()
         self.ln1 = nn.LayerNorm(n_embd)
-        self.sa = MultiHeadAttention(n_embd, n_head, block_size, dropout)
+        self.sa = MultiHeadAttention(
+            n_embd, n_head, block_size, dropout, position_encoding
+        )
         self.ln2 = nn.LayerNorm(n_embd)
         self.ffwd = FeedForward(n_embd, dropout)
 
@@ -184,15 +237,26 @@ class Block(nn.Module):
 
 class MathTransformer(nn.Module):
     def __init__(self, vocab_size, block_size=128, n_embd=128,
-                 n_head=4, n_layer=4, dropout=0.1):
+                 n_head=4, n_layer=4, dropout=0.1,
+                 position_encoding="learned_absolute"):
         super().__init__()
         if n_embd % n_head:
             raise ValueError("n_embd must be divisible by n_head")
+        if position_encoding not in {"learned_absolute", "rotary"}:
+            raise ValueError(f"Unknown position encoding: {position_encoding}")
+        head_size = n_embd // n_head
+        if position_encoding == "rotary" and head_size % 2:
+            raise ValueError("Rotary position encoding requires an even head size")
         self.block_size = block_size
+        self.position_encoding = position_encoding
         self.token_embedding = nn.Embedding(vocab_size, n_embd)
-        self.position_embedding = nn.Embedding(block_size, n_embd)
+        self.position_embedding = (
+            nn.Embedding(block_size, n_embd)
+            if position_encoding == "learned_absolute"
+            else None
+        )
         self.blocks = nn.Sequential(*[
-            Block(n_embd, n_head, block_size, dropout)
+            Block(n_embd, n_head, block_size, dropout, position_encoding)
             for _ in range(n_layer)
         ])
         self.ln_f = nn.LayerNorm(n_embd)
@@ -211,8 +275,10 @@ class MathTransformer(nn.Module):
         B, T = idx.shape
         if T > self.block_size:
             raise ValueError("Input exceeds block_size")
-        positions = torch.arange(T, device=idx.device)
-        x = self.token_embedding(idx) + self.position_embedding(positions)
+        x = self.token_embedding(idx)
+        if self.position_embedding is not None:
+            positions = torch.arange(T, device=idx.device)
+            x = x + self.position_embedding(positions)
         x = self.blocks(x)
         logits = self.lm_head(self.ln_f(x))
         loss = None

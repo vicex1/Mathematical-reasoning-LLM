@@ -16,6 +16,7 @@ from train import (
     sample_aligned_batch,
     scheduled_learning_rate,
     split_records,
+    _normalize_checkpoint_identity,
 )
 from model import CharTokenizer
 
@@ -105,6 +106,15 @@ def test_learning_rate_warms_up_then_cosine_decays():
     assert scheduled_learning_rate(0, 40, 1.0, 4) == 0.25
     assert scheduled_learning_rate(3, 40, 1.0, 4) == 1.0
     assert scheduled_learning_rate(39, 40, 1.0, 4) == 1.0
+
+
+def test_legacy_checkpoint_identity_defaults_to_learned_absolute_positions():
+    identity = {"model_config": {"block_size": 128, "n_embd": 32}}
+
+    normalized = _normalize_checkpoint_identity(identity)
+
+    assert normalized["model_config"]["position_encoding"] == "learned_absolute"
+    assert "position_encoding" not in identity["model_config"]
 
 
 def test_canonical_question_catches_commutative_and_whitespace_duplicates():

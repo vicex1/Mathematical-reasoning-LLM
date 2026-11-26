@@ -235,6 +235,14 @@ def scheduled_learning_rate(step, total_steps, base_lr, warmup_steps):
     return base_lr
 
 
+def _normalize_checkpoint_identity(identity):
+    normalized = identity.copy()
+    model_config = normalized["model_config"].copy()
+    model_config.setdefault("position_encoding", "learned_absolute")
+    normalized["model_config"] = model_config
+    return normalized
+
+
 def sample_batch(
     source,
     block_size,
@@ -290,6 +298,11 @@ def main():
     parser.add_argument("--n-head", type=int, default=4)
     parser.add_argument("--n-layer", type=int, default=4)
     parser.add_argument("--dropout", type=float, default=0.1)
+    parser.add_argument(
+        "--position-encoding",
+        choices=("learned_absolute", "rotary"),
+        default="learned_absolute",
+    )
     parser.add_argument("--data-dir", type=Path, default=Path("data"))
     parser.add_argument("--train-jsonl-dir", type=Path, default=Path("data/train_json"))
     parser.add_argument("--eval-dir", type=Path, default=Path("eval"))
@@ -379,6 +392,7 @@ def main():
         "n_head": args.n_head,
         "n_layer": args.n_layer,
         "dropout": args.dropout,
+        "position_encoding": args.position_encoding,
     }
     model = MathTransformer(vocab_size=tokenizer.vocab_size, **config).to(device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr)
@@ -408,7 +422,7 @@ def main():
             "data_format": args.data_format,
             "device": device,
         }
-        if state["identity"] != expected:
+        if _normalize_checkpoint_identity(state["identity"]) != expected:
             raise SystemExit("Resume configuration or training data does not match")
         model.load_state_dict(state["model"])
         optimizer.load_state_dict(state["optimizer"])

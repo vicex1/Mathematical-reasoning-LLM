@@ -1,0 +1,56 @@
+{
+  "steps": 300,
+  "batch_size": 16,
+  "block_size": 256,
+  "lr": 0.0003,
+  "eval_interval": 100,
+  "eval_iters": 5,
+  "log_interval": 50,
+  "warmup_steps": 100,
+  "seed": 11,
+  "n_embd": 32,
+  "n_head": 4,
+  "n_layer": 1,
+  "dropout": 0.1,
+  "data_dir": "data",
+  "train_jsonl_dir": "data/train_json",
+  "eval_dir": "eval",
+  "include_toy": false,
+  "include_txt": false,
+  "resume": false,
+  "data_format": "scratchpad",
+  "checkpoint": "runs/ablation/diagnostic_rerun/scratchpad-11.pt",
+  "device": "mps",
+  "cpu_threads": 1,
+  "model": {
+    "block_size": 256,
+    "n_embd": 32,
+    "n_head": 4,
+    "n_layer": 1,
+    "dropout": 0.1
+  },
+  "best_validation_loss": 2.327297496795654,
+  "best_step": 200,
+  "loss_curve": [
+    {
+      "step": 0,
+      "train": 3.9301552295684816,
+      "val": 3.9272074699401855
+    },
+    {
+      "step": 100,
+      "train": 3.2553003311157225,
+      "val": 3.249116373062134
+    },
+    {
+      "step": 200,
+      "train": 2.310982847213745,
+      "val": 2.327297496795654
+    },
+    {
+      "step": 300,
+      "train": 1.703815221786499,
+      "val": 1.6890182018280029
+    }
+  ]
+}

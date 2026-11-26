@@ -1,0 +1,56 @@
+{
+  "steps": 300,
+  "batch_size": 16,
+  "block_size": 256,
+  "lr": 0.0003,
+  "eval_interval": 100,
+  "eval_iters": 5,
+  "log_interval": 50,
+  "warmup_steps": 100,
+  "seed": 11,
+  "n_embd": 32,
+  "n_head": 4,
+  "n_layer": 1,
+  "dropout": 0.1,
+  "data_dir": "data",
+  "train_jsonl_dir": "data/train_json",
+  "eval_dir": "eval",
+  "include_toy": false,
+  "include_txt": false,
+  "resume": false,
+  "data_format": "plain",
+  "checkpoint": "runs/ablation/diagnostic_rerun/plain-11.pt",
+  "device": "mps",
+  "cpu_threads": 1,
+  "model": {
+    "block_size": 256,
+    "n_embd": 32,
+    "n_head": 4,
+    "n_layer": 1,
+    "dropout": 0.1
+  },
+  "best_validation_loss": 2.1915680885314943,
+  "best_step": 200,
+  "loss_curve": [
+    {
+      "step": 0,
+      "train": 3.9289611339569093,
+      "val": 3.9326019287109375
+    },
+    {
+      "step": 100,
+      "train": 3.1632190704345704,
+      "val": 3.1574299812316893
+    },
+    {
+      "step": 200,
+      "train": 2.1750574588775633,
+      "val": 2.1915680885314943
+    },
+    {
+      "step": 300,
+      "train": 1.47554190158844,
+      "val": 1.4567880392074586
+    }
+  ]
+}

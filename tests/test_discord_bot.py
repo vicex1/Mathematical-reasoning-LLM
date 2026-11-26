@@ -30,3 +30,23 @@ def test_discord_inference_is_serialized(monkeypatch):
 
     assert results == ["ok"] * 4
     assert maximum_active == 1
+
+
+def test_discord_generates_then_verifies_answer(monkeypatch):
+    question = "What is 2 + 2?"
+    generated_answer = "Add the two numbers. Answer: 5"
+    discord_bot.model = object()
+    discord_bot.tokenizer = CharTokenizer(
+        text=format_prompt(question) + generated_answer
+    )
+    discord_bot.device = "cpu"
+    monkeypatch.setattr(
+        discord_bot, "complete", lambda *args, **kwargs: generated_answer
+    )
+
+    result = discord_bot.answer(question)
+
+    assert result == (
+        "Add the two numbers. Answer: 5\n"
+        "Math solver: Incorrect: model answered 5; correct answer is 4."
+    )

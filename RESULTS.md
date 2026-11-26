@@ -4,6 +4,7 @@
 |---|---|---|---|---|---|
 | Phase 0 — hygiene | Verify test/CI plumbing only | None | No mathematical-capability claim | 7 | CPU smoke run: 50 steps; held-out math accuracy not measured. |
 | Phase 1 — pipeline correctness | Whole-example sampling, resumability and measurement code are testable | Unit tests and deterministic CPU rerun | All focused and full tests pass; no capability claim | 11 | 27 tests passed; no model performance claim follows from the smoke tests. |
+| Phase 1.3b — positional encoding | Rotary positions improve four-digit OOD accuracy | Learned absolute positions, lookup table, character 5-gram | Paired OOD improvement ≥5 pp, paired 95% t-interval excludes zero, and ID loss ≤5 pp | 11, 23, 37 | Null/inconclusive: OOD +0.52 pp (95% paired t CI −1.71 to +2.74); ID −14.75 pp. |
 
 ## Phase 1.3 format-ablation pre-registration
 
@@ -39,6 +40,78 @@ committed separately before the first ablation run: `3c8231ca4b8c3b1bf0e73a3893b
   percentage points higher on both ID and OOD and the paired 95% t-interval
   excludes zero for both. Otherwise report the result as null or inconclusive.
 - **Results:** Not run at registration time.
+
+## Phase 1.3b positional-encoding secondary-ablation pre-registration
+
+**Registered before running this comparison.** This is an exploratory
+secondary ablation, not a confirmatory claim: it follows the format and scale
+sweeps, but uses newly generated held-out sets so their answers have not been
+used to select this comparison's result.
+
+- **Hypothesis:** Rotary positional embeddings may improve four-digit OOD
+  arithmetic accuracy over learned absolute positional embeddings. No winner
+  is assumed.
+- **Primary metric:** Per-seed OOD exact-match accuracy, with 95% Wilson
+  intervals per operation. The paired comparison uses the three
+  seed-matched differences (rotary minus learned absolute) and a 95% paired
+  t-interval. ID exact match, well-formed rate, and the memorisation probe are
+  secondary metrics. Results across seeds are summarized by mean and sample
+  standard deviation; repeated evaluations are not pooled as independent.
+- **Baselines:** Learned absolute positions trained with the same protocol,
+  plus the per-seed training-split lookup table and character 5-gram.
+- **Fixed protocol:** Plain target format; 10,000 training records (2,500 per
+  operation); 2,000 ID and 2,000 four-digit OOD examples (500 per operation
+  each); generation seeds 1337/1340/1341 for train/ID/OOD; training seeds 11,
+  23, and 37. Both positional encodings use the same split logic and training
+  examples, 128 embedding dimensions, 4 heads, 1 layer, dropout 0.1, block
+  size 256, batch size 16, and 30,000 optimizer steps. The learning rate is
+  3e-4 with 100 warmup steps; validation runs every 100 steps for 5 batches.
+  Training uses MPS and evaluation uses CPU. Test data are reporting-only and
+  are not used for training, validation, checkpoint selection, or tuning.
+- **Decision rule:** Call rotary better only if its mean paired OOD
+  improvement is at least 5 percentage points, the paired 95% t-interval
+  excludes zero, and mean ID accuracy is no more than 5 percentage points
+  below learned absolute. Otherwise report the result as null or inconclusive.
+  Regardless of the outcome, this ablation alone is not evidence of
+  mathematical reasoning or reliable arithmetic generalisation.
+- **Results:** Not run at registration time.
+
+### Positional-encoding results
+
+The six runs completed with no changes to the registered protocol. Each
+encoding used the same 10,000 training records and new held-out sets of 2,000
+ID and 2,000 four-digit OOD examples, generated with seeds 1340 and 1341.
+Training/validation/test leakage checks passed. The full report includes
+per-operation Wilson intervals, baselines, loss curves, raw outputs, data
+hashes, and SHA-256 fingerprints of the experiment code in
+[`experiment_results.json`](./runs/ablation/position_encoding/experiment_results.json).
+
+| Encoding | Seed | ID exact match (95% Wilson CI) | ID well-formed | OOD exact match (95% Wilson CI) | OOD well-formed | Train probe exact |
+|---|---:|---|---:|---|---:|---:|
+| Learned absolute | 11 | 993/2000 (49.65%; 47.46–51.84) | 2000/2000 | 0/2000 (0%; 0–0.19) | 1682/2000 | 240/400 |
+| Learned absolute | 23 | 917/2000 (45.85%; 43.68–48.04) | 2000/2000 | 2/2000 (0.10%; 0.03–0.36) | 1427/2000 | 226/400 |
+| Learned absolute | 37 | 786/2000 (39.30%; 37.18–41.46) | 2000/2000 | 0/2000 (0%; 0–0.19) | 1762/2000 | 199/400 |
+| Rotary | 11 | 699/2000 (34.95%; 32.89–37.07) | 2000/2000 | 0/2000 (0%; 0–0.19) | 1635/2000 | 145/400 |
+| Rotary | 23 | 399/2000 (19.95%; 18.26–21.76) | 2000/2000 | 33/2000 (1.65%; 1.18–2.31) | 1501/2000 | 106/400 |
+| Rotary | 37 | 713/2000 (35.65%; 33.58–37.77) | 2000/2000 | 0/2000 (0%; 0–0.19) | 1685/2000 | 160/400 |
+
+Across seeds, learned absolute positions reached 44.93% ± 5.24% ID exact
+match and 0.03% ± 0.06% OOD exact match. Rotary reached 30.18% ± 8.87% ID
+and 0.55% ± 0.95% OOD. The paired OOD difference was +0.52 percentage points
+(95% t CI −1.71 to +2.74); paired ID difference was −14.75 points (95% t CI
+−42.39 to +12.89). Lookup and character 5-gram baselines had 0/2,000 OOD
+exact matches for every seed. All OOD per-operation metrics and baseline
+intervals are recorded in the JSON report.
+
+The registered improvement rule was not met: the OOD difference was below
+5 points, its interval included zero, and rotary's mean ID score was more
+than 5 points lower. One rotary seed produced 33 OOD correct answers while
+the other two produced none; this is not reliable generalisation. The
+positional-encoding ablation is complete, but there is no positional-encoding
+winner or mathematical-reasoning claim. Rotary also removes the learned
+128-by-256 absolute-position table (32,768 parameters), so parameter count
+differs between the variants; this comparison does not isolate positional
+encoding from that capacity difference.
 
 ## Original Phase 1.2/1.3 run (preserved as a null/failed run)
 
@@ -286,11 +359,40 @@ format-ablation result. Full per-seed metrics, operation-level CIs, curves,
 baselines, and hashes are in the six
 [`scale_sweep`](./runs/ablation/scale_sweep/) JSON reports.
 
+## Exploratory local 10k-step run
+
+After the registered experiments, one local plain-format run was resumed from
+an interrupted checkpoint and continued to 10,000 optimizer steps. It used
+seed 1337, a 128-dimensional, 4-layer model, batch size 32, block size 128,
+and Apple MPS. This run was not pre-registered, used one seed, and did not
+include baselines; it is descriptive only.
+
+| Split | Exact match | 95% Wilson CI | Well-formed |
+|---|---:|---:|---:|
+| ID | 1,192/2,000 (59.60%) | 57.43–61.73% | 2,000/2,000 (100%) |
+| OOD, four-digit | 0/2,000 (0%) | 0–0.19% | 1,510/2,000 (75.50%) |
+
+ID exact match by operation was 56.0% for addition, 36.8% for subtraction,
+48.4% for multiplication, and 97.2% for the generated one-step equations.
+OOD exact match was zero for every operation. This single run does not
+demonstrate reliable arithmetic generalisation and does not change the
+registered scale-sweep conclusions.
+
 ## Validation
 
 - `ruff check .`: passed.
-- `python3 -m pytest -q`: 30 passed; two upstream `discord.py` deprecation
+- `python3 -m pytest -q`: 44 passed; two upstream `discord.py` deprecation
   warnings.
+- A CPU training test now compares two fresh runs with the same seed and
+  configuration: their loss curves, validation metrics, and model weights
+  match exactly. It also checks that a resumed run matches an uninterrupted
+  run.
+- Scaled-dot-product attention matches the prior manual implementation within
+  the tested tolerance. Re-evaluating the local checkpoint produced identical
+  ID/OOD exact-match results.
+- Learned-absolute and rotary position encodings both pass CPU forward and
+  checkpoint round-trip tests; the registered three-seed MPS/CPU ablation is
+  complete.
 - The standalone `pytest -q` entry point failed collection because it did not
   put the repository root on `sys.path` (seven root-module import errors).
   Running pytest as a Python module resolved the invocation issue; no test
