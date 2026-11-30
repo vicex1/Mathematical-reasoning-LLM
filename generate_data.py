@@ -59,6 +59,7 @@ def generate_dataset(
     eval_dir=Path("eval"),
     eval_seed=None,
     ood_seed=None,
+    final_seed=None,
 ):
     if train_per_op < 1 or eval_per_op < 1:
         raise ValueError("train_per_op and eval_per_op must be positive")
@@ -68,6 +69,7 @@ def generate_dataset(
     train_rng = random.Random(seed)
     eval_rng = random.Random(seed + 1 if eval_seed is None else eval_seed)
     ood_rng = random.Random(seed + 2 if ood_seed is None else ood_seed)
+    final_rng = random.Random(seed + 3 if final_seed is None else final_seed)
     used_questions = set()
 
     def collect(op, count, rng, ood=False):
@@ -85,6 +87,9 @@ def generate_dataset(
     eval_id = [p for op in OPS for p in collect(op, eval_per_op, eval_rng)]
     eval_ood = [
         p for op in OPS for p in collect(op, eval_per_op, ood_rng, ood=True)
+    ]
+    eval_final = [
+        p for op in OPS for p in collect(op, eval_per_op, final_rng, ood=True)
     ]
 
     output_dir = Path(output_dir)
@@ -115,6 +120,11 @@ def generate_dataset(
         "".join(json.dumps(problem) + "\n" for problem in eval_ood),
         encoding="utf-8",
     )
+    final_path = eval_dir / "eval_final.jsonl"
+    final_path.write_text(
+        "".join(json.dumps(problem) + "\n" for problem in eval_final),
+        encoding="utf-8",
+    )
     return (
         train_path if output_format in {"txt", "both"} else train_jsonl_path,
         eval_id_path,
@@ -130,6 +140,7 @@ def main():
     parser.add_argument("--seed", type=int, default=1337)
     parser.add_argument("--eval-seed", type=int)
     parser.add_argument("--ood-seed", type=int)
+    parser.add_argument("--final-seed", type=int)
     parser.add_argument("--format", choices=("txt", "jsonl", "both"), default="jsonl")
     parser.add_argument("--eval-dir", type=Path, default=Path("eval"))
     args = parser.parse_args()
@@ -142,9 +153,11 @@ def main():
         args.eval_dir,
         args.eval_seed,
         args.ood_seed,
+        args.final_seed,
     )
     for path in paths:
         print(f"Wrote {path}")
+    print(f"Wrote {args.eval_dir / 'eval_final.jsonl'}")
 
 
 if __name__ == "__main__":

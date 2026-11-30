@@ -1,4 +1,5 @@
 import json
+import hashlib
 import sys
 
 import pytest
@@ -31,16 +32,46 @@ def test_invalid_jsonl_reports_file_and_line(tmp_path):
         load_training_sources(tmp_path / "data", train_dir)
 
 
-def test_training_question_in_eval_is_rejected(tmp_path):
+def test_appledouble_training_sidecars_are_ignored(tmp_path):
+    train_dir = tmp_path / "train_json"
+    train_dir.mkdir()
+    record = {"question": "What is 1 + 1?", "solution": "Add.", "answer": 2}
+    (train_dir / "examples.jsonl").write_text(json.dumps(record) + "\n")
+    (train_dir / "._examples.jsonl").write_bytes(b"AppleDouble metadata")
+
+    sources = load_training_sources(tmp_path / "data", train_dir)
+
+    assert [path.name for path, _ in sources] == ["examples.jsonl"]
+
+
+@pytest.mark.parametrize("eval_filename", ["eval_id.jsonl", "eval_final.jsonl"])
+def test_training_question_in_eval_is_rejected(tmp_path, eval_filename):
     train_dir = tmp_path / "train_json"
     train_dir.mkdir()
     record = {"question": "What is 1 + 1?", "solution": "Add.", "answer": 2}
     (train_dir / "records.jsonl").write_text(json.dumps(record) + "\n")
     eval_dir = tmp_path / "eval"
     eval_dir.mkdir()
-    (eval_dir / "eval_id.jsonl").write_text(json.dumps(record) + "\n")
+    (eval_dir / eval_filename).write_text(json.dumps(record) + "\n")
     sources = load_training_sources(tmp_path / "data", train_dir)
 
+    with pytest.raises(SystemExit, match="also appears in evaluation data"):
+        check_eval_leaks(sources, eval_dir)
+
+
+def test_training_question_in_nested_eval_is_rejected(tmp_path):
+    train_dir = tmp_path / "train_json"
+    train_dir.mkdir()
+    record = {"question": "What is 4 + 8?", "solution": "Add.", "answer": 12}
+    (train_dir / "records.jsonl").write_text(json.dumps(record) + "\n")
+    eval_dir = tmp_path / "eval"
+    nested_eval = eval_dir / "curriculum" / "level_1"
+    nested_eval.mkdir(parents=True)
+    (nested_eval / "eval_id.jsonl").write_text(
+        json.dumps({"question": "What is 8 + 4?"}) + "\n"
+    )
+
+    sources = load_training_sources(tmp_path / "data", train_dir)
     with pytest.raises(SystemExit, match="also appears in evaluation data"):
         check_eval_leaks(sources, eval_dir)
 
@@ -194,3 +225,88 @@ def test_training_run_persists_train_and_validation_loss_curve(tmp_path, monkeyp
     best_curve_point = min(config["loss_curve"], key=lambda point: point["val"])
     assert config["best_step"] == best_curve_point["step"]
     assert config["best_validation_loss"] == best_curve_point["val"]
+
+
+def test_curriculum_stage_can_warm_start_from_checkpoint(tmp_path, monkeypatch):
+    eval_dir = tmp_path / "eval"
+    eval_dir.mkdir()
+    first_data = tmp_path / "first_data"
+    second_data = tmp_path / "second_data"
+    first_train = first_data / "train_json"
+    second_train = second_data / "train_json"
+    first_train.mkdir(parents=True)
+    second_train.mkdir(parents=True)
+    datasets = (
+        (
+            first_train,
+            [
+                {"question": "What is 1 + 1?", "solution": "Add.", "answer": 2},
+                {"question": "What is 1 + 2?", "solution": "Add.", "answer": 3},
+            ],
+        ),
+        (
+            second_train,
+            [
+                {"question": "What is 2 + 1?", "solution": "Add.", "answer": 3},
+                {"question": "What is 2 + 2?", "solution": "Add.", "answer": 4},
+            ],
+        ),
+    )
+    for directory, records in datasets:
+        (directory / "records.jsonl").write_text(
+            "".join(json.dumps(record) + "\n" for record in records),
+            encoding="utf-8",
+        )
+
+    first_checkpoint = tmp_path / "first.pt"
+    second_checkpoint = tmp_path / "second.pt"
+
+    def run(checkpoint, data_dir, train_dir, init_checkpoint=None):
+        argv = [
+            "train.py",
+            "--steps", "1",
+            "--batch-size", "1",
+            "--block-size", "128",
+            "--checkpoint-interval", "10",
+            "--eval-interval", "1",
+            "--eval-iters", "1",
+            "--log-interval", "1",
+            "--warmup-steps", "1",
+            "--n-embd", "8",
+            "--n-head", "2",
+            "--n-layer", "1",
+            "--dropout", "0",
+            "--data-dir", str(data_dir),
+            "--train-jsonl-dir", str(train_dir),
+            "--eval-dir", str(eval_dir),
+            "--checkpoint", str(checkpoint),
+            "--device", "cpu",
+            "--cpu-threads", "1",
+        ]
+        if init_checkpoint is not None:
+            argv.extend(("--init-checkpoint", str(init_checkpoint)))
+        monkeypatch.setattr(sys, "argv", argv)
+        train_main()
+
+    run(first_checkpoint, first_data, first_train)
+    run(second_checkpoint, second_data, second_train, first_checkpoint)
+
+    first = torch.load(first_checkpoint, map_location="cpu", weights_only=True)
+    second = torch.load(second_checkpoint, map_location="cpu", weights_only=True)
+    assert first["vocab"] == second["vocab"]
+    assert second["initial_checkpoint"] == {
+        "path": str(first_checkpoint),
+        "sha256": hashlib.sha256(first_checkpoint.read_bytes()).hexdigest(),
+    }
+
+
+def test_resume_and_curriculum_warm_start_are_mutually_exclusive(
+    tmp_path, monkeypatch
+):
+    monkeypatch.setattr(sys, "argv", [
+        "train.py",
+        "--resume",
+        "--init-checkpoint", str(tmp_path / "init.pt"),
+    ])
+    with pytest.raises(SystemExit, match="cannot be used together"):
+        train_main()

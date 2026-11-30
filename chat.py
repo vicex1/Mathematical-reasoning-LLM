@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from math_solver import verify_math_answer
+from math_solver import calculate_expected_answer, verify_math_answer
 from model import complete, format_prompt, load_checkpoint
 
 def load():
@@ -19,10 +19,14 @@ def main():
         question = prompt.strip()
         unknown = sorted(set(ch for ch in question if ch not in tok.stoi))
         if unknown:
-            print(
-                "Model: unsupported character(s): "
-                + ", ".join(repr(ch) for ch in unknown)
-            )
+            exact_answer = calculate_expected_answer(question)
+            if exact_answer is not None:
+                print(f"Math solver: exact AST answer: {exact_answer}")
+            else:
+                print(
+                    "Model: unsupported character(s): "
+                    + ", ".join(repr(ch) for ch in unknown)
+                )
             continue
         prompt = format_prompt(question)
         generated_answer = complete(

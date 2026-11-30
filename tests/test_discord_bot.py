@@ -3,6 +3,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 
 import discord_bot
+import pytest
 from model import CharTokenizer, format_prompt
 
 
@@ -49,4 +50,19 @@ def test_discord_generates_then_verifies_answer(monkeypatch):
     assert result == (
         "Add the two numbers. Answer: 5\n"
         "Math solver: Incorrect: model answered 5; correct answer is 4."
+    )
+
+
+def test_discord_uses_exact_ast_when_question_has_untrained_characters(monkeypatch):
+    discord_bot.model = object()
+    discord_bot.tokenizer = CharTokenizer(text=format_prompt("What is 2 + 2?"))
+    discord_bot.device = "cpu"
+    monkeypatch.setattr(
+        discord_bot,
+        "complete",
+        lambda *args, **kwargs: pytest.fail("Model should not receive '^'"),
+    )
+
+    assert discord_bot.answer("What is 2^5?") == (
+        "Answer: 32\nMath solver: exact AST result."
     )

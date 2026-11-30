@@ -15,8 +15,8 @@ capable general-purpose LLM or a reliable calculator or proof checker.
 - Objective: next-character prediction
 - Optimizer: AdamW
 - Interfaces: local chat and Discord
-- Exact verification for generated answers to integer arithmetic and simple
-  equations of the form `x + n = m` or `x - n = m`.
+- Exact verification for generated answers to integer-valued arithmetic and
+  supported single-variable linear equations in `x`.
 
 The experimental model generates the answer first. The verifier then checks
 its final integer answer for supported questions without evaluating
@@ -73,12 +73,18 @@ python generate_data.py --seed 1337
 
 By default this writes JSONL training examples to
 `data/train_json/synthetic_train.jsonl`, and held-out sets to
-`eval/eval_id.jsonl` and `eval/eval_ood.jsonl`. Use `--format txt` or
-`--format both` for opt-in text output. The trainer loads JSONL by default and
-canonical-deduplicates commutative questions. Evaluation files are kept in
-`eval/` and are never training input. Defaults generate 2,500 training
-examples per operation and 500 per operation in each evaluation split; training,
-ID evaluation and OOD evaluation use distinct seeds.
+`eval/eval_id.jsonl`, `eval/eval_ood.jsonl`, and `eval/eval_final.jsonl`.
+Use `--format txt` or `--format both` for opt-in text output. The trainer loads
+JSONL by default and canonical-deduplicates commutative questions. Evaluation
+files are never training input. Defaults generate 2,500 training examples per
+operation and 500 per operation in each evaluation split, with distinct seeds.
+Keep `eval_final.jsonl` untouched until the model and evaluation protocol are
+locked; use it only for final reporting. The standard evaluator never reads
+this split unless explicitly requested with `--include-final`.
+
+```bash
+python evaluate.py --checkpoint checkpoints/math_transformer.pt --include-final
+```
 
 ## Train and chat
 
@@ -106,21 +112,21 @@ python run_experiments.py
 ```
 
 This trains each configuration, reports ID/OOD metrics with Wilson intervals,
-compares lookup-table and character 5-gram baselines, and records a training
-memorisation probe in `runs/ablation/experiment_results.json`. This experiment
-is evidence about this fixed setup only; consult `RESULTS.md`.
+compares lookup-table, character 5-gram, and exact arithmetic reference
+baselines, and records a training memorisation probe in
+`runs/ablation/experiment_results.json`. This experiment is evidence about
+this fixed setup only; consult `RESULTS.md`.
 The runner uses an available accelerator by default; pass `--device cpu` to
 reproduce the registered CPU run. Its `--position-encodings` option supports
 the learned-absolute versus rotary comparison documented in `RESULTS.md`.
 
 ## Tests
 
-Install pytest in the project environment and run:
+Install the test tools, including SymPy for the AST differential tests, and run:
 
 ```bash
-python -m pip install pytest
+python -m pip install pytest ruff sympy
 python -m pytest
-python -m pip install ruff
 python -m ruff check .
 ```
 
@@ -156,6 +162,8 @@ every message, scrape history, or retain conversations.
 - `train.py` — next-character language-model training loop
 - `chat.py` — local interactive generation
 - `discord_bot.py` — minimal Discord interface
+- `math_ast.py` — exact expression AST, parser, evaluator, canonical form, and
+  checked rewrite rules (Phase 2 scoped foundation)
 - `data/` — permitted `.txt` training data
 - `data/train_json/` — permitted JSONL training records
 - `eval/` — held-out evaluation sets; never training data
@@ -165,12 +173,97 @@ every message, scrape history, or retain conversations.
 
 ## Research plan and current progress
 
-Work is limited to Phase 1 of the development plan. Later AST, symbolic-engine,
-and proof-checker work has **not** started. Results and the pre-registered
-criteria are recorded in [RESULTS.md](./RESULTS.md). A detailed
+Phase 1 engineering and measurement criteria are complete; the experiments did
+not demonstrate reliable arithmetic generalization. Phase 2's scoped AST and
+checked-rule acceptance criteria are complete, but this is not a general
+symbolic engine or proof checker. SymPy is used only as a test oracle, never in
+the runtime path. The runtime math verifier uses the AST parser and evaluator
+for integer-valued arithmetic and single-variable linear equations in `x`.
+Chat and Discord return an exact AST answer when the model tokenizer cannot
+represent a supported expression; otherwise they retain the model response and
+verify it. Results and pre-registered criteria are recorded in
+[RESULTS.md](./RESULTS.md). A detailed
 [plain-format scale-sweep handoff report](./reports/phase-1-plain-format-scale-sweep-handoff.md)
 records the full protocol, per-seed outcomes, limitations, and planning
 questions.
+
+The AST's canonical form combines and expands sparse polynomials with rational
+coefficients when degree is at most 32 and the result has at most 256 terms;
+unsupported or larger expressions fall back to deterministic structural
+normalization. It is not a complete algebraic equivalence checker. Rewrite
+rules are narrow, named transformations with explicit preconditions and may
+reject when their side conditions cannot be established. Adjacent single-letter
+symbols use conventional implicit multiplication (`4ac` means `4*a*c`); use
+underscore identifiers such as `x_1` for multi-character variable names. Rule
+applications can receive explicit `Assumptions(nonzero={...},
+nonnegative={...})`; unknown side conditions are rejected rather than guessed.
+
+### Phase 3: curriculum prototype
+
+The Phase 3 scaffold generates four cumulative arithmetic levels and separate
+ID/OOD development splits. Existing `eval*.jsonl` questions are reserved during
+generation, and the trainer checks nested evaluation directories for leakage.
+The early one-digit levels default to 20 training and 10 evaluation examples
+per operation because their unique question space is small; level 4 defaults
+to 1,000 training and 500 examples per operation in each evaluation split.
+Milestone 3.1 has run, but its learning-evidence criterion was not met.
+
+```bash
+python curriculum.py --seed 1337
+python train.py \
+  --train-jsonl-dir data/curriculum/level_1 \
+  --eval-dir eval \
+  --checkpoint checkpoints/curriculum_level_1.pt
+python verifier_feedback.py \
+  --checkpoint checkpoints/curriculum_level_1.pt \
+  --input data/curriculum/level_2/train.jsonl \
+  --output data/curriculum/feedback/level_2/verified.jsonl \
+  --eval-dir eval
+python train.py \
+  --train-jsonl-dir data/curriculum/feedback/level_2 \
+  --eval-dir eval \
+  --init-checkpoint checkpoints/curriculum_level_1.pt \
+  --checkpoint checkpoints/curriculum_level_2.pt
+```
+
+The feedback collector retries model attempts and retains only exact integer
+answers accepted by the AST-backed verifier. It stores a canonical answer, not
+the model's unverified explanation. Train the next stage from verified records
+with `--init-checkpoint`; this loads model
+weights and starts a fresh optimizer, unlike `--resume`. Evaluation remains
+separate: for example, use
+`python evaluate.py --checkpoint checkpoints/curriculum_level_2.pt --eval-dir eval/curriculum/level_2`.
+The preregistered three-seed Milestone 3.1 experiment can be run with:
+
+```bash
+python3 run_curriculum.py
+```
+
+It generates seed-specific data, trains all four stages, performs verifier
+feedback on levels 2–4, then evaluates only the level-4 ID/OOD sets against the
+lookup and character 5-gram learning baselines. Protocol, source/data/checkpoint
+hashes, acceptance counts and results are written under
+`runs/curriculum/phase3_1/`. The runner refuses to overwrite an existing run
+or generated dataset. It never scores the reserved final holdout. This
+experiment did not meet its registered criterion and provides no evidence of
+reliable arithmetic generalization; see [RESULTS.md](./RESULTS.md) for the
+results and limitations.
+Use `python3 run_curriculum.py --continue-missing-seeds` to continue a partial
+run without replacing completed seed results; incomplete per-seed artifacts
+must be archived first.
+
+The follow-up diagnostic trains on all verifier-generated gold solutions,
+rather than model-generated accepted attempts, using new development questions:
+
+```bash
+python3 run_supervised_curriculum.py
+```
+
+This is exploratory and cannot retroactively meet Phase 3.1's criterion. Its
+separate protocol and results are saved under
+`runs/curriculum/phase3_1_supervised/`. It improved ID accuracy but remained
+below 0.5% on OOD, so it does not demonstrate generalization. The final
+holdout is not scored.
 
 ### Phase 1: reliable, measurable baseline
 
@@ -201,3 +294,9 @@ questions.
 The small model's results do not demonstrate mathematical reasoning or
 reliable arithmetic generalisation. Further architecture work is deferred
 until the baseline measurements are complete and reviewed.
+
+Before any further model tuning, evaluation now reports a direct algorithmic
+baseline and operand digit-length bands in addition to operation-level results.
+The generator also reserves a fresh `eval_final.jsonl` reporting split; this
+file must not be used for training, validation, checkpoint selection, or
+hyperparameter decisions.

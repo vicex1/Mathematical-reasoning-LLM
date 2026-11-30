@@ -89,6 +89,13 @@ def _column_solution(record):
 def render(record, format_name="plain"):
     if format_name not in {"plain", "reversed", "scratchpad"}:
         raise ValueError(f"Unknown training format: {format_name}")
+    if "verified_response" in record:
+        response = record["verified_response"]
+        if not isinstance(response, str) or not response.strip():
+            raise ValueError("Verified response must be nonempty text")
+        if EOS in response:
+            raise ValueError("Verified response must not contain the EOS marker")
+        return f"{format_prompt(record['question'])} {response.strip()}{EOS}"
     solution = (
         _column_solution(record)
         if format_name == "scratchpad"

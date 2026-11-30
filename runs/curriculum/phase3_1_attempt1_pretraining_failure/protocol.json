@@ -1,0 +1,61 @@
+{
+  "model_seeds": [
+    11,
+    23,
+    37
+  ],
+  "data_seeds": [
+    1701,
+    1702,
+    1703
+  ],
+  "steps_per_stage": 7500,
+  "stages": [
+    "level_1",
+    "level_2",
+    "level_3",
+    "level_4"
+  ],
+  "model_config": {
+    "n_embd": 128,
+    "n_head": 4,
+    "n_layer": 1,
+    "dropout": 0.1,
+    "position_encoding": "learned_absolute"
+  },
+  "batch_size": 16,
+  "block_size": 256,
+  "learning_rate": 0.0003,
+  "warmup_steps": 100,
+  "validation": {
+    "interval_steps": 300,
+    "batches_per_evaluation": 5,
+    "checkpoint_interval_steps": 750,
+    "logging_interval_steps": 750
+  },
+  "feedback": {
+    "max_attempts": 5,
+    "temperature": 0.8,
+    "max_new_tokens": 160
+  },
+  "generation_max_new_tokens": 160,
+  "training_seed_rule": "model seed + zero-based stage index",
+  "feedback_seed_rule": "model seed + one-based stage number",
+  "training_device": "mps",
+  "evaluation_device": "cpu",
+  "source_sha256": {
+    "run_curriculum.py": "f446d9abcd1bc0d40ede8a1fdf94a6ac046935abd311fc083ffe71c840669180",
+    "curriculum.py": "a86f9ed2544328ef4b9dd279d369acf6646b146af7c8fc829527bce21f426041",
+    "verifier_feedback.py": "c6544baf5a573efc13aebcc281138f77aa86e4aa591677d6e37415a5ecb7205c",
+    "train.py": "30bf0f3adfe63edf29f2d702c2a018ef603ac25395ae5131e4b2b3c3a09eb461",
+    "model.py": "906786c292f136081299adbb2dde14f6f0fd65a52134324b6f2d974f95381512",
+    "evaluate.py": "cbf694b71e5d28154fd3d0ea91dffa08f3fedc255045f833c3625b92bde8b0fe",
+    "baselines.py": "00ef878b7226ca3c94b355c63a55016f72de48dc6a753b0ed2468aa66eba404c",
+    "math_solver.py": "3eb9d6c1d5909f6008ce682f341a5a1542b6084f7fb54387ff7ad05fd7c09edd",
+    "data_format.py": "2d5596ab97f8b7412cc775b518b25e17582af191dc78963210bb40f22765ba07"
+  },
+  "python_version": "3.14.6 (v3.14.6:c63aec69bd5, Jun 10 2026, 08:07:54) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "torch_version": "2.13.0",
+  "comparison": "Model lower 95% Wilson bound must exceed both learning-baseline upper bounds on ID and OOD for at least two of three seeds.",
+  "final_holdout_included": false
+}

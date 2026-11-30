@@ -1,8 +1,13 @@
 import json
 
 from model import CharTokenizer, EOS
-from evaluate import evaluate_records, wilson_interval
-from baselines import CharacterNgram, lookup_predictions
+from evaluate import (
+    evaluate_checkpoint,
+    evaluate_records,
+    summarize_predictions,
+    wilson_interval,
+)
+from baselines import CharacterNgram, evaluate_baselines, lookup_predictions
 
 import torch
 
@@ -105,3 +110,55 @@ def test_lookup_uses_canonical_questions_and_ngram_is_deterministic():
     ngram = CharacterNgram(training)
     prompt = "User: What is 3 + 5?\nAssistant:"
     assert ngram.complete(prompt) == ngram.complete(prompt)
+
+
+def test_digit_bands_and_algorithmic_baseline_are_reported():
+    records = [
+        {"op": "add", "question": "What is 12 + 34?", "answer": 46},
+        {"op": "add", "question": "What is 1234 + 5678?", "answer": 6912},
+    ]
+    predictions = [46, None]
+    summary = summarize_predictions(records, predictions)
+    assert "1-3_digit_operands" in summary["per_operand_digit_band"]
+    assert "4_digit_operands" in summary["per_operand_digit_band"]
+    assert summary["per_operand_digit_band"]["1-3_digit_operands"]["correct"] == 1
+
+    baselines = evaluate_baselines([], records)
+    assert baselines["algorithmic"]["count"] == 2
+    assert baselines["algorithmic"]["correct"] == 2
+
+
+def test_final_set_requires_explicit_opt_in_and_records_data_hash(
+    tmp_path, monkeypatch
+):
+    eval_dir = tmp_path / "eval"
+    eval_dir.mkdir()
+    record = {"op": "add", "question": "What is 1 + 2?", "answer": 3}
+    for split in ("eval_id", "eval_ood", "eval_final"):
+        (eval_dir / f"{split}.jsonl").write_text(
+            json.dumps(record) + "\n", encoding="utf-8"
+        )
+
+    monkeypatch.setattr(
+        "evaluate.load_checkpoint", lambda checkpoint, device: (None, None, "cpu")
+    )
+    evaluated_splits = []
+
+    def fake_evaluate_records(model, tokenizer, device, records, *_args):
+        evaluated_splits.append(records[0]["question"])
+        return {"count": len(records)}
+
+    monkeypatch.setattr("evaluate.evaluate_records", fake_evaluate_records)
+    result = evaluate_checkpoint("unused.pt", eval_dir=eval_dir, device="cpu")
+
+    assert set(result["sets"]) == {"eval_id", "eval_ood"}
+    assert len(evaluated_splits) == 2
+    evaluated_splits.clear()
+    final_result = evaluate_checkpoint(
+        "unused.pt", eval_dir=eval_dir, device="cpu", include_final=True
+    )
+    assert set(final_result["sets"]) == {"eval_id", "eval_ood", "eval_final"}
+    assert set(final_result["evaluation_data_sha256"]) == {
+        "eval_id", "eval_ood", "eval_final"
+    }
+    assert len(evaluated_splits) == 3

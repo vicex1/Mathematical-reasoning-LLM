@@ -1,5 +1,267 @@
 # Results
 
+## Phase 2 scoped AST completion and phase review (2026-11-30)
+
+| Phase | Goal and acceptance review | Outcome |
+|---|---|---|
+| Phase 1 | Reproducible training and trustworthy measurement; preregistered ablations, baselines, multi-seed confidence intervals, disjoint splits | Engineering and measurement criteria are complete. The experiments did **not** establish reliable arithmetic generalization: registered format runs had zero OOD exact matches, the diagnostic scale sweep reached only 0–0.13% four-digit OOD exact match, and positional encoding did not meet its registered criterion. |
+| Phase 2 | Exact expression representation and checked transformations with side conditions | Scoped acceptance criteria are complete: parsing/printing, exact rational evaluation, structural equality, bounded canonicalization, named rewrite results/rejections, side-condition checks, and deterministic SymPy differential tests. This is not a general solver or proof checker. |
+
+Phase 2 provides a verification foundation; it does not change Phase 1's
+negative generalization result. The reserved final holdout remains untouched
+and is not evidence for either phase.
+
+The `math_ast.py` implementation provides exact rational expression
+nodes, parsing/printing, evaluation, canonical forms, and checked rewrite
+rules. It supports grouping, variables, unary negation, arithmetic, integer
+powers, square roots, plus/minus, and equalities. Implemented rewrites include
+constant evaluation, arithmetic identities, commutation, distribution, and
+adding/subtracting/multiplying/dividing both sides of equations. Rejected
+transformations return their rule, location, original expression, and a reason.
+Equation division/multiplication require a provable nonzero factor; square
+roots require a nonnegative radicand or an explicit nonnegative assumption.
+Irrational roots are representable but are not returned by the rational-only
+numeric evaluator.
+
+The runtime verifier now parses questions through the AST and evaluates
+supported integer arithmetic or solves single-variable linear equations.
+Interactive chat and Discord use an exact AST result when the model tokenizer
+cannot represent a supported expression; for tokenizable questions, they
+preserve model generation and verify its answer. The rewrite-rule interface
+remains separate from runtime solving.
+
+SymPy is used only in tests as a differential oracle. Fixed seeds 20261130,
+20261202 and 20261201 cover 200 random expression evaluations, 200 equality
+expressions checked at up to five boundary values (at least 800 defined
+evaluations), and 200 rewrite cases. Every implemented rule is exercised, with
+each rewrite compared at five boundary values. CI installs SymPy for tests;
+runtime code does not import it. Focused tests cover expression round trips,
+rational arithmetic, representative invalid domains, an inapplicable case for
+each rule and named rejection reasons. Canonicalization combines and expands
+sparse polynomials with rational coefficients up to degree 32 and 256 terms.
+Unsupported or larger expressions fall back to structural normalization;
+this is not a complete algebraic equivalence checker.
+
+The Phase 2 acceptance gate is complete for the scope above. The implementation
+does not provide arbitrary equation solving, a complete algebraic equivalence
+decision procedure, a proof checker, or model-guided rewrite discovery. No
+model was trained or evaluated for this integration. The Phase 1 final holdout
+was not accessed. Final validation: `pytest -q` reports 110 passed; repository
+Ruff and `git diff --check` pass. Two upstream `discord.py` deprecation
+warnings remain.
+
+## Phase 3 curriculum scaffold (2026-11-30)
+
+The Phase 3 implementation has started. Milestone 3.1 has completed; its
+pre-registered learning-evidence criterion was not met.
+`curriculum.py` generates four cumulative levels for addition, nonnegative
+subtraction and multiplication by one digit, with separate ID/OOD development
+sets and canonical deduplication. Generation reserves existing `eval*.jsonl`
+questions, including nested evaluation splits. `verifier_feedback.py` samples
+model attempts from training questions only, keeps answers accepted by the
+AST-backed exact verifier, and writes a canonical answer target rather than
+unverified generated reasoning. `train.py --init-checkpoint` initializes a
+new stage from compatible model weights with a fresh optimizer and verifies
+vocabulary/config compatibility.
+
+Focused tests cover curriculum boundaries, cumulative data, split disjointness,
+reserved-question avoidance, rejected/accepted attempts, nested evaluation
+leakage and checkpoint warm starts. These tests are scaffolding validation,
+not evidence of learning. An initial startup stopped before the first
+optimizer step because macOS AppleDouble `._*.jsonl` metadata was included by
+the training-file glob. The loader now excludes these sidecars and a regression
+test covers the case. A later attempt completed seeds 11 and 23 but could not
+generate seed 37 while an unscored setup's tiny-range evaluation files were
+still in the reserved-evaluation directory. Those failed-setup files were
+archived outside that directory; the missing seed was continued without
+replacing completed results. The continuation and excluded file hashes are
+recorded in `runs/curriculum/phase3_1/continuation.json`. The confidence
+thresholds and final-holdout exclusion were unchanged. No Phase 1 result or
+final-holdout score changed.
+The default generator smoke test wrote 60, 120, 180 and 3,180 cumulative
+training examples for levels 1–4; level 4 has 1,500 examples in each of its ID
+and OOD splits (500 per operation). This was a data-generation check only.
+
+**Milestone comparison rule:** Compare the model against the lookup-table and
+character 5-gram learning baselines, with non-overlapping confidence intervals.
+Report the exact arithmetic reference separately as a correctness ceiling; it
+is an algorithm, not a learning baseline, and scores 100% on supported
+operations. This preserves the project's goal of evaluating learned
+generalization without pretending a model can outperform an exact calculator.
+The detailed training configuration, seeds and confidence-interval procedure
+are preregistered below and implemented by `run_curriculum.py`. The final
+holdout remains sealed and must not be used for selection. Scaffolding validation:
+`pytest -q` reports 126 passed; repository Ruff and `git diff --check` pass.
+Two upstream `discord.py` deprecation warnings remain.
+
+### Milestone 3.1 experiment pre-registration
+
+- **Hypothesis:** Curriculum training followed by verifier rejection sampling
+  enables the model to solve previously unseen four- and five-digit arithmetic
+  problems better than lookup and character 5-gram learning baselines.
+- **Operations:** Addition, nonnegative subtraction and multiplication by one
+  digit only. The exact arithmetic reference is reported as a 100% correctness
+  ceiling, not a competitor.
+- **Data:** Four cumulative curriculum levels. Levels 1–3 use 20 train and 10
+  ID/OOD examples per operation at each level; level 4 adds 1,000 train and
+  500 ID plus 500 OOD examples per operation. Level-4 ID operands are
+  four-digit; level-4 OOD operands are five-digit. Three data seeds
+  (1701/1702/1703) are paired to model seeds (11/23/37). Every split is
+  canonical-disjoint from existing evaluation data and from the other splits.
+- **Training method:** Train level 1 on generated gold targets. For levels 2–4,
+  sample up to five model attempts per training question at temperature 0.8;
+  retain only answers accepted by the exact AST-backed verifier, and fine-tune
+  on those canonical answer targets. Rejected outputs and model explanations
+  are not used as supervision. Use the same architecture at all levels:
+  128-dimensional, 4-head, 1-layer Transformer with learned absolute
+  positions and dropout 0.1, block size 256, batch size 16, learning rate
+  3e-4, 100 warmup steps, and 7,500 optimizer steps per level (30,000 total
+  per seed). Each stage warm-starts model weights and starts a fresh optimizer.
+  Train on MPS; evaluate on CPU. Validation loss on the training corpus
+  selects checkpoints; ID/OOD sets do not tune them.
+- **Execution details:** Training validation runs every 300 steps for five
+  batches; checkpoints and progress are saved/reported every 750 steps.
+  Generation is capped at 160 new tokens for both the model and character
+  5-gram. Training RNG seeds are the model seed plus the zero-based stage
+  index; verifier-feedback RNG seeds are the model seed plus the one-based
+  stage number. A stage stops with an explicit error if fewer than two
+  verified records are accepted. The runner executes the complete 3-seed
+  protocol and refuses to overwrite existing run/data/evaluation directories.
+- **Baselines:** Lookup table and character 5-gram use the same verified
+  level-4 training records as the model and the same per-seed ID/OOD sets.
+  The exact arithmetic reference is reported separately.
+- **Primary metrics:** Exact-match answer accuracy on level-4 ID and OOD,
+  reported per operation and overall with 95% Wilson intervals per seed.
+  Report mean and sample standard deviation over the three seeds; do not pool
+  repeated evaluations into one interval.
+- **Positive-evidence rule:** In at least two of three seeds, the model's 95%
+  Wilson lower bound must exceed the upper bound of both learning baselines on
+  both level-4 ID and OOD. Otherwise report the result as null/inconclusive.
+- **Leakage rule:** `eval_final.jsonl` is excluded from all model scoring and
+  selection. The automatic canonical leakage guard may compare question
+  strings only; answer labels and final-set scores are not used.
+- **Run artifacts:** `runs/curriculum/phase3_1/protocol.json` captures the
+  protocol and source-file SHA-256 values. Per-seed `results.json` files record
+  stage data and checkpoint hashes, verifier acceptance counts, evaluation
+  hashes, metrics and baseline comparisons; the root `results.json` summarizes
+  the preregistered decision across seeds. The runner does not read or score
+  the final holdout.
+
+### Milestone 3.1 results
+
+The three-seed run completed. The operational continuation after seed 37's
+generation failure is documented above and in `continuation.json`; therefore
+interpret these results as exploratory rather than a fully confirmatory
+replication. No thresholds were changed, and all scored per-seed train/eval
+splits remained disjoint.
+
+| Model seed | Level-4 ID exact match (95% Wilson CI) | Level-4 OOD exact match (95% Wilson CI) | Learning-baseline comparison |
+|---:|---|---|---|
+| 11 | 27/1,500 (1.80%; 1.24–2.61) | 16/1,500 (1.07%; 0.66–1.73) | Met on both splits |
+| 23 | 0/1,500 (0%; 0–0.26) | 0/1,500 (0%; 0–0.26) | Did not meet |
+| 37 | 1/1,500 (0.07%; 0.01–0.38) | 1/1,500 (0.07%; 0.01–0.38) | Did not meet |
+
+Across seeds, mean model accuracy was **0.62% ± 1.02 percentage points** on
+ID and **0.38% ± 0.60 points** on OOD (mean ± sample SD). Lookup and character
+5-gram each scored 0/1,500 on both splits for every seed; the exact arithmetic
+reference scored 1,500/1,500. Only one of three seeds exceeded both learning
+baselines' upper confidence bounds on both splits, below the required two;
+the milestone criterion was **not met**. Verified level-4 training records
+were sparse (38/3,180, 31/3,180 and 31/3,180 for seeds 11, 23 and 37). Full
+per-operation metrics, acceptance counts, data hashes and checkpoints are
+preserved in `runs/curriculum/phase3_1/`.
+
+The reserved `eval/eval_final.jsonl` was excluded from scoring and selection.
+No final-holdout results were produced.
+
+### Phase 3.1b supervised-curriculum diagnostic preregistration
+
+This follow-up was registered after the Phase 3.1 result and before starting
+another training run. It investigates whether the very sparse accepted set
+(31–38 of 3,180 level-4 questions) is associated with poor results by training
+on all generated gold targets instead of model-generated attempts accepted by
+the verifier. This is a separate exploratory diagnostic, not a way to tune or
+rescore the previous experiment.
+
+- Use the same model seeds (11/23/37), architecture, MPS device, four
+  cumulative levels, stage sizes, optimizer settings and 7,500 steps per stage
+  as Phase 3.1. Pair with new data seeds 1704/1705/1706.
+- Train on all generated gold solutions and answers at each cumulative stage.
+  Do not sample model responses or use rejection-sampled records.
+- Generate fresh level-4 ID/OOD sets. The question-only guard reserves
+  `eval_final.jsonl`, all prior Phase 3.1 level-4 train/evaluation questions,
+  and each earlier seed's new generated training/evaluation questions. It also
+  checks each current seed's splits for overlap. Old low-level development
+  splits are not used as outcomes.
+- Evaluate only the new level-4 ID/OOD sets on CPU, report per-seed Wilson
+  intervals and the lookup, character 5-gram and exact arithmetic baselines.
+  Report the three-seed mean and sample SD. Do not compare the confidence
+  intervals as if this were a paired test: these are new question sets.
+- This diagnostic cannot satisfy the original Phase 3.1 confirmatory
+  criterion, and it does not authorize final-holdout scoring.
+- Save protocol/source/data/checkpoint hashes and results under
+  `runs/curriculum/phase3_1_supervised/`. The runner refuses to overwrite
+  existing run or data paths.
+
+### Phase 3.1b results
+
+The supervised diagnostic completed on all three seeds. The level-4 ID
+accuracy was **5.87% ± 0.75 percentage points** (mean ± sample SD), higher
+than Phase 3.1's 0.62% descriptive mean. Level-4 OOD accuracy was
+**0.31% ± 0.27 points**, not an improvement over the earlier run's 0.38%;
+neither approach shows reliable multi-digit generalization.
+
+| Model seed | Level-4 ID exact match (95% Wilson CI) | Level-4 OOD exact match (95% Wilson CI) |
+|---:|---|---|
+| 11 | 95/1,500 (6.33%; 5.21–7.68) | 7/1,500 (0.47%; 0.23–0.96) |
+| 23 | 75/1,500 (5.00%; 4.01–6.22) | 7/1,500 (0.47%; 0.23–0.96) |
+| 37 | 94/1,500 (6.27%; 5.15–7.61) | 0/1,500 (0%; 0–0.26) |
+
+Lookup and character 5-gram each scored 0/1,500 on both splits for all seeds;
+the exact arithmetic reference scored 1,500/1,500. Since this follow-up used
+fresh evaluation questions, comparisons with Phase 3.1 are descriptive, not
+paired statistical tests. Gold-supervised training raises ID scores but does
+not resolve OOD arithmetic; this suggests sparse rejection-sampled data may
+have contributed to the first run's low ID scores, but does not establish
+causation. Full metrics and hashes are in
+`runs/curriculum/phase3_1_supervised/`. The final holdout remained unscored.
+
+## Evaluation repair (2026-11-30)
+
+The existing neural, scale-sweep, and format-ablation results remain unchanged.
+The following reporting additions are infrastructure work only and establish no
+new model capability:
+
+- the lookup-table and character 5-gram baselines are joined by an exact
+  arithmetic reference that reuses the supported-operation calculator from
+  `math_solver.py`. It is a deterministic correctness reference, not an
+  independent verifier or a learning baseline;
+- exact-match and well-formed metrics are reported for 1–3, 4, and 5+ operand
+  digit bands;
+- synthetic generation reserves `eval_final.jsonl` as a reporting-only split;
+  the standard evaluator requires `--include-final` to read it and records
+  SHA-256 hashes for every evaluated split;
+- pytest import setup now supports both `python -m pytest` and direct `pytest`.
+
+These reporting additions have not been used to retrain or select a model.
+Existing experiment tables are preserved as recorded; the new reference
+baseline and final split have not been applied retroactively to those runs.
+Validation after these additions: 47 tests passed and Ruff passed. No training
+run was started.
+
+## Reserved final holdout
+
+`eval/eval_final.jsonl` is generated and reserved for final reporting only. It
+contains 2,000 four-digit OOD records (500 per operation), generated with
+seed 1340 after the existing training, ID and OOD seeds 1337, 1338 and 1339.
+Its SHA-256 is
+`df6132819579ed561baae9615fadcd24b16f809f49c4e5af65962335c7125b4f`.
+The existing training, ID and OOD file hashes match the registered scale-sweep
+artifacts, and the four question sets were verified disjoint. No model or
+baseline has been evaluated on this final set. Do not inspect final-set scores
+until the model configuration and reporting protocol are locked; then opt in
+with `python evaluate.py --include-final`.
+
 | Experiment | Hypothesis | Baselines | Pre-registered criterion | Seeds | Result (mean, 95% CI) |
 |---|---|---|---|---|---|
 | Phase 0 — hygiene | Verify test/CI plumbing only | None | No mathematical-capability claim | 7 | CPU smoke run: 50 steps; held-out math accuracy not measured. |
@@ -381,8 +643,8 @@ registered scale-sweep conclusions.
 ## Validation
 
 - `ruff check .`: passed.
-- `python3 -m pytest -q`: 44 passed; two upstream `discord.py` deprecation
-  warnings.
+- `python3 -m pytest -q` and `pytest -q`: 47 passed; two upstream
+  `discord.py` deprecation warnings.
 - A CPU training test now compares two fresh runs with the same seed and
   configuration: their loss curves, validation metrics, and model weights
   match exactly. It also checks that a resumed run matches an uninterrupted
@@ -393,10 +655,8 @@ registered scale-sweep conclusions.
 - Learned-absolute and rotary position encodings both pass CPU forward and
   checkpoint round-trip tests; the registered three-seed MPS/CPU ablation is
   complete.
-- The standalone `pytest -q` entry point failed collection because it did not
-  put the repository root on `sys.path` (seven root-module import errors).
-  Running pytest as a Python module resolved the invocation issue; no test
-  failures remain.
+- Pytest's project configuration now adds the repository root to the import
+  path, so both documented invocations work.
 - `git diff --check`: passed.
 
 ## Dataset and implementation notes

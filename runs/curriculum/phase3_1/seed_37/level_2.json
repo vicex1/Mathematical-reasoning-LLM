@@ -1,0 +1,171 @@
+{
+  "steps": 7500,
+  "batch_size": 16,
+  "block_size": 256,
+  "checkpoint_interval": 750,
+  "lr": 0.0003,
+  "eval_interval": 300,
+  "eval_iters": 5,
+  "log_interval": 750,
+  "warmup_steps": 100,
+  "seed": 38,
+  "n_embd": 128,
+  "n_head": 4,
+  "n_layer": 1,
+  "dropout": 0.1,
+  "position_encoding": "learned_absolute",
+  "data_dir": "data",
+  "train_jsonl_dir": "/Volumes/EXTREME SSD/Mathematics/Programming/Maths LLm/math_llm_starter/data/curriculum/phase3_1/seed_37/feedback/level_2",
+  "eval_dir": "/Volumes/EXTREME SSD/Mathematics/Programming/Maths LLm/math_llm_starter/eval",
+  "include_toy": false,
+  "include_txt": false,
+  "resume": false,
+  "init_checkpoint": "/Volumes/EXTREME SSD/Mathematics/Programming/Maths LLm/math_llm_starter/runs/curriculum/phase3_1/seed_37/level_1.pt",
+  "data_format": "plain",
+  "checkpoint": "/Volumes/EXTREME SSD/Mathematics/Programming/Maths LLm/math_llm_starter/runs/curriculum/phase3_1/seed_37/level_2.pt",
+  "device": "mps",
+  "cpu_threads": 1,
+  "model": {
+    "block_size": 256,
+    "n_embd": 128,
+    "n_head": 4,
+    "n_layer": 1,
+    "dropout": 0.1,
+    "position_encoding": "learned_absolute"
+  },
+  "initial_checkpoint_sha256": "40482230d6738765c671db27629ab3ac595f2c925b44d910003df2d46e140554",
+  "best_validation_loss": 0.6808874368667602,
+  "best_step": 300,
+  "loss_curve": [
+    {
+      "step": 0,
+      "train": 2.9345120429992675,
+      "val": 2.9220150470733643
+    },
+    {
+      "step": 300,
+      "train": 0.006878666300326586,
+      "val": 0.6808874368667602
+    },
+    {
+      "step": 600,
+      "train": 0.0009121503797359764,
+      "val": 1.0078439235687255
+    },
+    {
+      "step": 900,
+      "train": 0.0004944163549225778,
+      "val": 1.064180040359497
+    },
+    {
+      "step": 1200,
+      "train": 0.00022730453638359905,
+      "val": 1.1423852086067199
+    },
+    {
+      "step": 1500,
+      "train": 0.00020063698466401547,
+      "val": 1.0924533367156983
+    },
+    {
+      "step": 1800,
+      "train": 0.00012727200373774394,
+      "val": 1.0594806790351867
+    },
+    {
+      "step": 2100,
+      "train": 0.00011364323145244271,
+      "val": 1.1150688171386718
+    },
+    {
+      "step": 2400,
+      "train": 0.00029135279764886947,
+      "val": 1.1746245622634888
+    },
+    {
+      "step": 2700,
+      "train": 7.899308257037773e-05,
+      "val": 1.3847022294998168
+    },
+    {
+      "step": 3000,
+      "train": 4.282691370462999e-05,
+      "val": 1.1694761514663696
+    },
+    {
+      "step": 3300,
+      "train": 7.107195851858705e-05,
+      "val": 1.1037866711616515
+    },
+    {
+      "step": 3600,
+      "train": 0.00022868483792990447,
+      "val": 1.2486952304840089
+    },
+    {
+      "step": 3900,
+      "train": 5.459864769363776e-05,
+      "val": 1.2647122383117675
+    },
+    {
+      "step": 4200,
+      "train": 0.00013763208116870373,
+      "val": 1.2589209794998169
+    },
+    {
+      "step": 4500,
+      "train": 2.2116065156296828e-05,
+      "val": 1.1917344808578492
+    },
+    {
+      "step": 4800,
+      "train": 2.6747371884994207e-05,
+      "val": 1.2485407829284667
+    },
+    {
+      "step": 5100,
+      "train": 2.3165435777627863e-05,
+      "val": 1.3508209824562072
+    },
+    {
+      "step": 5400,
+      "train": 3.11906336719403e-05,
+      "val": 1.1997848749160767
+    },
+    {
+      "step": 5700,
+      "train": 0.000137188435473945,
+      "val": 1.230389666557312
+    },
+    {
+      "step": 6000,
+      "train": 2.102421458403114e-05,
+      "val": 1.2775560855865478
+    },
+    {
+      "step": 6300,
+      "train": 0.00013489651828422212,
+      "val": 1.1568767547607421
+    },
+    {
+      "step": 6600,
+      "train": 2.5264239229727537e-05,
+      "val": 1.206302535533905
+    },
+    {
+      "step": 6900,
+      "train": 1.5134693785512355e-05,
+      "val": 1.2388232469558715
+    },
+    {
+      "step": 7200,
+      "train": 1.838802818383556e-05,
+      "val": 1.2746319055557251
+    },
+    {
+      "step": 7500,
+      "train": 3.039388593606418e-05,
+      "val": 1.205460786819458
+    }
+  ]
+}

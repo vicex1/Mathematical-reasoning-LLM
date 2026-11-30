@@ -6,7 +6,7 @@ import threading
 import discord
 from discord import app_commands
 
-from math_solver import verify_math_answer
+from math_solver import calculate_expected_answer, verify_math_answer
 from model import complete, format_prompt, load_checkpoint
 
 CHECKPOINT = Path("checkpoints/math_transformer.pt")
@@ -24,6 +24,9 @@ def answer(prompt):
     question = prompt
     unknown = sorted(set(ch for ch in question if ch not in tokenizer.stoi))
     if unknown:
+        exact_answer = calculate_expected_answer(question)
+        if exact_answer is not None:
+            return f"Answer: {exact_answer}\nMath solver: exact AST result."
         return "Unsupported character(s): " + ", ".join(repr(ch) for ch in unknown)
     prompt = format_prompt(question)
     with _inference_lock:

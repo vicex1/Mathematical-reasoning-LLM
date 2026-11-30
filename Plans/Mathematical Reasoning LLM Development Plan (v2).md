@@ -33,18 +33,22 @@ The repository contains a small decoder-only Transformer (character-level, PyTor
 - Loss masking so that only the assistant response contributes to the loss.
 - Best-validation checkpointing and a run-configuration JSON saved beside each checkpoint.
 - Evaluation script with in-distribution and out-of-distribution sets, per-operation exact-match accuracy and well-formed rate.
-- Exact-string leak check between training and evaluation questions.
+- Canonical-form leak checks between training and evaluation questions.
+- Batched evaluation with Wilson intervals, operand-digit bands, lookup, character 5-gram and exact arithmetic reference baselines.
 - Safe checkpoint loading (`weights_only=True`) and tests that independently recompute generated answers.
 
-### 2.2 Known defects, in order of impact
+### 2.2 Audit of previously identified defects (2026-11-30)
 
-1. **Training windows are not aligned to examples.** `sample_batch` draws random 128-character windows from the concatenated corpus, while examples are about 90 characters. Many windows start mid-answer, so the model is trained to emit answer digits without seeing the question, and learned absolute positions at training do not match inference, where the prompt always begins at position 0. This is the plan's "context window must fit complete examples" requirement, and it is **not** yet satisfied.
-2. **Training data is silently duplicated.** `generate_data.py` writes both `.txt` and `.jsonl` by default and `train.py` loads both directories, so each example is seen twice. Step counts and effective epochs are therefore misreported.
-3. **The solution text contains no reasoning.** `"Add the two numbers: a + b = ans. Answer: ans"` restates the answer. The model must compute the result in a single forward pass at the `=` sign. There is no trace against which step validity can be measured.
-4. **The dataset is tiny** (about 800 training examples). This is a memorisation regime. The 4-digit OOD set tests length extrapolation with learned absolute positions, which typically fails; expect near-zero OOD accuracy initially. That is a legitimate finding, not a bug.
-5. **Tautological asserts** in `generate_data.py` (for example `assert answer == a + b` immediately after `answer = a + b`). The "verified" claim in the generator is vacuous. The real verification is the independent regex recomputation in the tests.
-6. **Chat and Discord input handling is misleading.** Out-of-vocabulary characters are silently deleted, so `5 × 3` becomes `5  3` and is answered anyway. Sampling temperature is 0.7, which is wrong for arithmetic. The Discord handler runs blocking inference on the event loop.
-7. **Smaller items:** no resume support (optimizer, step and RNG state are not saved); evaluation is unbatched and reports no confidence intervals; the leak check misses commutative or near-duplicate questions (`3 + 5` versus `5 + 3`); `MathTransformer.generate` is dead code and ignores EOS; `math` is unused in `model.py`; attention uses a per-head Python loop; CI installs the full CUDA torch wheel; `ruff` is configured but never run.
+The original audit findings are retained here with their current disposition:
+
+1. **Training windows crossing examples: fixed.** Training now samples complete, padded examples and masks padding targets. The configured context length is checked against the longest rendered example before training.
+2. **Duplicate TXT/JSONL training data: fixed.** JSONL is the default training format; TXT is opt-in. Canonical-question deduplication applies across loaded formats.
+3. **No useful reasoning trace: still a research limitation.** Plain targets provide short operation labels, not reasoning. Scratchpad targets include generator-supplied column operations, but these are not model-derived or independently checked step proofs.
+4. **Small dataset and length extrapolation: dataset size improved; generalization remains unsolved.** The default corpus has 10,000 training examples and 500 examples per operation in each evaluation split. The recorded scale sweep reached about 43-45% ID accuracy at 30k steps but near-zero four-digit OOD accuracy.
+5. **Tautological generator assertions: fixed.** Independent answer recomputation is covered by tests.
+6. **Chat and Discord inference: fixed.** Unsupported characters are rejected, arithmetic decoding is greedy, and Discord inference runs outside the event loop with serialized model access.
+7. **Resume, measurement, and hygiene: implemented.** Resume state includes model, optimizer, step, configuration and RNG state; evaluation is batched and reports Wilson intervals; multi-seed runs, lookup and character 5-gram baselines, memorisation probes and canonical leak checks are present. CI runs Ruff and installs CPU Torch; attention uses scaled-dot-product attention.
+8. **Remaining measurement caveat:** the exact arithmetic reference uses the same supported-operation calculator as the runtime verifier. It is a deterministic correctness reference, not an independent verifier or a learning baseline. The newly generated `eval_final.jsonl` is reserved for final reporting and must not be used for model selection.
 
 ---
 
@@ -161,6 +165,39 @@ Implement an AST (numbers, variables, add, subtract, multiply, divide, equality,
 
 **Acceptance criteria:** expressions round-trip through parse and print; invalid transformations are rejected with a stated reason; every accepted transformation names its rule; differential tests pass on a pre-registered number of random cases.
 
+**Acceptance review (2026-11-30):** The scoped Phase 2 acceptance criteria are
+complete. `math_ast.py` covers
+exact rational numbers, variables, grouping, negation, arithmetic, integer
+powers, square roots, plus/minus and equality. It provides parsing, printing,
+exact evaluation, canonical forms, path-addressed rule application, and
+reasons for rejected preconditions. Current rules cover constant evaluation,
+arithmetic identities, commutation, distribution and equality balancing.
+Adjacent letters parse as implicit multiplication; underscore identifiers
+support multi-character variable names. Rule applications accept explicit
+nonzero and nonnegative variable assumptions; unknown side conditions are
+rejected conservatively.
+With fixed seeds 20261130, 20261202 and 20261201, tests include 200 random
+expression evaluations, 200 equality expressions checked at up to five
+boundary values (at least 800 defined evaluations), and 200 rewrite cases.
+Every implemented rule is included; each rewrite is checked at five boundary
+values against SymPy. Invalid preconditions, domain assumptions, parse/print
+round trips, structural equality and named rejection reasons have focused
+tests. SymPy remains test-only.
+Canonicalization combines and expands sparse rational polynomials up to degree
+32 and 256 terms, falling back to structural normalization for unsupported or
+larger expressions; it is not a complete algebraic equivalence procedure.
+The AST parser/evaluator are used by the runtime answer verifier for supported
+integer-valued arithmetic and single-variable linear equations in `x`. Chat
+and Discord return an exact AST answer for supported inputs containing
+characters absent from the model tokenizer; tokenizable questions retain model
+generation followed by verification. Rewrite actions are not yet the model's
+output policy.
+
+This completion is scoped: it does not claim arbitrary equation solving,
+general symbolic equivalence, a proof checker, or model-guided rewrite
+discovery. Phase 1's arithmetic generalization result remains negative and
+unchanged.
+
 ### Phase 3: Curriculum and the first learning environment
 
 **Objective:** Teach progressively, with the verifier in the loop.
@@ -175,7 +212,31 @@ The curriculum is modular. Each concept has prerequisites, generated exercises, 
 
 **Define "instruction" concretely.** For a from-scratch model, instruction means one of: (a) supervised training on curriculum data, or (b) in-context examples (which small models use poorly). The feedback loop is: sample attempts, keep those the verifier accepts, fine-tune on them (rejection sampling or STaR-style expert iteration), and optionally reinforce on verified success. Document which mechanism each experiment uses.
 
-**Milestone 3.1 (first meaningful milestone):** a model that learns multi-digit arithmetic through curriculum training plus verifier feedback and solves previously unseen problems with independently verified answers, beating the baselines from Phase 1 with non-overlapping confidence intervals.
+**Milestone 3.1 (first meaningful milestone):** a model that learns multi-digit arithmetic through curriculum training plus verifier feedback and solves previously unseen problems with independently verified answers, beating the Phase 1 learning baselines (lookup and character 5-gram) with non-overlapping confidence intervals. Report the exact arithmetic reference separately as a correctness ceiling, not a competitor: it is an algorithm rather than a learning baseline and scores 100% on its supported domain.
+
+**Scaffold progress (2026-11-30):** The repository now has four cumulative
+arithmetic data levels, disjoint ID/OOD development splits, AST-verified
+rejection sampling, and a model-weight warm start for moving between training
+stages. The initial arithmetic scope is addition, nonnegative subtraction and
+multiplication by one digit. The feedback corpus stores only canonical
+verified answers, not model-generated explanations. This is infrastructure
+only: defaults use small samples for the finite one-digit levels and 1,000
+training/500 per operation in each level-4 development split.
+
+**Milestone 3.1 status:** The three-seed experiment completed but did not meet
+its learning-evidence criterion. Its low accuracy, sparse verifier-accepted
+level-4 data, and operational continuation are documented in `RESULTS.md`.
+The subsequent gold-supervised diagnostic raised ID accuracy but remained
+below 0.5% on OOD; neither training method demonstrates reliable arithmetic
+generalization. Do not advance to algebra on the basis of these results.
+
+**Comparison rule selected (2026-11-30):** Compare the learned model against
+the lookup-table and character 5-gram baselines. Report the exact arithmetic
+reference as a separate correctness ceiling, not a competitor. Before training,
+register the run configuration, seeds, and detailed confidence-interval
+decision procedure in `RESULTS.md`; the current preregistration is recorded
+there. The run did not meet the criterion; the reserved final holdout remains
+unused.
 
 Only after this is demonstrated should work proceed to algebra.
 
@@ -234,30 +295,40 @@ Protocol: teach arithmetic, evaluate; teach algebra, evaluate; re-evaluate arith
 
 ---
 
-## 7. Immediate priorities
+## 7. Phase status and next gate
 
-Implement **Phase 1 only** in this pass. Do not build the AST, symbolic engine or proof checker yet.
+**Phase 1 engineering and measurement criteria are complete.** The three-format
+ablation, positional-encoding comparison and diagnostic scale sweep have been
+run and documented in `RESULTS.md`. The format and positional comparisons did
+not meet their pre-registered improvement criteria, and the scale sweep did
+not demonstrate reliable four-digit generalization.
 
-### Priority 1: Audit and stabilise
+The Priority 1 list below is a completion record, not an instruction to repeat
+the work. Phase 2's scoped AST and checked-rule acceptance criteria are
+complete; the general symbolic engine, proof checker and verifier-guided
+learning environment are not complete. Reliable arithmetic generalization has
+not been demonstrated; Phase 2 does not change that Phase 1 result. Further
+model experiments require pre-registered metrics, baselines, thresholds and
+seeds, and must keep `eval_final.jsonl` untouched until final reporting.
 
-Tasks, in order:
+### Priority 1 completion record
 
-1. Fix example-aligned sampling (Section 2.2, item 1) and add a test that every sampled sequence begins at a `User:` boundary and fits in `block_size`.
-2. Load a single training format; add a test that no example is loaded twice.
-3. Remove tautological asserts; keep independent verification in tests.
-4. Fix chat and Discord input handling and decoding defaults; test that out-of-vocabulary input is rejected.
-5. Add resume support with a test that resumed training matches uninterrupted training for the same seed.
-6. Add batched evaluation, Wilson intervals, a multi-seed runner, lookup-table and n-gram baselines, a memorisation probe, and canonical-form leak checking.
-7. Scale the generated datasets (10k to 50k training examples; at least 500 per operation per evaluation split).
-8. Run the format ablation (plain, reversed-digit, scratchpad) with at least 3 seeds each.
-9. Clean-up: remove dead code and unused imports, switch attention to `F.scaled_dot_product_attention` if tests confirm identical behaviour, run `ruff`, switch CI to the CPU torch wheel.
+1. Complete-example sampling and context-length validation: done and tested.
+2. Single default training format and cross-format canonical deduplication: done and tested.
+3. Removal of tautological assertions and independent test verification: done.
+4. Input validation, greedy arithmetic decoding and non-blocking Discord inference: done and tested.
+5. Resume support and equivalence testing against uninterrupted CPU training: done.
+6. Batched evaluation, Wilson intervals, multi-seed runner, baselines, memorisation probes and canonical leak checks: implemented.
+7. Dataset scale: 10,000 training examples and at least 500 examples per operation in each evaluation split; larger scale remains optional, not evidence of progress by itself.
+8. Three-format ablation with at least three seeds: complete; no format winner.
+9. Scaled-dot-product attention, Ruff in CI and CPU Torch in CI: implemented and tested.
 
-Preserve existing functionality and the existing test suite.
+### Next gate
 
-### Later priorities (do not start now)
-
-- Priority 2: AST design, rule interface, SymPy differential tests.
-- Priority 3: first learning environment with verifier feedback.
+- Phase 2 acceptance is complete for the documented scope; do not relabel its
+  bounded engine as a general solver or proof checker.
+- Phase 3: first learning environment with verifier feedback, using a finite
+  action space (rewrite rule and AST location) rather than free-text actions.
 - Priority 4: demonstrate Milestone 3.1.
 
 ---
@@ -280,21 +351,27 @@ The ultimate goal is not a model that knows the quadratic formula. It is a syste
 
 ## 9. Instructions to the coding agent
 
-Before modifying the repository:
+Phase 1 engineering and measurement criteria are complete, and Phase 2's
+scoped acceptance criteria are met. Phase 1 did not demonstrate reliable
+arithmetic generalization. Keep the AST and rewrite system modular from the
+neural proposer. The runtime verifier may use the AST's public parser and
+evaluator; do not add SymPy to runtime or use the symbolic engine to supply
+answers during model-capability evaluations.
 
-1. Read the entire codebase, `README.md`, `RESULTS.md` and `SECURITY.md`.
-2. Read Section 2 of this plan and check each listed defect against the code yourself; report any that are wrong.
-3. Produce a concise architecture assessment.
-4. Propose a concrete implementation plan for Priority 1, listing files to modify or create and any breaking changes (for example, changed checkpoint format or dataset layout).
+For Phase 2 work:
 
-Then implement Priority 1 only.
-
-After implementation:
-
-- Run the complete test suite and document any failures.
-- Add tests for all new functionality.
-- Update `README.md` and `RESULTS.md` using the results table template in Section 4, with confidence intervals and baselines.
-- Report changed files, architectural decisions, test results, ablation results and remaining limitations.
+- Read the existing implementation and tests before changing interfaces.
+- Add focused tests for every new rule, including invalid preconditions and
+  explicit rejection reasons.
+- Use SymPy only as a test oracle; do not add it to the runtime reasoning path.
+- Use deterministic randomized differential tests with a recorded seed and
+  case count. Compare accepted rewrites for semantic equivalence, not just
+  parser or formatter behavior.
+- Do not claim Phase 3, proof-construction or model-learning capabilities
+  until those phases have their own implementation and registered evaluation.
+- Update this plan, `README.md` and `RESULTS.md` to distinguish completed
+  implementation from demonstrated capabilities and remaining limitations.
+- Run the complete test suite and lint checks before reporting completion.
 
 Rules:
 

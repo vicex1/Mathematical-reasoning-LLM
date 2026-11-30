@@ -1,6 +1,8 @@
 import argparse
+import hashlib
 import json
 import math
+import re
 from pathlib import Path
 
 from data_format import parse_answer
@@ -59,6 +61,7 @@ def summarize_predictions(records, predictions, outputs=None):
         op: {"count": 0, "correct": 0, "well_formed": 0, "failures": []}
         for op in OPS
     }
+    digit_bands = {}
     if outputs is None:
         outputs = ["" if predicted is None else str(predicted) for predicted in predictions]
     for record, predicted, output in zip(records, predictions, outputs):
@@ -85,10 +88,48 @@ def summarize_predictions(records, predictions, outputs=None):
                 "output": output,
             })
 
+        operands = [int(value) for value in re.findall(r"\d+", record["question"])]
+        operand_digits = max((len(str(value)) for value in operands), default=0)
+        if operand_digits <= 3:
+            digit_band = "1-3_digit_operands"
+        elif operand_digits == 4:
+            digit_band = "4_digit_operands"
+        else:
+            digit_band = "5_plus_digit_operands"
+        band = digit_bands.setdefault(
+            digit_band,
+            {"count": 0, "correct": 0, "well_formed": 0, "failures": []},
+        )
+        band["count"] += 1
+        if predicted is not None:
+            band["well_formed"] += 1
+        if predicted == expected:
+            band["correct"] += 1
+        elif len(band["failures"]) < 5:
+            band["failures"].append({
+                "question": record["question"],
+                "expected": expected,
+                "predicted": predicted,
+                "output": output,
+            })
+
     total = sum(result["count"] for result in metrics.values())
     correct = sum(result["correct"] for result in metrics.values())
     well_formed = sum(result["well_formed"] for result in metrics.values())
     for result in metrics.values():
+        result["exact_match_accuracy"] = _rate(
+            result["correct"], result["count"]
+        )
+        result["well_formed_rate"] = _rate(
+            result["well_formed"], result["count"]
+        )
+        result["exact_match_ci95"] = wilson_interval(
+            result["correct"], result["count"]
+        )
+        result["well_formed_ci95"] = wilson_interval(
+            result["well_formed"], result["count"]
+        )
+    for result in digit_bands.values():
         result["exact_match_accuracy"] = _rate(
             result["correct"], result["count"]
         )
@@ -112,6 +153,7 @@ def summarize_predictions(records, predictions, outputs=None):
         "exact_match_ci95": overall_accuracy_ci,
         "well_formed_ci95": overall_well_formed_ci,
         "per_op": metrics,
+        "per_operand_digit_band": digit_bands,
     }
 
 
@@ -122,16 +164,22 @@ def evaluate_checkpoint(
     max_new_tokens=300,
     batch_size=16,
     device="auto",
+    include_final=False,
 ):
     if device == "auto":
         device = default_device()
     model, tokenizer, device = load_checkpoint(checkpoint, device=device)
     sets = {}
-    for set_name in ("eval_id", "eval_ood"):
+    set_names = ["eval_id", "eval_ood"]
+    if include_final:
+        set_names.append("eval_final")
+    data_hashes = {}
+    for set_name in set_names:
         path = Path(eval_dir) / f"{set_name}.jsonl"
         records = _read_jsonl_records(path, {"op", "question", "answer"})
         if limit is not None:
             records = records[:limit]
+        data_hashes[set_name] = hashlib.sha256(path.read_bytes()).hexdigest()
         sets[set_name] = evaluate_records(
             model, tokenizer, device, records, max_new_tokens, batch_size
         )
@@ -140,6 +188,7 @@ def evaluate_checkpoint(
         "max_new_tokens": max_new_tokens,
         "batch_size": batch_size,
         "device": device,
+        "evaluation_data_sha256": data_hashes,
         "sets": sets,
     }
 
@@ -167,6 +216,12 @@ def _print_results(results):
                     f"predicted {failure['predicted']})\n"
                     f"    output: {failure['output']}"
                 )
+        for band, result in metrics["per_operand_digit_band"].items():
+            print(
+                f"  {band}: {result['correct']}/{result['count']} "
+                f"({result['exact_match_accuracy']:.3f})"
+                f" CI {result['exact_match_ci95']}"
+            )
 
 
 def main():
@@ -180,6 +235,11 @@ def main():
     parser.add_argument("--limit", type=int)
     parser.add_argument("--max-new-tokens", type=int, default=300)
     parser.add_argument("--batch-size", type=int, default=16)
+    parser.add_argument(
+        "--include-final",
+        action="store_true",
+        help="Evaluate eval_final.jsonl for final reporting only; do not use for model selection",
+    )
     parser.add_argument(
         "--device", choices=("auto", "cpu", "cuda", "mps"), default="auto"
     )
@@ -205,6 +265,7 @@ def main():
         max_new_tokens=args.max_new_tokens,
         batch_size=args.batch_size,
         device=args.device,
+        include_final=args.include_final,
     )
     _print_results(results)
     results_path = args.checkpoint.parent / "eval_results.json"

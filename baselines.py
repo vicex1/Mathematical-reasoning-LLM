@@ -2,6 +2,7 @@ from collections import Counter, defaultdict
 
 from data_format import canonical_question, parse_answer, render
 from evaluate import summarize_predictions
+from math_solver import calculate_expected_answer
 from model import EOS, format_prompt
 
 
@@ -56,11 +57,17 @@ class CharacterNgram:
         ]
 
 
-def evaluate_baselines(training_records, records, format_name="plain"):
+def evaluate_baselines(
+    training_records, records, format_name="plain", max_new_tokens=300
+):
     lookup = lookup_predictions(training_records, records)
     ngram = CharacterNgram(training_records, format_name=format_name)
-    ngram_predictions = ngram.predictions(records)
+    ngram_predictions = ngram.predictions(records, max_new_tokens=max_new_tokens)
+    algorithmic_predictions = [
+        calculate_expected_answer(record["question"]) for record in records
+    ]
     return {
         "lookup_table": summarize_predictions(records, lookup),
         "character_5gram": summarize_predictions(records, ngram_predictions),
+        "algorithmic": summarize_predictions(records, algorithmic_predictions),
     }

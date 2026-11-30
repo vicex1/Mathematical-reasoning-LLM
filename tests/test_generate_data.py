@@ -64,6 +64,23 @@ def test_generated_splits_use_independent_seeds_and_canonical_dedup(tmp_path):
     assert id_questions.isdisjoint(ood_questions)
     assert all(len([r for r in id_records if r["op"] == op]) == 10 for op in OPS)
 
+    final_path = eval_dir / "eval_final.jsonl"
+    assert final_path.exists()
+    final_records = [
+        json.loads(line) for line in final_path.read_text().splitlines()
+    ]
+    assert len(final_records) == 10 * len(OPS)
+    final_questions = {
+        canonical_question(record["question"]) for record in final_records
+    }
+    assert final_questions.isdisjoint(train_questions)
+    assert final_questions.isdisjoint(id_questions)
+    assert final_questions.isdisjoint(ood_questions)
+    assert all(
+        sum(record["op"] == op for record in final_records) == 10
+        for op in OPS
+    )
+
 
 def test_default_generation_meets_phase_one_sample_sizes(tmp_path):
     train_path, id_path, ood_path = generate_dataset(

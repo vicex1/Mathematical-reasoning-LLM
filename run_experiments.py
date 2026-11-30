@@ -188,7 +188,11 @@ def _aggregate(results):
                         "seeds": len(values),
                     }
             for split in ("eval_id", "eval_ood"):
-                for baseline_name in ("lookup_table", "character_5gram"):
+                for baseline_name in (
+                    "lookup_table",
+                    "character_5gram",
+                    "algorithmic",
+                ):
                     for metric in ("exact_match_accuracy", "well_formed_rate"):
                         values = [
                             run["baselines"][split][baseline_name][metric]

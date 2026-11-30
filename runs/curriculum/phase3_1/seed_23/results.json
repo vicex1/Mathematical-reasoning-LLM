@@ -1,0 +1,1598 @@
+{
+  "seed": 23,
+  "data_seed": 1702,
+  "checkpoint": "/Volumes/EXTREME SSD/Mathematics/Programming/Maths LLm/math_llm_starter/runs/curriculum/phase3_1/seed_23/level_4.pt",
+  "checkpoint_sha256": "32417b5451ec568f0301556ec68b62f01707d1b500b2dfe6c1f92e00e6623bbf",
+  "training_data_sha256": "b43242a5a0f52149b7ea68480c4e597f3ba0e96571f444ebacab03aa380e26b6",
+  "evaluation_data_sha256": {
+    "eval_id": "e043981686a28144b958c78d5b4178ca8d2a08d853f8ce39f2d5e6075a82135c",
+    "eval_ood": "99eff9e03f425f5ae460438ed35bc01a1e7a80316d313288f56f1ba833532660"
+  },
+  "stage_acceptance": {
+    "level_2": {
+      "accepted": 29,
+      "attempts_used_mean": 2.793103448275862,
+      "source_count": 120,
+      "verified_data_sha256": "7c574753f556ba41eecc676e393717e4d285676992279c7d240d72680be1d282"
+    },
+    "level_3": {
+      "accepted": 28,
+      "attempts_used_mean": 1.1785714285714286,
+      "source_count": 180,
+      "verified_data_sha256": "9264e777525ff47ab27c426736e59e6c33b9562a18259a79d1170f54bc291b43"
+    },
+    "level_4": {
+      "accepted": 31,
+      "attempts_used_mean": 1.2580645161290323,
+      "source_count": 3180,
+      "verified_data_sha256": "b43242a5a0f52149b7ea68480c4e597f3ba0e96571f444ebacab03aa380e26b6"
+    }
+  },
+  "stage_runs": {
+    "level_1": {
+      "training_record_count": 60,
+      "training_data_sha256": "922ea1bd3437952fa93315aaf059ade629b5295e02e3c31d73bdd368f2378938",
+      "checkpoint_sha256": "d1deaa22f635577d20511cf59bff255ece5d7dcd951f02e5cd632284e40abb3e"
+    },
+    "level_2": {
+      "training_record_count": 29,
+      "training_data_sha256": "7c574753f556ba41eecc676e393717e4d285676992279c7d240d72680be1d282",
+      "checkpoint_sha256": "55c52e84daa95da306f5e77551be85d4ae824f6c84cfe2f0f00c8940d0c413cf"
+    },
+    "level_3": {
+      "training_record_count": 28,
+      "training_data_sha256": "9264e777525ff47ab27c426736e59e6c33b9562a18259a79d1170f54bc291b43",
+      "checkpoint_sha256": "b4168fafe3e2caa2114843490ff9ca89493bed1e6309f1180f30ea81c66e3059"
+    },
+    "level_4": {
+      "training_record_count": 31,
+      "training_data_sha256": "b43242a5a0f52149b7ea68480c4e597f3ba0e96571f444ebacab03aa380e26b6",
+      "checkpoint_sha256": "32417b5451ec568f0301556ec68b62f01707d1b500b2dfe6c1f92e00e6623bbf"
+    }
+  },
+  "model": {
+    "eval_id": {
+      "count": 1500,
+      "correct": 0,
+      "exact_match_accuracy": 0.0,
+      "well_formed": 912,
+      "well_formed_rate": 0.608,
+      "exact_match_ci95": [
+        2.168404344971009e-19,
+        0.002554524359480413
+      ],
+      "well_formed_ci95": [
+        0.5830479846010275,
+        0.6324002381373248
+      ],
+      "per_op": {
+        "add": {
+          "count": 500,
+          "correct": 0,
+          "well_formed": 460,
+          "failures": [
+            {
+              "question": "What is 6808 + 3950?",
+              "expected": 10758,
+              "predicted": 4,
+              "output": " Answer: Answer: Answer: 4"
+            },
+            {
+              "question": "What is 5121 + 2797?",
+              "expected": 7918,
+              "predicted": 1,
+              "output": " Answer: Answer: Answer: 1"
+            },
+            {
+              "question": "What is 3352 + 8429?",
+              "expected": 11781,
+              "predicted": 1,
+              "output": " Answer: Answer: Answer: 1"
+            },
+            {
+              "question": "What is 1898 + 4944?",
+              "expected": 6842,
+              "predicted": 1,
+              "output": " Answer: Answer: Answer: 1"
+            },
+            {
+              "question": "What is 8025 + 4295?",
+              "expected": 12320,
+              "predicted": 1,
+              "output": " Answer: Answer: Answer: 1"
+            }
+          ],
+          "exact_match_accuracy": 0.0,
+          "well_formed_rate": 0.92,
+          "exact_match_ci95": [
+            0.0,
+            0.007624618530903363
+          ],
+          "well_formed_ci95": [
+            0.8928931229079627,
+            0.9407021975260784
+          ]
+        },
+        "sub": {
+          "count": 500,
+          "correct": 0,
+          "well_formed": 412,
+          "failures": [
+            {
+              "question": "What is 8606 - 8254?",
+              "expected": 352,
+              "predicted": 1,
+              "output": " Answer: Answer: Answer: 1"
+            },
+            {
+              "question": "What is 2387 - 1471?",
+              "expected": 916,
+              "predicted": 1,
+              "output": " Answer: Answer: Answer: 1"
+            },
+            {
+              "question": "What is 7525 - 2134?",
+              "expected": 5391,
+              "predicted": 1,
+              "output": " Answer: Answer: Answer: 1"
+            },
+            {
+              "question": "What is 6879 - 1452?",
+              "expected": 5427,
+              "predicted": 13,
+              "output": " Answer: Answer: Answer: 13"
+            },
+            {
+              "question": "What is 8372 - 5210?",
+              "expected": 3162,
+              "predicted": 1,
+              "output": " Answer: Answer: Answer: 1"
+            }
+          ],
+          "exact_match_accuracy": 0.0,
+          "well_formed_rate": 0.824,
+          "exact_match_ci95": [
+            0.0,
+            0.007624618530903363
+          ],
+          "well_formed_ci95": [
+            0.788185127237469,
+            0.8548741199545055
+          ]
+        },
+        "mul_digit": {
+          "count": 500,
+          "correct": 0,
+          "well_formed": 40,
+          "failures": [
+            {
+              "question": "What is 6551 * 3?",
+              "expected": 19653,
+              "predicted": null,
+              "output": " 3"
+            },
+            {
+              "question": "What is 9497 * 5?",
+              "expected": 47485,
+              "predicted": null,
+              "output": " 13"
+            },
+            {
+              "question": "What is 4584 * 6?",
+              "expected": 27504,
+              "predicted": null,
+              "output": " 28"
+            },
+            {
+              "question": "What is 6513 * 3?",
+              "expected": 19539,
+              "predicted": null,
+              "output": " 4"
+            },
+            {
+              "question": "What is 6274 * 4?",
+              "expected": 25096,
+              "predicted": null,
+              "output": " 4"
+            }
+          ],
+          "exact_match_accuracy": 0.0,
+          "well_formed_rate": 0.08,
+          "exact_match_ci95": [
+            0.0,
+            0.007624618530903363
+          ],
+          "well_formed_ci95": [
+            0.05929780247392154,
+            0.1071068770920373
+          ]
+        },
+        "equation": {
+          "count": 0,
+          "correct": 0,
+          "well_formed": 0,
+          "failures": [],
+          "exact_match_accuracy": 0.0,
+          "well_formed_rate": 0.0,
+          "exact_match_ci95": [
+            0.0,
+            0.0
+          ],
+          "well_formed_ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "per_operand_digit_band": {
+        "4_digit_operands": {
+          "count": 1500,
+          "correct": 0,
+          "well_formed": 912,
+          "failures": [
+            {
+              "question": "What is 6808 + 3950?",
+              "expected": 10758,
+              "predicted": 4,
+              "output": " Answer: Answer: Answer: 4"
+            },
+            {
+              "question": "What is 5121 + 2797?",
+              "expected": 7918,
+              "predicted": 1,
+              "output": " Answer: Answer: Answer: 1"
+            },
+            {
+              "question": "What is 3352 + 8429?",
+              "expected": 11781,
+              "predicted": 1,
+              "output": " Answer: Answer: Answer: 1"
+            },
+            {
+              "question": "What is 1898 + 4944?",
+              "expected": 6842,
+              "predicted": 1,
+              "output": " Answer: Answer: Answer: 1"
+            },
+            {
+              "question": "What is 8025 + 4295?",
+              "expected": 12320,
+              "predicted": 1,
+              "output": " Answer: Answer: Answer: 1"
+            }
+          ],
+          "exact_match_accuracy": 0.0,
+          "well_formed_rate": 0.608,
+          "exact_match_ci95": [
+            2.168404344971009e-19,
+            0.002554524359480413
+          ],
+          "well_formed_ci95": [
+            0.5830479846010275,
+            0.6324002381373248
+          ]
+        }
+      }
+    },
+    "eval_ood": {
+      "count": 1500,
+      "correct": 0,
+      "exact_match_accuracy": 0.0,
+      "well_formed": 0,
+      "well_formed_rate": 0.0,
+      "exact_match_ci95": [
+        2.168404344971009e-19,
+        0.002554524359480413
+      ],
+      "well_formed_ci95": [
+        2.168404344971009e-19,
+        0.002554524359480413
+      ],
+      "per_op": {
+        "add": {
+          "count": 500,
+          "correct": 0,
+          "well_formed": 0,
+          "failures": [
+            {
+              "question": "What is 47183 + 22129?",
+              "expected": 69312,
+              "predicted": null,
+              "output": " 2"
+            },
+            {
+              "question": "What is 82769 + 10543?",
+              "expected": 93312,
+              "predicted": null,
+              "output": " 11"
+            },
+            {
+              "question": "What is 79911 + 51505?",
+              "expected": 131416,
+              "predicted": null,
+              "output": " 2"
+            },
+            {
+              "question": "What is 97139 + 53909?",
+              "expected": 151048,
+              "predicted": null,
+              "output": " 10"
+            },
+            {
+              "question": "What is 81900 + 49959?",
+              "expected": 131859,
+              "predicted": null,
+              "output": " 10"
+            }
+          ],
+          "exact_match_accuracy": 0.0,
+          "well_formed_rate": 0.0,
+          "exact_match_ci95": [
+            0.0,
+            0.007624618530903363
+          ],
+          "well_formed_ci95": [
+            0.0,
+            0.007624618530903363
+          ]
+        },
+        "sub": {
+          "count": 500,
+          "correct": 0,
+          "well_formed": 0,
+          "failures": [
+            {
+              "question": "What is 26109 - 23188?",
+              "expected": 2921,
+              "predicted": null,
+              "output": " 11"
+            },
+            {
+              "question": "What is 71738 - 61338?",
+              "expected": 10400,
+              "predicted": null,
+              "output": " 1"
+            },
+            {
+              "question": "What is 78267 - 68762?",
+              "expected": 9505,
+              "predicted": null,
+              "output": " 1"
+            },
+            {
+              "question": "What is 78366 - 66037?",
+              "expected": 12329,
+              "predicted": null,
+              "output": " 28"
+            },
+            {
+              "question": "What is 13938 - 12108?",
+              "expected": 1830,
+              "predicted": null,
+              "output": " 1"
+            }
+          ],
+          "exact_match_accuracy": 0.0,
+          "well_formed_rate": 0.0,
+          "exact_match_ci95": [
+            0.0,
+            0.007624618530903363
+          ],
+          "well_formed_ci95": [
+            0.0,
+            0.007624618530903363
+          ]
+        },
+        "mul_digit": {
+          "count": 500,
+          "correct": 0,
+          "well_formed": 0,
+          "failures": [
+            {
+              "question": "What is 61742 * 2?",
+              "expected": 123484,
+              "predicted": null,
+              "output": " 28"
+            },
+            {
+              "question": "What is 28323 * 3?",
+              "expected": 84969,
+              "predicted": null,
+              "output": " Answer: nser: Answer: Answer: Ans"
+            },
+            {
+              "question": "What is 58101 * 5?",
+              "expected": 290505,
+              "predicted": null,
+              "output": " 3"
+            },
+            {
+              "question": "What is 74384 * 1?",
+              "expected": 74384,
+              "predicted": null,
+              "output": " 28"
+            },
+            {
+              "question": "What is 91766 * 3?",
+              "expected": 275298,
+              "predicted": null,
+              "output": " 13"
+            }
+          ],
+          "exact_match_accuracy": 0.0,
+          "well_formed_rate": 0.0,
+          "exact_match_ci95": [
+            0.0,
+            0.007624618530903363
+          ],
+          "well_formed_ci95": [
+            0.0,
+            0.007624618530903363
+          ]
+        },
+        "equation": {
+          "count": 0,
+          "correct": 0,
+          "well_formed": 0,
+          "failures": [],
+          "exact_match_accuracy": 0.0,
+          "well_formed_rate": 0.0,
+          "exact_match_ci95": [
+            0.0,
+            0.0
+          ],
+          "well_formed_ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "per_operand_digit_band": {
+        "5_plus_digit_operands": {
+          "count": 1500,
+          "correct": 0,
+          "well_formed": 0,
+          "failures": [
+            {
+              "question": "What is 47183 + 22129?",
+              "expected": 69312,
+              "predicted": null,
+              "output": " 2"
+            },
+            {
+              "question": "What is 82769 + 10543?",
+              "expected": 93312,
+              "predicted": null,
+              "output": " 11"
+            },
+            {
+              "question": "What is 79911 + 51505?",
+              "expected": 131416,
+              "predicted": null,
+              "output": " 2"
+            },
+            {
+              "question": "What is 97139 + 53909?",
+              "expected": 151048,
+              "predicted": null,
+              "output": " 10"
+            },
+            {
+              "question": "What is 81900 + 49959?",
+              "expected": 131859,
+              "predicted": null,
+              "output": " 10"
+            }
+          ],
+          "exact_match_accuracy": 0.0,
+          "well_formed_rate": 0.0,
+          "exact_match_ci95": [
+            2.168404344971009e-19,
+            0.002554524359480413
+          ],
+          "well_formed_ci95": [
+            2.168404344971009e-19,
+            0.002554524359480413
+          ]
+        }
+      }
+    }
+  },
+  "baselines": {
+    "eval_id": {
+      "lookup_table": {
+        "count": 1500,
+        "correct": 0,
+        "exact_match_accuracy": 0.0,
+        "well_formed": 0,
+        "well_formed_rate": 0.0,
+        "exact_match_ci95": [
+          2.168404344971009e-19,
+          0.002554524359480413
+        ],
+        "well_formed_ci95": [
+          2.168404344971009e-19,
+          0.002554524359480413
+        ],
+        "per_op": {
+          "add": {
+            "count": 500,
+            "correct": 0,
+            "well_formed": 0,
+            "failures": [
+              {
+                "question": "What is 6808 + 3950?",
+                "expected": 10758,
+                "predicted": null,
+                "output": ""
+              },
+              {
+                "question": "What is 5121 + 2797?",
+                "expected": 7918,
+                "predicted": null,
+                "output": ""
+              },
+              {
+                "question": "What is 3352 + 8429?",
+                "expected": 11781,
+                "predicted": null,
+                "output": ""
+              },
+              {
+                "question": "What is 1898 + 4944?",
+                "expected": 6842,
+                "predicted": null,
+                "output": ""
+              },
+              {
+                "question": "What is 8025 + 4295?",
+                "expected": 12320,
+                "predicted": null,
+                "output": ""
+              }
+            ],
+            "exact_match_accuracy": 0.0,
+            "well_formed_rate": 0.0,
+            "exact_match_ci95": [
+              0.0,
+              0.007624618530903363
+            ],
+            "well_formed_ci95": [
+              0.0,
+              0.007624618530903363
+            ]
+          },
+          "sub": {
+            "count": 500,
+            "correct": 0,
+            "well_formed": 0,
+            "failures": [
+              {
+                "question": "What is 8606 - 8254?",
+                "expected": 352,
+                "predicted": null,
+                "output": ""
+              },
+              {
+                "question": "What is 2387 - 1471?",
+                "expected": 916,
+                "predicted": null,
+                "output": ""
+              },
+              {
+                "question": "What is 7525 - 2134?",
+                "expected": 5391,
+                "predicted": null,
+                "output": ""
+              },
+              {
+                "question": "What is 6879 - 1452?",
+                "expected": 5427,
+                "predicted": null,
+                "output": ""
+              },
+              {
+                "question": "What is 8372 - 5210?",
+                "expected": 3162,
+                "predicted": null,
+                "output": ""
+              }
+            ],
+            "exact_match_accuracy": 0.0,
+            "well_formed_rate": 0.0,
+            "exact_match_ci95": [
+              0.0,
+              0.007624618530903363
+            ],
+            "well_formed_ci95": [
+              0.0,
+              0.007624618530903363
+            ]
+          },
+          "mul_digit": {
+            "count": 500,
+            "correct": 0,
+            "well_formed": 0,
+            "failures": [
+              {
+                "question": "What is 6551 * 3?",
+                "expected": 19653,
+                "predicted": null,
+                "output": ""
+              },
+              {
+                "question": "What is 9497 * 5?",
+                "expected": 47485,
+                "predicted": null,
+                "output": ""
+              },
+              {
+                "question": "What is 4584 * 6?",
+                "expected": 27504,
+                "predicted": null,
+                "output": ""
+              },
+              {
+                "question": "What is 6513 * 3?",
+                "expected": 19539,
+                "predicted": null,
+                "output": ""
+              },
+              {
+                "question": "What is 6274 * 4?",
+                "expected": 25096,
+                "predicted": null,
+                "output": ""
+              }
+            ],
+            "exact_match_accuracy": 0.0,
+            "well_formed_rate": 0.0,
+            "exact_match_ci95": [
+              0.0,
+              0.007624618530903363
+            ],
+            "well_formed_ci95": [
+              0.0,
+              0.007624618530903363
+            ]
+          },
+          "equation": {
+            "count": 0,
+            "correct": 0,
+            "well_formed": 0,
+            "failures": [],
+            "exact_match_accuracy": 0.0,
+            "well_formed_rate": 0.0,
+            "exact_match_ci95": [
+              0.0,
+              0.0
+            ],
+            "well_formed_ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "per_operand_digit_band": {
+          "4_digit_operands": {
+            "count": 1500,
+            "correct": 0,
+            "well_formed": 0,
+            "failures": [
+              {
+                "question": "What is 6808 + 3950?",
+                "expected": 10758,
+                "predicted": null,
+                "output": ""
+              },
+              {
+                "question": "What is 5121 + 2797?",
+                "expected": 7918,
+                "predicted": null,
+                "output": ""
+              },
+              {
+                "question": "What is 3352 + 8429?",
+                "expected": 11781,
+                "predicted": null,
+                "output": ""
+              },
+              {
+                "question": "What is 1898 + 4944?",
+                "expected": 6842,
+                "predicted": null,
+                "output": ""
+              },
+              {
+                "question": "What is 8025 + 4295?",
+                "expected": 12320,
+                "predicted": null,
+                "output": ""
+              }
+            ],
+            "exact_match_accuracy": 0.0,
+            "well_formed_rate": 0.0,
+            "exact_match_ci95": [
+              2.168404344971009e-19,
+              0.002554524359480413
+            ],
+            "well_formed_ci95": [
+              2.168404344971009e-19,
+              0.002554524359480413
+            ]
+          }
+        }
+      },
+      "character_5gram": {
+        "count": 1500,
+        "correct": 0,
+        "exact_match_accuracy": 0.0,
+        "well_formed": 0,
+        "well_formed_rate": 0.0,
+        "exact_match_ci95": [
+          2.168404344971009e-19,
+          0.002554524359480413
+        ],
+        "well_formed_ci95": [
+          2.168404344971009e-19,
+          0.002554524359480413
+        ],
+        "per_op": {
+          "add": {
+            "count": 500,
+            "correct": 0,
+            "well_formed": 0,
+            "failures": [
+              {
+                "question": "What is 6808 + 3950?",
+                "expected": 10758,
+                "predicted": null,
+                "output": ""
+              },
+              {
+                "question": "What is 5121 + 2797?",
+                "expected": 7918,
+                "predicted": null,
+                "output": ""
+              },
+              {
+                "question": "What is 3352 + 8429?",
+                "expected": 11781,
+                "predicted": null,
+                "output": ""
+              },
+              {
+                "question": "What is 1898 + 4944?",
+                "expected": 6842,
+                "predicted": null,
+                "output": ""
+              },
+              {
+                "question": "What is 8025 + 4295?",
+                "expected": 12320,
+                "predicted": null,
+                "output": ""
+              }
+            ],
+            "exact_match_accuracy": 0.0,
+            "well_formed_rate": 0.0,
+            "exact_match_ci95": [
+              0.0,
+              0.007624618530903363
+            ],
+            "well_formed_ci95": [
+              0.0,
+              0.007624618530903363
+            ]
+          },
+          "sub": {
+            "count": 500,
+            "correct": 0,
+            "well_formed": 0,
+            "failures": [
+              {
+                "question": "What is 8606 - 8254?",
+                "expected": 352,
+                "predicted": null,
+                "output": ""
+              },
+              {
+                "question": "What is 2387 - 1471?",
+                "expected": 916,
+                "predicted": null,
+                "output": ""
+              },
+              {
+                "question": "What is 7525 - 2134?",
+                "expected": 5391,
+                "predicted": null,
+                "output": ""
+              },
+              {
+                "question": "What is 6879 - 1452?",
+                "expected": 5427,
+                "predicted": null,
+                "output": ""
+              },
+              {
+                "question": "What is 8372 - 5210?",
+                "expected": 3162,
+                "predicted": null,
+                "output": ""
+              }
+            ],
+            "exact_match_accuracy": 0.0,
+            "well_formed_rate": 0.0,
+            "exact_match_ci95": [
+              0.0,
+              0.007624618530903363
+            ],
+            "well_formed_ci95": [
+              0.0,
+              0.007624618530903363
+            ]
+          },
+          "mul_digit": {
+            "count": 500,
+            "correct": 0,
+            "well_formed": 0,
+            "failures": [
+              {
+                "question": "What is 6551 * 3?",
+                "expected": 19653,
+                "predicted": null,
+                "output": ""
+              },
+              {
+                "question": "What is 9497 * 5?",
+                "expected": 47485,
+                "predicted": null,
+                "output": ""
+              },
+              {
+                "question": "What is 4584 * 6?",
+                "expected": 27504,
+                "predicted": null,
+                "output": ""
+              },
+              {
+                "question": "What is 6513 * 3?",
+                "expected": 19539,
+                "predicted": null,
+                "output": ""
+              },
+              {
+                "question": "What is 6274 * 4?",
+                "expected": 25096,
+                "predicted": null,
+                "output": ""
+              }
+            ],
+            "exact_match_accuracy": 0.0,
+            "well_formed_rate": 0.0,
+            "exact_match_ci95": [
+              0.0,
+              0.007624618530903363
+            ],
+            "well_formed_ci95": [
+              0.0,
+              0.007624618530903363
+            ]
+          },
+          "equation": {
+            "count": 0,
+            "correct": 0,
+            "well_formed": 0,
+            "failures": [],
+            "exact_match_accuracy": 0.0,
+            "well_formed_rate": 0.0,
+            "exact_match_ci95": [
+              0.0,
+              0.0
+            ],
+            "well_formed_ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "per_operand_digit_band": {
+          "4_digit_operands": {
+            "count": 1500,
+            "correct": 0,
+            "well_formed": 0,
+            "failures": [
+              {
+                "question": "What is 6808 + 3950?",
+                "expected": 10758,
+                "predicted": null,
+                "output": ""
+              },
+              {
+                "question": "What is 5121 + 2797?",
+                "expected": 7918,
+                "predicted": null,
+                "output": ""
+              },
+              {
+                "question": "What is 3352 + 8429?",
+                "expected": 11781,
+                "predicted": null,
+                "output": ""
+              },
+              {
+                "question": "What is 1898 + 4944?",
+                "expected": 6842,
+                "predicted": null,
+                "output": ""
+              },
+              {
+                "question": "What is 8025 + 4295?",
+                "expected": 12320,
+                "predicted": null,
+                "output": ""
+              }
+            ],
+            "exact_match_accuracy": 0.0,
+            "well_formed_rate": 0.0,
+            "exact_match_ci95": [
+              2.168404344971009e-19,
+              0.002554524359480413
+            ],
+            "well_formed_ci95": [
+              2.168404344971009e-19,
+              0.002554524359480413
+            ]
+          }
+        }
+      },
+      "algorithmic": {
+        "count": 1500,
+        "correct": 1500,
+        "exact_match_accuracy": 1.0,
+        "well_formed": 1500,
+        "well_formed_rate": 1.0,
+        "exact_match_ci95": [
+          0.9974454756405194,
+          0.9999999999999999
+        ],
+        "well_formed_ci95": [
+          0.9974454756405194,
+          0.9999999999999999
+        ],
+        "per_op": {
+          "add": {
+            "count": 500,
+            "correct": 500,
+            "well_formed": 500,
+            "failures": [],
+            "exact_match_accuracy": 1.0,
+            "well_formed_rate": 1.0,
+            "exact_match_ci95": [
+              0.9923753814690964,
+              0.9999999999999999
+            ],
+            "well_formed_ci95": [
+              0.9923753814690964,
+              0.9999999999999999
+            ]
+          },
+          "sub": {
+            "count": 500,
+            "correct": 500,
+            "well_formed": 500,
+            "failures": [],
+            "exact_match_accuracy": 1.0,
+            "well_formed_rate": 1.0,
+            "exact_match_ci95": [
+              0.9923753814690964,
+              0.9999999999999999
+            ],
+            "well_formed_ci95": [
+              0.9923753814690964,
+              0.9999999999999999
+            ]
+          },
+          "mul_digit": {
+            "count": 500,
+            "correct": 500,
+            "well_formed": 500,
+            "failures": [],
+            "exact_match_accuracy": 1.0,
+            "well_formed_rate": 1.0,
+            "exact_match_ci95": [
+              0.9923753814690964,
+              0.9999999999999999
+            ],
+            "well_formed_ci95": [
+              0.9923753814690964,
+              0.9999999999999999
+            ]
+          },
+          "equation": {
+            "count": 0,
+            "correct": 0,
+            "well_formed": 0,
+            "failures": [],
+            "exact_match_accuracy": 0.0,
+            "well_formed_rate": 0.0,
+            "exact_match_ci95": [
+              0.0,
+              0.0
+            ],
+            "well_formed_ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "per_operand_digit_band": {
+          "4_digit_operands": {
+            "count": 1500,
+            "correct": 1500,
+            "well_formed": 1500,
+            "failures": [],
+            "exact_match_accuracy": 1.0,
+            "well_formed_rate": 1.0,
+            "exact_match_ci95": [
+              0.9974454756405194,
+              0.9999999999999999
+            ],
+            "well_formed_ci95": [
+              0.9974454756405194,
+              0.9999999999999999
+            ]
+          }
+        }
+      }
+    },
+    "eval_ood": {
+      "lookup_table": {
+        "count": 1500,
+        "correct": 0,
+        "exact_match_accuracy": 0.0,
+        "well_formed": 0,
+        "well_formed_rate": 0.0,
+        "exact_match_ci95": [
+          2.168404344971009e-19,
+          0.002554524359480413
+        ],
+        "well_formed_ci95": [
+          2.168404344971009e-19,
+          0.002554524359480413
+        ],
+        "per_op": {
+          "add": {
+            "count": 500,
+            "correct": 0,
+            "well_formed": 0,
+            "failures": [
+              {
+                "question": "What is 47183 + 22129?",
+                "expected": 69312,
+                "predicted": null,
+                "output": ""
+              },
+              {
+                "question": "What is 82769 + 10543?",
+                "expected": 93312,
+                "predicted": null,
+                "output": ""
+              },
+              {
+                "question": "What is 79911 + 51505?",
+                "expected": 131416,
+                "predicted": null,
+                "output": ""
+              },
+              {
+                "question": "What is 97139 + 53909?",
+                "expected": 151048,
+                "predicted": null,
+                "output": ""
+              },
+              {
+                "question": "What is 81900 + 49959?",
+                "expected": 131859,
+                "predicted": null,
+                "output": ""
+              }
+            ],
+            "exact_match_accuracy": 0.0,
+            "well_formed_rate": 0.0,
+            "exact_match_ci95": [
+              0.0,
+              0.007624618530903363
+            ],
+            "well_formed_ci95": [
+              0.0,
+              0.007624618530903363
+            ]
+          },
+          "sub": {
+            "count": 500,
+            "correct": 0,
+            "well_formed": 0,
+            "failures": [
+              {
+                "question": "What is 26109 - 23188?",
+                "expected": 2921,
+                "predicted": null,
+                "output": ""
+              },
+              {
+                "question": "What is 71738 - 61338?",
+                "expected": 10400,
+                "predicted": null,
+                "output": ""
+              },
+              {
+                "question": "What is 78267 - 68762?",
+                "expected": 9505,
+                "predicted": null,
+                "output": ""
+              },
+              {
+                "question": "What is 78366 - 66037?",
+                "expected": 12329,
+                "predicted": null,
+                "output": ""
+              },
+              {
+                "question": "What is 13938 - 12108?",
+                "expected": 1830,
+                "predicted": null,
+                "output": ""
+              }
+            ],
+            "exact_match_accuracy": 0.0,
+            "well_formed_rate": 0.0,
+            "exact_match_ci95": [
+              0.0,
+              0.007624618530903363
+            ],
+            "well_formed_ci95": [
+              0.0,
+              0.007624618530903363
+            ]
+          },
+          "mul_digit": {
+            "count": 500,
+            "correct": 0,
+            "well_formed": 0,
+            "failures": [
+              {
+                "question": "What is 61742 * 2?",
+                "expected": 123484,
+                "predicted": null,
+                "output": ""
+              },
+              {
+                "question": "What is 28323 * 3?",
+                "expected": 84969,
+                "predicted": null,
+                "output": ""
+              },
+              {
+                "question": "What is 58101 * 5?",
+                "expected": 290505,
+                "predicted": null,
+                "output": ""
+              },
+              {
+                "question": "What is 74384 * 1?",
+                "expected": 74384,
+                "predicted": null,
+                "output": ""
+              },
+              {
+                "question": "What is 91766 * 3?",
+                "expected": 275298,
+                "predicted": null,
+                "output": ""
+              }
+            ],
+            "exact_match_accuracy": 0.0,
+            "well_formed_rate": 0.0,
+            "exact_match_ci95": [
+              0.0,
+              0.007624618530903363
+            ],
+            "well_formed_ci95": [
+              0.0,
+              0.007624618530903363
+            ]
+          },
+          "equation": {
+            "count": 0,
+            "correct": 0,
+            "well_formed": 0,
+            "failures": [],
+            "exact_match_accuracy": 0.0,
+            "well_formed_rate": 0.0,
+            "exact_match_ci95": [
+              0.0,
+              0.0
+            ],
+            "well_formed_ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "per_operand_digit_band": {
+          "5_plus_digit_operands": {
+            "count": 1500,
+            "correct": 0,
+            "well_formed": 0,
+            "failures": [
+              {
+                "question": "What is 47183 + 22129?",
+                "expected": 69312,
+                "predicted": null,
+                "output": ""
+              },
+              {
+                "question": "What is 82769 + 10543?",
+                "expected": 93312,
+                "predicted": null,
+                "output": ""
+              },
+              {
+                "question": "What is 79911 + 51505?",
+                "expected": 131416,
+                "predicted": null,
+                "output": ""
+              },
+              {
+                "question": "What is 97139 + 53909?",
+                "expected": 151048,
+                "predicted": null,
+                "output": ""
+              },
+              {
+                "question": "What is 81900 + 49959?",
+                "expected": 131859,
+                "predicted": null,
+                "output": ""
+              }
+            ],
+            "exact_match_accuracy": 0.0,
+            "well_formed_rate": 0.0,
+            "exact_match_ci95": [
+              2.168404344971009e-19,
+              0.002554524359480413
+            ],
+            "well_formed_ci95": [
+              2.168404344971009e-19,
+              0.002554524359480413
+            ]
+          }
+        }
+      },
+      "character_5gram": {
+        "count": 1500,
+        "correct": 0,
+        "exact_match_accuracy": 0.0,
+        "well_formed": 0,
+        "well_formed_rate": 0.0,
+        "exact_match_ci95": [
+          2.168404344971009e-19,
+          0.002554524359480413
+        ],
+        "well_formed_ci95": [
+          2.168404344971009e-19,
+          0.002554524359480413
+        ],
+        "per_op": {
+          "add": {
+            "count": 500,
+            "correct": 0,
+            "well_formed": 0,
+            "failures": [
+              {
+                "question": "What is 47183 + 22129?",
+                "expected": 69312,
+                "predicted": null,
+                "output": ""
+              },
+              {
+                "question": "What is 82769 + 10543?",
+                "expected": 93312,
+                "predicted": null,
+                "output": ""
+              },
+              {
+                "question": "What is 79911 + 51505?",
+                "expected": 131416,
+                "predicted": null,
+                "output": ""
+              },
+              {
+                "question": "What is 97139 + 53909?",
+                "expected": 151048,
+                "predicted": null,
+                "output": ""
+              },
+              {
+                "question": "What is 81900 + 49959?",
+                "expected": 131859,
+                "predicted": null,
+                "output": ""
+              }
+            ],
+            "exact_match_accuracy": 0.0,
+            "well_formed_rate": 0.0,
+            "exact_match_ci95": [
+              0.0,
+              0.007624618530903363
+            ],
+            "well_formed_ci95": [
+              0.0,
+              0.007624618530903363
+            ]
+          },
+          "sub": {
+            "count": 500,
+            "correct": 0,
+            "well_formed": 0,
+            "failures": [
+              {
+                "question": "What is 26109 - 23188?",
+                "expected": 2921,
+                "predicted": null,
+                "output": ""
+              },
+              {
+                "question": "What is 71738 - 61338?",
+                "expected": 10400,
+                "predicted": null,
+                "output": ""
+              },
+              {
+                "question": "What is 78267 - 68762?",
+                "expected": 9505,
+                "predicted": null,
+                "output": ""
+              },
+              {
+                "question": "What is 78366 - 66037?",
+                "expected": 12329,
+                "predicted": null,
+                "output": ""
+              },
+              {
+                "question": "What is 13938 - 12108?",
+                "expected": 1830,
+                "predicted": null,
+                "output": ""
+              }
+            ],
+            "exact_match_accuracy": 0.0,
+            "well_formed_rate": 0.0,
+            "exact_match_ci95": [
+              0.0,
+              0.007624618530903363
+            ],
+            "well_formed_ci95": [
+              0.0,
+              0.007624618530903363
+            ]
+          },
+          "mul_digit": {
+            "count": 500,
+            "correct": 0,
+            "well_formed": 0,
+            "failures": [
+              {
+                "question": "What is 61742 * 2?",
+                "expected": 123484,
+                "predicted": null,
+                "output": ""
+              },
+              {
+                "question": "What is 28323 * 3?",
+                "expected": 84969,
+                "predicted": null,
+                "output": ""
+              },
+              {
+                "question": "What is 58101 * 5?",
+                "expected": 290505,
+                "predicted": null,
+                "output": ""
+              },
+              {
+                "question": "What is 74384 * 1?",
+                "expected": 74384,
+                "predicted": null,
+                "output": ""
+              },
+              {
+                "question": "What is 91766 * 3?",
+                "expected": 275298,
+                "predicted": null,
+                "output": ""
+              }
+            ],
+            "exact_match_accuracy": 0.0,
+            "well_formed_rate": 0.0,
+            "exact_match_ci95": [
+              0.0,
+              0.007624618530903363
+            ],
+            "well_formed_ci95": [
+              0.0,
+              0.007624618530903363
+            ]
+          },
+          "equation": {
+            "count": 0,
+            "correct": 0,
+            "well_formed": 0,
+            "failures": [],
+            "exact_match_accuracy": 0.0,
+            "well_formed_rate": 0.0,
+            "exact_match_ci95": [
+              0.0,
+              0.0
+            ],
+            "well_formed_ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "per_operand_digit_band": {
+          "5_plus_digit_operands": {
+            "count": 1500,
+            "correct": 0,
+            "well_formed": 0,
+            "failures": [
+              {
+                "question": "What is 47183 + 22129?",
+                "expected": 69312,
+                "predicted": null,
+                "output": ""
+              },
+              {
+                "question": "What is 82769 + 10543?",
+                "expected": 93312,
+                "predicted": null,
+                "output": ""
+              },
+              {
+                "question": "What is 79911 + 51505?",
+                "expected": 131416,
+                "predicted": null,
+                "output": ""
+              },
+              {
+                "question": "What is 97139 + 53909?",
+                "expected": 151048,
+                "predicted": null,
+                "output": ""
+              },
+              {
+                "question": "What is 81900 + 49959?",
+                "expected": 131859,
+                "predicted": null,
+                "output": ""
+              }
+            ],
+            "exact_match_accuracy": 0.0,
+            "well_formed_rate": 0.0,
+            "exact_match_ci95": [
+              2.168404344971009e-19,
+              0.002554524359480413
+            ],
+            "well_formed_ci95": [
+              2.168404344971009e-19,
+              0.002554524359480413
+            ]
+          }
+        }
+      },
+      "algorithmic": {
+        "count": 1500,
+        "correct": 1500,
+        "exact_match_accuracy": 1.0,
+        "well_formed": 1500,
+        "well_formed_rate": 1.0,
+        "exact_match_ci95": [
+          0.9974454756405194,
+          0.9999999999999999
+        ],
+        "well_formed_ci95": [
+          0.9974454756405194,
+          0.9999999999999999
+        ],
+        "per_op": {
+          "add": {
+            "count": 500,
+            "correct": 500,
+            "well_formed": 500,
+            "failures": [],
+            "exact_match_accuracy": 1.0,
+            "well_formed_rate": 1.0,
+            "exact_match_ci95": [
+              0.9923753814690964,
+              0.9999999999999999
+            ],
+            "well_formed_ci95": [
+              0.9923753814690964,
+              0.9999999999999999
+            ]
+          },
+          "sub": {
+            "count": 500,
+            "correct": 500,
+            "well_formed": 500,
+            "failures": [],
+            "exact_match_accuracy": 1.0,
+            "well_formed_rate": 1.0,
+            "exact_match_ci95": [
+              0.9923753814690964,
+              0.9999999999999999
+            ],
+            "well_formed_ci95": [
+              0.9923753814690964,
+              0.9999999999999999
+            ]
+          },
+          "mul_digit": {
+            "count": 500,
+            "correct": 500,
+            "well_formed": 500,
+            "failures": [],
+            "exact_match_accuracy": 1.0,
+            "well_formed_rate": 1.0,
+            "exact_match_ci95": [
+              0.9923753814690964,
+              0.9999999999999999
+            ],
+            "well_formed_ci95": [
+              0.9923753814690964,
+              0.9999999999999999
+            ]
+          },
+          "equation": {
+            "count": 0,
+            "correct": 0,
+            "well_formed": 0,
+            "failures": [],
+            "exact_match_accuracy": 0.0,
+            "well_formed_rate": 0.0,
+            "exact_match_ci95": [
+              0.0,
+              0.0
+            ],
+            "well_formed_ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "per_operand_digit_band": {
+          "5_plus_digit_operands": {
+            "count": 1500,
+            "correct": 1500,
+            "well_formed": 1500,
+            "failures": [],
+            "exact_match_accuracy": 1.0,
+            "well_formed_rate": 1.0,
+            "exact_match_ci95": [
+              0.9974454756405194,
+              0.9999999999999999
+            ],
+            "well_formed_ci95": [
+              0.9974454756405194,
+              0.9999999999999999
+            ]
+          }
+        }
+      }
+    }
+  },
+  "meets_criterion": false
+}

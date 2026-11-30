@@ -8,6 +8,11 @@ from math_solver import calculate_expected_answer, verify_math_answer
     [
         ("what is 2+2", 4),
         ("Calculate -8 * 3.", -24),
+        ("What is (3 + 5) * 4?", 32),
+        ("Compute 2^5.", 32),
+        ("What is 4 × 3?", 12),
+        ("What is 1/2 + 1/2?", 1),
+        ("What is sqrt(81)?", 9),
     ],
 )
 def test_calculates_expected_integer_arithmetic_answer(question, expected):
@@ -19,6 +24,8 @@ def test_calculates_expected_integer_arithmetic_answer(question, expected):
     [
         ("Solve for x: x + 6 = 96.", 90),
         ("x - 3 = 5", 8),
+        ("Solve for x: 2*x + 3 = 11.", 4),
+        ("3 = x + 2", 1),
     ],
 )
 def test_calculates_expected_simple_linear_equation_answer(question, expected):
@@ -28,6 +35,9 @@ def test_calculates_expected_simple_linear_equation_answer(question, expected):
 def test_returns_none_for_unsupported_questions():
     assert calculate_expected_answer("What is a + a?") is None
     assert calculate_expected_answer("Tell me about addition") is None
+    assert calculate_expected_answer("What is 2^(-1)?") is None
+    assert calculate_expected_answer("What is 1/2?") is None
+    assert calculate_expected_answer("Solve for x: x^2 = 4") is None
 
 
 def test_verifies_correct_generated_answer():

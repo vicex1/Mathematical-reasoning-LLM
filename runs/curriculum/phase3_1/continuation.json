@@ -1,0 +1,29 @@
+{
+  "reason": "Continue missing seeds after the initial data-generation attempt failed before training; its unscored evaluation files are excluded from this continuation's reservation guard.",
+  "completed_seed_results_preserved": [
+    11,
+    23
+  ],
+  "protocol_sha256": "30ee3675f79c09c261d7b7f64ad3add036772e90ab78ab6d6130a1af12adff33",
+  "source_sha256": {
+    "run_curriculum.py": "ffe3168135759fc33a34646c72520d6156c0d01114667cc56ed3c75b1a278f74",
+    "curriculum.py": "a86f9ed2544328ef4b9dd279d369acf6646b146af7c8fc829527bce21f426041",
+    "verifier_feedback.py": "c6544baf5a573efc13aebcc281138f77aa86e4aa591677d6e37415a5ecb7205c",
+    "train.py": "469ef9aa2002161e3d99913c7b799d395e58b4f2ad397da36546aea0b679ae48",
+    "model.py": "906786c292f136081299adbb2dde14f6f0fd65a52134324b6f2d974f95381512",
+    "evaluate.py": "cbf694b71e5d28154fd3d0ea91dffa08f3fedc255045f833c3625b92bde8b0fe",
+    "baselines.py": "00ef878b7226ca3c94b355c63a55016f72de48dc6a753b0ed2468aa66eba404c",
+    "math_solver.py": "3eb9d6c1d5909f6008ce682f341a5a1542b6084f7fb54387ff7ad05fd7c09edd",
+    "data_format.py": "2d5596ab97f8b7412cc775b518b25e17582af191dc78963210bb40f22765ba07"
+  },
+  "excluded_unscored_setup_eval_files": {
+    "phase3_1_attempt1_pretraining_failure/seed_11/level_1/eval_id.jsonl": "883b35d97eb2d5b2c512227685e4ce14038fb015d567d5f2e9a49370b1c25cc7",
+    "phase3_1_attempt1_pretraining_failure/seed_11/level_1/eval_ood.jsonl": "10c1843593c1b3bb95042efce719ec720f73c2552b8454a7c6c5bb1c8c7ea740",
+    "phase3_1_attempt1_pretraining_failure/seed_11/level_2/eval_id.jsonl": "bd4af994b7dd9bfb580e39e85cb6d13e924e5743d1694409897b759bd54340d0",
+    "phase3_1_attempt1_pretraining_failure/seed_11/level_2/eval_ood.jsonl": "795c5071ea3dcbc57e129182015736f2e967fd6104ae95cf598b32ccc036b96d",
+    "phase3_1_attempt1_pretraining_failure/seed_11/level_3/eval_id.jsonl": "f6131d3fad81b9e861cb82d9609e307442d41a3ec3b696aa2ad44a3c138a1953",
+    "phase3_1_attempt1_pretraining_failure/seed_11/level_3/eval_ood.jsonl": "94422f1fb0a820f40da6d4f6c484e7ce1516fc6c503ef23d243976f5b3f30343",
+    "phase3_1_attempt1_pretraining_failure/seed_11/level_4/eval_id.jsonl": "e1c75c9cbcd8702cbf5f371f6a83cc6831fbbbb561e771a6f4b7083e9f7679ee",
+    "phase3_1_attempt1_pretraining_failure/seed_11/level_4/eval_ood.jsonl": "13d85609c482e3de937f2ce3a720410630d20005cc780740ba3bf881f34615ac"
+  }
+}

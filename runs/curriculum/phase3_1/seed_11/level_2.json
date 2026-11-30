@@ -1,0 +1,171 @@
+{
+  "steps": 7500,
+  "batch_size": 16,
+  "block_size": 256,
+  "checkpoint_interval": 750,
+  "lr": 0.0003,
+  "eval_interval": 300,
+  "eval_iters": 5,
+  "log_interval": 750,
+  "warmup_steps": 100,
+  "seed": 12,
+  "n_embd": 128,
+  "n_head": 4,
+  "n_layer": 1,
+  "dropout": 0.1,
+  "position_encoding": "learned_absolute",
+  "data_dir": "data",
+  "train_jsonl_dir": "/Volumes/EXTREME SSD/Mathematics/Programming/Maths LLm/math_llm_starter/data/curriculum/phase3_1/seed_11/feedback/level_2",
+  "eval_dir": "/Volumes/EXTREME SSD/Mathematics/Programming/Maths LLm/math_llm_starter/eval",
+  "include_toy": false,
+  "include_txt": false,
+  "resume": false,
+  "init_checkpoint": "/Volumes/EXTREME SSD/Mathematics/Programming/Maths LLm/math_llm_starter/runs/curriculum/phase3_1/seed_11/level_1.pt",
+  "data_format": "plain",
+  "checkpoint": "/Volumes/EXTREME SSD/Mathematics/Programming/Maths LLm/math_llm_starter/runs/curriculum/phase3_1/seed_11/level_2.pt",
+  "device": "mps",
+  "cpu_threads": 1,
+  "model": {
+    "block_size": 256,
+    "n_embd": 128,
+    "n_head": 4,
+    "n_layer": 1,
+    "dropout": 0.1,
+    "position_encoding": "learned_absolute"
+  },
+  "initial_checkpoint_sha256": "7513591029c7431aa046e6f2e71241b91fe85adba977e56c6a4c1641b0ad9094",
+  "best_validation_loss": 0.5109554827213287,
+  "best_step": 300,
+  "loss_curve": [
+    {
+      "step": 0,
+      "train": 2.8275357246398927,
+      "val": 2.962986421585083
+    },
+    {
+      "step": 300,
+      "train": 0.0059345031157135965,
+      "val": 0.5109554827213287
+    },
+    {
+      "step": 600,
+      "train": 0.0010580411064438522,
+      "val": 0.6624007821083069
+    },
+    {
+      "step": 900,
+      "train": 0.0007238402962684631,
+      "val": 0.701635479927063
+    },
+    {
+      "step": 1200,
+      "train": 0.0003775022516492754,
+      "val": 0.7081425309181213
+    },
+    {
+      "step": 1500,
+      "train": 0.0003017778799403459,
+      "val": 0.7178832650184631
+    },
+    {
+      "step": 1800,
+      "train": 0.0002015155681874603,
+      "val": 0.808037006855011
+    },
+    {
+      "step": 2100,
+      "train": 0.0001333100299234502,
+      "val": 0.8251860857009887
+    },
+    {
+      "step": 2400,
+      "train": 9.375558001920581e-05,
+      "val": 0.7852521181106568
+    },
+    {
+      "step": 2700,
+      "train": 9.583482751622796e-05,
+      "val": 0.7855934977531434
+    },
+    {
+      "step": 3000,
+      "train": 0.0002592723350971937,
+      "val": 0.8415075778961182
+    },
+    {
+      "step": 3300,
+      "train": 0.004243383033463033,
+      "val": 0.891274631023407
+    },
+    {
+      "step": 3600,
+      "train": 8.731070774956607e-05,
+      "val": 1.0120569467544556
+    },
+    {
+      "step": 3900,
+      "train": 2.6782257555169055e-05,
+      "val": 0.9852112174034119
+    },
+    {
+      "step": 4200,
+      "train": 5.0944564645760695e-05,
+      "val": 1.0669065237045288
+    },
+    {
+      "step": 4500,
+      "train": 0.00028965449891984465,
+      "val": 0.9364279627799987
+    },
+    {
+      "step": 4800,
+      "train": 4.703883751062676e-05,
+      "val": 0.9809979200363159
+    },
+    {
+      "step": 5100,
+      "train": 2.8551069044624454e-05,
+      "val": 0.9416350245475769
+    },
+    {
+      "step": 5400,
+      "train": 2.4216919337050057e-05,
+      "val": 1.0942142724990844
+    },
+    {
+      "step": 5700,
+      "train": 1.7522979396744633e-05,
+      "val": 1.091903567314148
+    },
+    {
+      "step": 6000,
+      "train": 2.3582241192343643e-05,
+      "val": 0.9774894952774048
+    },
+    {
+      "step": 6300,
+      "train": 8.437237156613264e-05,
+      "val": 1.1119489669799805
+    },
+    {
+      "step": 6600,
+      "train": 1.9307946786284447e-05,
+      "val": 0.9757998585700989
+    },
+    {
+      "step": 6900,
+      "train": 9.160843455902068e-06,
+      "val": 1.0013744711875916
+    },
+    {
+      "step": 7200,
+      "train": 9.121761286223773e-06,
+      "val": 0.8755699753761291
+    },
+    {
+      "step": 7500,
+      "train": 3.438935491431039e-05,
+      "val": 0.983603835105896
+    }
+  ]
+}

@@ -49,8 +49,14 @@ def load_training_sources(
 ):
     data_dir = Path(data_dir)
     train_jsonl_dir = Path(train_jsonl_dir)
-    txt_paths = sorted(data_dir.glob("*.txt"))
-    jsonl_paths = sorted(train_jsonl_dir.glob("*.jsonl"))
+    txt_paths = sorted(
+        path for path in data_dir.glob("*.txt")
+        if not path.name.startswith("._")
+    )
+    jsonl_paths = sorted(
+        path for path in train_jsonl_dir.glob("*.jsonl")
+        if not path.name.startswith("._")
+    )
 
     for path in txt_paths + jsonl_paths:
         if path.name.lower().startswith("eval"):
@@ -108,7 +114,7 @@ def check_eval_leaks(sources, eval_dir):
         if question is not None
     }
     eval_dir = Path(eval_dir)
-    for path in sorted(eval_dir.glob("eval*.jsonl")):
+    for path in sorted(eval_dir.rglob("eval*.jsonl")):
         for line_number, record in enumerate(
             _read_jsonl_records(path, {"question"}), start=1
         ):
@@ -310,6 +316,14 @@ def main():
     parser.add_argument("--include-txt", action="store_true")
     parser.add_argument("--resume", action="store_true")
     parser.add_argument(
+        "--init-checkpoint",
+        type=Path,
+        help=(
+            "Initialize a new curriculum stage from model weights without "
+            "resuming optimizer state"
+        ),
+    )
+    parser.add_argument(
         "--data-format", choices=("plain", "reversed", "scratchpad"), default="plain"
     )
     parser.add_argument(
@@ -333,6 +347,8 @@ def main():
             "steps, eval-interval, eval-iters, log-interval, "
             "warmup-steps, and checkpoint-interval must be positive"
         )
+    if args.resume and args.init_checkpoint:
+        raise SystemExit("--resume and --init-checkpoint cannot be used together")
     if args.device == "cuda" and not torch.cuda.is_available():
         raise SystemExit("CUDA was requested but is not available")
     if args.device == "mps" and not torch.backends.mps.is_available():
@@ -360,13 +376,40 @@ def main():
         (train_text + "\n--VALIDATION--\n" + val_text).encode("utf-8")
     ).hexdigest()
 
+    init_payload = None
+    initial_checkpoint_info = None
+    if args.init_checkpoint is not None:
+        if not args.init_checkpoint.is_file():
+            raise SystemExit(
+                f"Initialization checkpoint not found: {args.init_checkpoint}"
+            )
+        init_payload = torch.load(
+            args.init_checkpoint, map_location="cpu", weights_only=True
+        )
+        initial_checkpoint_info = {
+            "path": str(args.init_checkpoint),
+            "sha256": hashlib.sha256(args.init_checkpoint.read_bytes()).hexdigest(),
+        }
+
     shared_format_vocabulary = (
         "Column work: ones tens hundreds thousands ten-thousands "
-        "write carry borrow final Answer (reversed):"
+        "write carry borrow final Answer (reversed): 0123456789"
     )
-    tokenizer = CharTokenizer(
-        text=train_text + "\n\n" + val_text + shared_format_vocabulary
-    )
+    if init_payload is None:
+        tokenizer = CharTokenizer(
+            text=train_text + "\n\n" + val_text + shared_format_vocabulary
+        )
+    else:
+        tokenizer = CharTokenizer(vocab=init_payload["vocab"])
+        unknown = sorted(
+            set(train_text + "\n\n" + val_text + shared_format_vocabulary)
+            - tokenizer.stoi.keys()
+        )
+        if unknown:
+            raise SystemExit(
+                "Curriculum data contains characters absent from the "
+                f"initialization checkpoint vocabulary: {unknown!r}"
+            )
     train_examples = encode_examples(train_records, tokenizer)
     val_examples = encode_examples(val_records, tokenizer)
     longest_example = max(
@@ -394,7 +437,13 @@ def main():
         "dropout": args.dropout,
         "position_encoding": args.position_encoding,
     }
+    if init_payload is not None and init_payload["config"] != config:
+        raise SystemExit(
+            "Initialization checkpoint model configuration does not match"
+        )
     model = MathTransformer(vocab_size=tokenizer.vocab_size, **config).to(device)
+    if init_payload is not None:
+        model.load_state_dict(init_payload["model"])
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr)
     start_step = 0
     best_val_loss = float("inf")
@@ -435,6 +484,7 @@ def main():
             torch.cuda.set_rng_state_all(state["cuda_rng_state"])
         random.setstate(state["python_rng_state"])
         checkpoint_payload = saved
+        initial_checkpoint_info = saved.get("initial_checkpoint")
     identity = {
         "model_config": config,
         "data_fingerprint": data_fingerprint,
@@ -504,6 +554,10 @@ def main():
                     "best_validation_loss": best_val_loss,
                     "best_step": best_step,
                 }
+                if initial_checkpoint_info is not None:
+                    checkpoint_payload["initial_checkpoint"] = (
+                        initial_checkpoint_info
+                    )
         x, y, mask = batch(train_examples, None)
         _, loss = model(x, y, loss_mask=mask)
         optimizer.zero_grad(set_to_none=True)
@@ -558,6 +612,11 @@ def main():
     run_config = vars(args) | {
         "device": device,
         "model": config,
+        "initial_checkpoint_sha256": (
+            initial_checkpoint_info["sha256"]
+            if initial_checkpoint_info is not None
+            else None
+        ),
         "best_validation_loss": best_val_loss,
         "best_step": best_step,
         "loss_curve": loss_curve,
