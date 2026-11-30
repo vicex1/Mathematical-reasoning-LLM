@@ -5,6 +5,8 @@ trained from random initialization to generate mathematical text. It uses
 character-level tokenization and next-character prediction; it is not a
 capable general-purpose LLM or a reliable calculator or proof checker.
 
+**Project report:** [Mathematical Reasoning LLM: A Technical Research Report](./reports/mathematical-reasoning-llm-technical-report.pdf)
+
 ## Architecture
 
 - Framework: PyTorch
@@ -158,6 +160,8 @@ every message, scrape history, or retain conversations.
 - `data/train_json/` — permitted JSONL training records
 - `eval/` — held-out evaluation sets; never training data
 - `checkpoints/` — generated model files
+- `reports/mathematical-reasoning-llm-technical-report.pdf` — overview of
+  implementation, experimental evidence, limitations, and future roadmap
 
 ## Research plan and current progress
 
